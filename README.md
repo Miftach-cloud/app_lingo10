@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lingo10
 
-## Getting Started
+Aplikasi web latihan interview bahasa Inggris lewat suara untuk mahasiswa dan fresh graduate Indonesia.
 
-First, run the development server:
+## Fitur Utama MVP
+
+- **1 Simulasi AI gratis per hari (WIB)** dengan hingga 3 percobaan (rekam/ketik → cek & edit transkrip → feedback terarah → jawab ulang → ringkasan).
+- **Mode Latihan Mandiri** yang selalu tersedia meskipun kapasitas AI habis, AI gagal, atau pengguna belum login (pertanyaan, pemutar audio, rubrik interaktif, frasa kunci, contoh jawaban, dan rekam suara lokal).
+- **3 Skenario terdefinisi** (`project-story`, `self-introduction`, `recruiter-followup`) dengan `project-story` (Cerita Proyek) aktif penuh untuk simulasi AI tahap MVP.
+- **Keamanan & Kuota Server-Side**:
+  - Verifikasi sesi Supabase SSR (`src/lib/supabase/server.ts`, `src/proxy.ts`) di setiap endpoint.
+  - Row Level Security (RLS) pada `practice_sessions`, `practice_attempts`, dan `ai_usage`.
+  - Constraint unik `(user_id, quota_date)` dan `(session_id, attempt_no)`.
+  - Reservasi kapasitas AI global atomik (`pg_advisory_xact_lock`) & kunci idempotensi per percobaan dan jenis panggilan.
+  - Audio tidak pernah disimpan ke database; riwayat transkrip dan feedback dapat dihapus pengguna di `/history`.
+
+## Menjalankan Secara Lokal
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Konfigurasi Supabase & AI
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Salin `.env.example` ke `.env.local` (file `.env.local` sudah diabaikan Git).
+2. Isi `NEXT_PUBLIC_SUPABASE_URL` dan `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` dari **Project Settings → API** di Supabase.
+3. Aktifkan login **Email & Password** di Supabase dan buat akun pengujian di **Authentication → Users**.
+4. Jalankan migration SQL di `supabase/migrations/202611300001_init_lingo10.sql` melalui Supabase SQL Editor atau Supabase CLI.
+5. Gunakan `AI_MODE=mock` terlebih dahulu untuk mengetes seluruh alur tanpa panggilan API berbayar. Saat siap beralih ke AI sungguhan, ubah `AI_MODE=live`, set `AI_PROVIDER` (`openai` atau `gemini`), `AI_API_KEY`, `AI_TRANSCRIPTION_MODEL`, dan `AI_FEEDBACK_MODEL`.
 
-## Learn More
+## Pemeriksaan Kualitas
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npx eslint .
+npx tsc --noEmit
+npm run build
+```
