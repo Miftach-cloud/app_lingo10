@@ -76,7 +76,7 @@ export function LiveAvatar(props: Props) {
 
 /**
  * Illustrated female Mandarin companion inspired by soft C-drama / manhua portraiture.
- * Stacks all 7 aligned expression frames for zero-flicker emotion changes & audio-reactive lip-sync.
+ * Keeps the semantic expression visible and blends only the mouth with playback energy.
  */
 function FemalePortrait({
   pet,
@@ -98,17 +98,11 @@ function FemalePortrait({
         : "gentle"
       : emotion;
 
-  // Audio-reactive lip-sync: switch cleanly to the aligned open-mouth speaking frame when voice energy rises.
-  let activeFrame: PortraitFrame = mood;
-  if (talking) {
-    if (mood === "amused") {
-      activeFrame = level > 0.045 ? "amused" : "happy";
-    } else if (level > 0.05) {
-      activeFrame = "talking";
-    } else {
-      activeFrame = mood;
-    }
-  }
+  // A speaking frame must never replace stern/teasing eyes and eyebrows.
+  const activeFrame: PortraitFrame = mood;
+  const mouthOpacity = talking && !listening && !thinking
+    ? Math.min(1, Math.max(0, (level - 0.025) * 10))
+    : 0;
 
   const label = `${pet.name}, karakter perempuan${
     listening ? " sedang mendengarkan" : talking ? " sedang berbicara" : ""
@@ -146,6 +140,7 @@ function FemalePortrait({
             return (
               <Image
                 key={frame.id}
+                data-frame={frame.id}
                 src={frame.src}
                 alt=""
                 aria-hidden="true"
@@ -158,6 +153,17 @@ function FemalePortrait({
               />
             );
           })}
+          <Image
+            src="/images/bao-girl/talking.jpg"
+            alt=""
+            aria-hidden="true"
+            fill
+            sizes="(max-width: 700px) 220px, 280px"
+            unoptimized
+            className="bao-girl-mouth"
+            style={{ opacity: mouthOpacity }}
+            draggable={false}
+          />
           <div className="bao-girl-vignette" aria-hidden="true" />
         </div>
       </div>

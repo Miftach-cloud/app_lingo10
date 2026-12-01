@@ -37,7 +37,8 @@ const token = { provider: "gemini", token: "test", model: "test", voice: "Aoede"
     assert.equal(correct.correct, 1); assert.equal(correct.status, "correct");
     assert.equal(checkGuess(correct, game.questions[0].hanzi).correct, 1);
     assert.equal(checkGuess(game, game.questions[0].pinyin).correct, 1);
-    assert.match(gameInstruction(game), /Do not say or show the secret/);
+    assert.ok(!gameInstruction(game).includes(JSON.stringify(game.questions[0].hanzi)), "Question instructions must not expose the answer");
+    assert.match(gameInstruction(game), /learner has NOT answered/);
     assert.equal(checkGuess({ ...game, status: "revealed" }, game.questions[0].hanzi).correct, 0);
   }
   assert.equal(normalizeGuess("Nǐ hǎo!"), normalizeGuess("ni3 hao3"));
