@@ -1,0 +1,23 @@
+{
+  "title": "Lingo10 — HSK 1 (HSK 3.0, silabus ujian 2025)",
+  "version": 1,
+  "preparedOn": "2026-12-01",
+  "language": "id",
+  "targetLanguage": "zh-CN",
+  "vocabularyCount": 300,
+  "source": {
+    "url": "https://github.com/marpalo/hsk-vocabulary-dataset",
+    "file": "data/hsk30-words-1.json",
+    "official": "https://www.chinesetest.cn/hsk",
+    "sha256": "5c6bca58528a5a95d7d7881eb9bdfbfab8b9cc5a36852bcaef3883881cd0cc09"
+  },
+  "attribution": "Data: chinese-typing-practice.com/data/ — CC BY 4.0. Upstream full_definitions: CC-CEDICT — CC BY-SA 4.0. Indonesian glosses, original examples, units, grammar and dialogues: Lingo10 contributors.",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "notes": [
+    "Vocabulary list contains every level-1 entry from the retained 2025-outline transcription (300 entries).",
+    "Numeric homonym labels are retained in sourceWord but hidden from display hanzi.",
+    "Original examples can contain supplementary vocabulary outside the 300-word list.",
+    "Grammar and dialogues are authored learning material, not an official full grammar crosswalk or official exam questions."
+  ]
+}

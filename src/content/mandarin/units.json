@@ -1,0 +1,122 @@
+[
+  {
+    "id": "salam",
+    "title": "Halo, teman baru!",
+    "description": "Sapa, berterima kasih, dan berkenalan dengan percaya diri.",
+    "icon": "message-circle"
+  },
+  {
+    "id": "orang",
+    "title": "Aku, kamu, dan mereka",
+    "description": "Kenali orang, nama, dan kata ganti dalam percakapan.",
+    "icon": "users"
+  },
+  {
+    "id": "keluarga",
+    "title": "Keluarga & orang tersayang",
+    "description": "Ceritakan keluargamu, anggota rumah, dan hewan kesayangan.",
+    "icon": "heart"
+  },
+  {
+    "id": "angka",
+    "title": "Angka & menghitung",
+    "description": "Dari nol sampai seribu, usia, dan kata penggolong.",
+    "icon": "hash"
+  },
+  {
+    "id": "waktu",
+    "title": "Jam berapa sekarang?",
+    "description": "Kenali jam, durasi, pagi, siang, dan malam.",
+    "icon": "clock"
+  },
+  {
+    "id": "hari",
+    "title": "Hari, tanggal & cuaca",
+    "description": "Bicarakan hari ini, rencana besok, dan cuaca.",
+    "icon": "calendar"
+  },
+  {
+    "id": "belajar",
+    "title": "Belajar bahasa Mandarin",
+    "description": "Baca, dengarkan, tulis, dan tanyakan kata baru.",
+    "icon": "book-open"
+  },
+  {
+    "id": "pendidikan",
+    "title": "Kehidupan sekolah",
+    "description": "Dari sekolah dasar sampai universitas dan jadwal kelas.",
+    "icon": "graduation-cap"
+  },
+  {
+    "id": "aktivitas",
+    "title": "Apa yang kamu lakukan?",
+    "description": "Jelaskan aktivitas, kemampuan, dan keinginan sederhana.",
+    "icon": "activity"
+  },
+  {
+    "id": "kegiatan",
+    "title": "Rutinitas & kesenangan",
+    "description": "Bangun tidur, memasak, menyanyi, dan bermain.",
+    "icon": "music"
+  },
+  {
+    "id": "makanan",
+    "title": "Makan & minum",
+    "description": "Kenali hidangan favorit dan pesan makanan pertamamu.",
+    "icon": "utensils"
+  },
+  {
+    "id": "belanja",
+    "title": "Ayo belanja",
+    "description": "Tanyakan harga, membeli barang, dan menghitung uang.",
+    "icon": "shopping-bag"
+  },
+  {
+    "id": "tempat",
+    "title": "Tempat di sekitarmu",
+    "description": "Sebut tempat tinggal dan temukan tujuanmu.",
+    "icon": "map-pin"
+  },
+  {
+    "id": "perjalanan",
+    "title": "Pergi ke mana?",
+    "description": "Bertanya cara pergi dan memilih kendaraan.",
+    "icon": "train"
+  },
+  {
+    "id": "arah",
+    "title": "Di sini atau di sana?",
+    "description": "Jelaskan arah, sisi, dan posisi dengan lebih tepat.",
+    "icon": "navigation"
+  },
+  {
+    "id": "rumah",
+    "title": "Rumah & benda sehari-hari",
+    "description": "Kenali ruang, perabot, dan perangkat di rumah.",
+    "icon": "house"
+  },
+  {
+    "id": "sifat",
+    "title": "Rasa, sifat & pendapat",
+    "description": "Ceritakan yang kamu sukai dan bagaimana keadaannya.",
+    "icon": "sparkles"
+  },
+  {
+    "id": "kesehatan",
+    "title": "Istirahat & kesehatan",
+    "description": "Sampaikan saat sakit, berobat, dan perlu istirahat.",
+    "icon": "heart-pulse"
+  },
+  {
+    "id": "pekerjaan",
+    "title": "Hari kerjaku",
+    "description": "Bicarakan kesibukan, perusahaan, dan jam kerja.",
+    "icon": "briefcase"
+  },
+  {
+    "id": "tata-bahasa",
+    "title": "Kata kecil, makna besar",
+    "description": "Susun pertanyaan, penyangkalan, dan kalimat yang utuh.",
+    "icon": "languages"
+  }
+]

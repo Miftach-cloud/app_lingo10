@@ -1,0 +1,4202 @@
+[
+  {
+    "id": "hsk3-1-001",
+    "sourceId": 1,
+    "sourceWord": "爱",
+    "hanzi": "爱",
+    "pinyin": "ài",
+    "meaning": "mencintai; menyayangi",
+    "unitId": "keluarga",
+    "example": {
+      "hanzi": "我爱妈妈。",
+      "pinyin": "Wǒ ài māma.",
+      "meaning": "Aku menyayangi ibu."
+    }
+  },
+  {
+    "id": "hsk3-1-002",
+    "sourceId": 2,
+    "sourceWord": "八",
+    "hanzi": "八",
+    "pinyin": "bā",
+    "meaning": "delapan",
+    "unitId": "angka",
+    "example": {
+      "hanzi": "我有八本书。",
+      "pinyin": "Wǒ yǒu bā běn shū.",
+      "meaning": "Aku punya delapan buku."
+    }
+  },
+  {
+    "id": "hsk3-1-003",
+    "sourceId": 3,
+    "sourceWord": "爸爸",
+    "hanzi": "爸爸",
+    "pinyin": "bàba",
+    "meaning": "ayah",
+    "unitId": "keluarga",
+    "example": {
+      "hanzi": "爸爸在家。",
+      "pinyin": "Bàba zài jiā.",
+      "meaning": "Ayah ada di rumah."
+    }
+  },
+  {
+    "id": "hsk3-1-004",
+    "sourceId": 4,
+    "sourceWord": "吧",
+    "hanzi": "吧",
+    "pinyin": "ba",
+    "meaning": "partikel ajakan atau saran",
+    "unitId": "tata-bahasa",
+    "example": {
+      "hanzi": "我们回家吧。",
+      "pinyin": "Wǒmen huí jiā ba.",
+      "meaning": "Ayo kita pulang."
+    }
+  },
+  {
+    "id": "hsk3-1-005",
+    "sourceId": 5,
+    "sourceWord": "白天",
+    "hanzi": "白天",
+    "pinyin": "báitiān",
+    "meaning": "siang hari",
+    "unitId": "waktu",
+    "example": {
+      "hanzi": "我白天工作。",
+      "pinyin": "Wǒ báitiān gōngzuò.",
+      "meaning": "Aku bekerja pada siang hari."
+    }
+  },
+  {
+    "id": "hsk3-1-006",
+    "sourceId": 6,
+    "sourceWord": "百",
+    "hanzi": "百",
+    "pinyin": "bǎi",
+    "meaning": "seratus",
+    "unitId": "angka",
+    "example": {
+      "hanzi": "这件衣服一百元。",
+      "pinyin": "Zhè jiàn yīfu yì bǎi yuán.",
+      "meaning": "Pakaian ini seratus yuan."
+    }
+  },
+  {
+    "id": "hsk3-1-007",
+    "sourceId": 7,
+    "sourceWord": "半",
+    "hanzi": "半",
+    "pinyin": "bàn",
+    "meaning": "setengah",
+    "unitId": "angka",
+    "example": {
+      "hanzi": "现在三点半。",
+      "pinyin": "Xiànzài sān diǎn bàn.",
+      "meaning": "Sekarang pukul setengah empat."
+    }
+  },
+  {
+    "id": "hsk3-1-008",
+    "sourceId": 8,
+    "sourceWord": "包子",
+    "hanzi": "包子",
+    "pinyin": "bāozi",
+    "meaning": "bakpao",
+    "unitId": "makanan",
+    "example": {
+      "hanzi": "早饭我吃包子。",
+      "pinyin": "Zǎofàn wǒ chī bāozi.",
+      "meaning": "Aku makan bakpao untuk sarapan."
+    }
+  },
+  {
+    "id": "hsk3-1-009",
+    "sourceId": 9,
+    "sourceWord": "杯子",
+    "hanzi": "杯子",
+    "pinyin": "bēizi",
+    "meaning": "gelas; cangkir",
+    "unitId": "rumah",
+    "example": {
+      "hanzi": "杯子里有水。",
+      "pinyin": "Bēizi lǐ yǒu shuǐ.",
+      "meaning": "Ada air di dalam gelas."
+    }
+  },
+  {
+    "id": "hsk3-1-010",
+    "sourceId": 10,
+    "sourceWord": "本1",
+    "hanzi": "本",
+    "pinyin": "běn",
+    "meaning": "kata penggolong buku",
+    "unitId": "angka",
+    "example": {
+      "hanzi": "这是一本书。",
+      "pinyin": "Zhè shì yì běn shū.",
+      "meaning": "Ini sebuah buku."
+    }
+  },
+  {
+    "id": "hsk3-1-011",
+    "sourceId": 11,
+    "sourceWord": "边",
+    "hanzi": "边",
+    "pinyin": "biān",
+    "meaning": "sisi; sebelah",
+    "unitId": "arah",
+    "example": {
+      "hanzi": "你在哪边？",
+      "pinyin": "Nǐ zài nǎ biān?",
+      "meaning": "Kamu ada di sisi mana?"
+    }
+  },
+  {
+    "id": "hsk3-1-012",
+    "sourceId": 12,
+    "sourceWord": "病",
+    "hanzi": "病",
+    "pinyin": "bìng",
+    "meaning": "penyakit; sakit",
+    "unitId": "kesehatan",
+    "example": {
+      "hanzi": "他的病好了。",
+      "pinyin": "Tā de bìng hǎo le.",
+      "meaning": "Dia sudah sembuh dari sakitnya."
+    }
+  },
+  {
+    "id": "hsk3-1-013",
+    "sourceId": 13,
+    "sourceWord": "不",
+    "hanzi": "不",
+    "pinyin": "bù",
+    "meaning": "tidak",
+    "unitId": "tata-bahasa",
+    "example": {
+      "hanzi": "我不喝茶。",
+      "pinyin": "Wǒ bù hē chá.",
+      "meaning": "Aku tidak minum teh."
+    }
+  },
+  {
+    "id": "hsk3-1-014",
+    "sourceId": 14,
+    "sourceWord": "不客气",
+    "hanzi": "不客气",
+    "pinyin": "bú kèqi",
+    "meaning": "sama-sama",
+    "unitId": "salam",
+    "example": {
+      "hanzi": "不客气，再见！",
+      "pinyin": "Bú kèqi, zàijiàn!",
+      "meaning": "Sama-sama, sampai jumpa!"
+    }
+  },
+  {
+    "id": "hsk3-1-015",
+    "sourceId": 15,
+    "sourceWord": "不要",
+    "hanzi": "不要",
+    "pinyin": "búyào",
+    "meaning": "jangan; tidak mau",
+    "unitId": "tata-bahasa",
+    "example": {
+      "hanzi": "不要在这里吃饭。",
+      "pinyin": "Bú yào zài zhèlǐ chī fàn.",
+      "meaning": "Jangan makan di sini."
+    }
+  },
+  {
+    "id": "hsk3-1-016",
+    "sourceId": 16,
+    "sourceWord": "菜",
+    "hanzi": "菜",
+    "pinyin": "cài",
+    "meaning": "masakan; sayur",
+    "unitId": "makanan",
+    "example": {
+      "hanzi": "这个菜很好。",
+      "pinyin": "Zhège cài hěn hǎo.",
+      "meaning": "Masakan ini enak."
+    }
+  },
+  {
+    "id": "hsk3-1-017",
+    "sourceId": 17,
+    "sourceWord": "茶",
+    "hanzi": "茶",
+    "pinyin": "chá",
+    "meaning": "teh",
+    "unitId": "makanan",
+    "example": {
+      "hanzi": "请喝茶。",
+      "pinyin": "Qǐng hē chá.",
+      "meaning": "Silakan minum teh."
+    }
+  },
+  {
+    "id": "hsk3-1-018",
+    "sourceId": 18,
+    "sourceWord": "唱",
+    "hanzi": "唱",
+    "pinyin": "chàng",
+    "meaning": "menyanyi",
+    "unitId": "kegiatan",
+    "example": {
+      "hanzi": "她喜欢唱歌。",
+      "pinyin": "Tā xǐhuan chàng gē.",
+      "meaning": "Dia suka menyanyi."
+    }
+  },
+  {
+    "id": "hsk3-1-019",
+    "sourceId": 19,
+    "sourceWord": "超市",
+    "hanzi": "超市",
+    "pinyin": "chāoshì",
+    "meaning": "supermarket",
+    "unitId": "belanja",
+    "example": {
+      "hanzi": "我去超市买牛奶。",
+      "pinyin": "Wǒ qù chāoshì mǎi niúnǎi.",
+      "meaning": "Aku pergi ke supermarket membeli susu."
+    }
+  },
+  {
+    "id": "hsk3-1-020",
+    "sourceId": 20,
+    "sourceWord": "车",
+    "hanzi": "车",
+    "pinyin": "chē",
+    "meaning": "kendaraan; mobil",
+    "unitId": "perjalanan",
+    "example": {
+      "hanzi": "这是我的车。",
+      "pinyin": "Zhè shì wǒ de chē.",
+      "meaning": "Ini mobilku."
+    }
+  },
+  {
+    "id": "hsk3-1-021",
+    "sourceId": 21,
+    "sourceWord": "吃",
+    "hanzi": "吃",
+    "pinyin": "chī",
+    "meaning": "makan",
+    "unitId": "makanan",
+    "example": {
+      "hanzi": "我吃米饭。",
+      "pinyin": "Wǒ chī mǐfàn.",
+      "meaning": "Aku makan nasi."
+    }
+  },
+  {
+    "id": "hsk3-1-022",
+    "sourceId": 22,
+    "sourceWord": "出租车",
+    "hanzi": "出租车",
+    "pinyin": "chūzūchē",
+    "meaning": "taksi",
+    "unitId": "perjalanan",
+    "example": {
+      "hanzi": "我们坐出租车去。",
+      "pinyin": "Wǒmen zuò chūzūchē qù.",
+      "meaning": "Kami pergi naik taksi."
+    }
+  },
+  {
+    "id": "hsk3-1-023",
+    "sourceId": 23,
+    "sourceWord": "穿",
+    "hanzi": "穿",
+    "pinyin": "chuān",
+    "meaning": "memakai pakaian",
+    "unitId": "kegiatan",
+    "example": {
+      "hanzi": "她穿新衣服。",
+      "pinyin": "Tā chuān xīn yīfu.",
+      "meaning": "Dia memakai pakaian baru."
+    }
+  },
+  {
+    "id": "hsk3-1-024",
+    "sourceId": 24,
+    "sourceWord": "打电话",
+    "hanzi": "打电话",
+    "pinyin": "dǎ diànhuà",
+    "meaning": "menelepon",
+    "unitId": "aktivitas",
+    "example": {
+      "hanzi": "我给妈妈打电话。",
+      "pinyin": "Wǒ gěi māma dǎ diànhuà.",
+      "meaning": "Aku menelepon ibu."
+    }
+  },
+  {
+    "id": "hsk3-1-025",
+    "sourceId": 25,
+    "sourceWord": "大",
+    "hanzi": "大",
+    "pinyin": "dà",
+    "meaning": "besar",
+    "unitId": "sifat",
+    "example": {
+      "hanzi": "这个学校很大。",
+      "pinyin": "Zhège xuéxiào hěn dà.",
+      "meaning": "Sekolah ini besar."
+    }
+  },
+  {
+    "id": "hsk3-1-026",
+    "sourceId": 26,
+    "sourceWord": "大家",
+    "hanzi": "大家",
+    "pinyin": "dàjiā",
+    "meaning": "semua orang; kalian semua",
+    "unitId": "orang",
+    "example": {
+      "hanzi": "大家好！",
+      "pinyin": "Dàjiā hǎo!",
+      "meaning": "Halo semuanya!"
+    }
+  },
+  {
+    "id": "hsk3-1-027",
+    "sourceId": 27,
+    "sourceWord": "大学",
+    "hanzi": "大学",
+    "pinyin": "dàxué",
+    "meaning": "universitas",
+    "unitId": "pendidikan",
+    "example": {
+      "hanzi": "我在大学学习。",
+      "pinyin": "Wǒ zài dàxué xuéxí.",
+      "meaning": "Aku belajar di universitas."
+    }
+  },
+  {
+    "id": "hsk3-1-028",
+    "sourceId": 28,
+    "sourceWord": "大学生",
+    "hanzi": "大学生",
+    "pinyin": "dàxuésheng",
+    "meaning": "mahasiswa",
+    "unitId": "pendidikan",
+    "example": {
+      "hanzi": "我姐姐是大学生。",
+      "pinyin": "Wǒ jiějie shì dàxuéshēng.",
+      "meaning": "Kakak perempuanku mahasiswa."
+    }
+  },
+  {
+    "id": "hsk3-1-029",
+    "sourceId": 29,
+    "sourceWord": "到",
+    "hanzi": "到",
+    "pinyin": "dào",
+    "meaning": "sampai; tiba",
+    "unitId": "perjalanan",
+    "example": {
+      "hanzi": "我八点到学校。",
+      "pinyin": "Wǒ bā diǎn dào xuéxiào.",
+      "meaning": "Aku tiba di sekolah pukul delapan."
+    }
+  },
+  {
+    "id": "hsk3-1-030",
+    "sourceId": 30,
+    "sourceWord": "的",
+    "hanzi": "的",
+    "pinyin": "de",
+    "meaning": "partikel kepemilikan atau pewatas",
+    "unitId": "tata-bahasa",
+    "example": {
+      "hanzi": "这是我的书。",
+      "pinyin": "Zhè shì wǒ de shū.",
+      "meaning": "Ini bukuku."
+    }
+  },
+  {
+    "id": "hsk3-1-031",
+    "sourceId": 31,
+    "sourceWord": "弟弟",
+    "hanzi": "弟弟",
+    "pinyin": "dìdi",
+    "meaning": "adik laki-laki",
+    "unitId": "keluarga",
+    "example": {
+      "hanzi": "我弟弟五岁。",
+      "pinyin": "Wǒ dìdi wǔ suì.",
+      "meaning": "Adik laki-lakiku berumur lima tahun."
+    }
+  },
+  {
+    "id": "hsk3-1-032",
+    "sourceId": 32,
+    "sourceWord": "第",
+    "hanzi": "第",
+    "pinyin": "dì",
+    "meaning": "penanda urutan ke-",
+    "unitId": "angka",
+    "example": {
+      "hanzi": "这是第一课。",
+      "pinyin": "Zhè shì dì yī kè.",
+      "meaning": "Ini pelajaran pertama."
+    }
+  },
+  {
+    "id": "hsk3-1-033",
+    "sourceId": 33,
+    "sourceWord": "点1",
+    "hanzi": "点",
+    "pinyin": "diǎn",
+    "meaning": "pukul; titik",
+    "unitId": "waktu",
+    "example": {
+      "hanzi": "现在三点。",
+      "pinyin": "Xiànzài sān diǎn.",
+      "meaning": "Sekarang pukul tiga."
+    }
+  },
+  {
+    "id": "hsk3-1-034",
+    "sourceId": 34,
+    "sourceWord": "电话",
+    "hanzi": "电话",
+    "pinyin": "diànhuà",
+    "meaning": "telepon",
+    "unitId": "rumah",
+    "example": {
+      "hanzi": "这是我的电话。",
+      "pinyin": "Zhè shì wǒ de diànhuà.",
+      "meaning": "Ini teleponku."
+    }
+  },
+  {
+    "id": "hsk3-1-035",
+    "sourceId": 35,
+    "sourceWord": "电脑",
+    "hanzi": "电脑",
+    "pinyin": "diànnǎo",
+    "meaning": "komputer",
+    "unitId": "rumah",
+    "example": {
+      "hanzi": "我的电脑在桌子上。",
+      "pinyin": "Wǒ de diànnǎo zài zhuōzi shàng.",
+      "meaning": "Komputerku ada di atas meja."
+    }
+  },
+  {
+    "id": "hsk3-1-036",
+    "sourceId": 36,
+    "sourceWord": "电视",
+    "hanzi": "电视",
+    "pinyin": "diànshì",
+    "meaning": "televisi",
+    "unitId": "rumah",
+    "example": {
+      "hanzi": "爸爸在看电视。",
+      "pinyin": "Bàba zài kàn diànshì.",
+      "meaning": "Ayah sedang menonton televisi."
+    }
+  },
+  {
+    "id": "hsk3-1-037",
+    "sourceId": 37,
+    "sourceWord": "电影",
+    "hanzi": "电影",
+    "pinyin": "diànyǐng",
+    "meaning": "film",
+    "unitId": "aktivitas",
+    "example": {
+      "hanzi": "我喜欢这个电影。",
+      "pinyin": "Wǒ xǐhuan zhège diànyǐng.",
+      "meaning": "Aku suka film ini."
+    }
+  },
+  {
+    "id": "hsk3-1-038",
+    "sourceId": 38,
+    "sourceWord": "电影院",
+    "hanzi": "电影院",
+    "pinyin": "diànyǐngyuàn",
+    "meaning": "bioskop",
+    "unitId": "tempat",
+    "example": {
+      "hanzi": "电影院在那边。",
+      "pinyin": "Diànyǐngyuàn zài nàbiān.",
+      "meaning": "Bioskop ada di sebelah sana."
+    }
+  },
+  {
+    "id": "hsk3-1-039",
+    "sourceId": 39,
+    "sourceWord": "店",
+    "hanzi": "店",
+    "pinyin": "diàn",
+    "meaning": "toko",
+    "unitId": "belanja",
+    "example": {
+      "hanzi": "这家店很小。",
+      "pinyin": "Zhè jiā diàn hěn xiǎo.",
+      "meaning": "Toko ini kecil."
+    }
+  },
+  {
+    "id": "hsk3-1-040",
+    "sourceId": 40,
+    "sourceWord": "东西",
+    "hanzi": "东西",
+    "pinyin": "dōngxi",
+    "meaning": "barang; benda",
+    "unitId": "belanja",
+    "example": {
+      "hanzi": "这些东西多少钱？",
+      "pinyin": "Zhèxiē dōngxi duōshao qián?",
+      "meaning": "Berapa harga barang-barang ini?"
+    }
+  },
+  {
+    "id": "hsk3-1-041",
+    "sourceId": 41,
+    "sourceWord": "都",
+    "hanzi": "都",
+    "pinyin": "dōu",
+    "meaning": "semua; semuanya",
+    "unitId": "tata-bahasa",
+    "example": {
+      "hanzi": "我们都是学生。",
+      "pinyin": "Wǒmen dōu shì xuésheng.",
+      "meaning": "Kami semua adalah pelajar."
+    }
+  },
+  {
+    "id": "hsk3-1-042",
+    "sourceId": 42,
+    "sourceWord": "读",
+    "hanzi": "读",
+    "pinyin": "dú",
+    "meaning": "membaca",
+    "unitId": "belajar",
+    "example": {
+      "hanzi": "我读这本书。",
+      "pinyin": "Wǒ dú zhè běn shū.",
+      "meaning": "Aku membaca buku ini."
+    }
+  },
+  {
+    "id": "hsk3-1-043",
+    "sourceId": 43,
+    "sourceWord": "读书",
+    "hanzi": "读书",
+    "pinyin": "dúshū",
+    "meaning": "membaca buku; bersekolah",
+    "unitId": "belajar",
+    "example": {
+      "hanzi": "我喜欢在家读书。",
+      "pinyin": "Wǒ xǐhuan zài jiā dúshū.",
+      "meaning": "Aku suka membaca buku di rumah."
+    }
+  },
+  {
+    "id": "hsk3-1-044",
+    "sourceId": 44,
+    "sourceWord": "对",
+    "hanzi": "对",
+    "pinyin": "duì",
+    "meaning": "benar; terhadap",
+    "unitId": "tata-bahasa",
+    "example": {
+      "hanzi": "对，我是老师。",
+      "pinyin": "Duì, wǒ shì lǎoshī.",
+      "meaning": "Benar, aku seorang guru."
+    }
+  },
+  {
+    "id": "hsk3-1-045",
+    "sourceId": 45,
+    "sourceWord": "对不起",
+    "hanzi": "对不起",
+    "pinyin": "duìbuqǐ",
+    "meaning": "maaf",
+    "unitId": "salam",
+    "example": {
+      "hanzi": "对不起，我不认识你。",
+      "pinyin": "Duìbuqǐ, wǒ bú rènshi nǐ.",
+      "meaning": "Maaf, aku tidak mengenalmu."
+    }
+  },
+  {
+    "id": "hsk3-1-046",
+    "sourceId": 46,
+    "sourceWord": "多",
+    "hanzi": "多",
+    "pinyin": "duō",
+    "meaning": "banyak",
+    "unitId": "sifat",
+    "example": {
+      "hanzi": "这里人很多。",
+      "pinyin": "Zhèlǐ rén hěn duō.",
+      "meaning": "Ada banyak orang di sini."
+    }
+  },
+  {
+    "id": "hsk3-1-047",
+    "sourceId": 47,
+    "sourceWord": "多少",
+    "hanzi": "多少",
+    "pinyin": "duōshao",
+    "meaning": "berapa banyak; berapa",
+    "unitId": "belanja",
+    "example": {
+      "hanzi": "这个杯子多少钱？",
+      "pinyin": "Zhège bēizi duōshao qián?",
+      "meaning": "Berapa harga gelas ini?"
+    }
+  },
+  {
+    "id": "hsk3-1-048",
+    "sourceId": 48,
+    "sourceWord": "儿子",
+    "hanzi": "儿子",
+    "pinyin": "érzi",
+    "meaning": "anak laki-laki",
+    "unitId": "keluarga",
+    "example": {
+      "hanzi": "我儿子三岁。",
+      "pinyin": "Wǒ érzi sān suì.",
+      "meaning": "Anak laki-lakiku berumur tiga tahun."
+    }
+  },
+  {
+    "id": "hsk3-1-049",
+    "sourceId": 49,
+    "sourceWord": "二",
+    "hanzi": "二",
+    "pinyin": "èr",
+    "meaning": "dua",
+    "unitId": "angka",
+    "example": {
+      "hanzi": "今天二月一号。",
+      "pinyin": "Jīntiān èr yuè yī hào.",
+      "meaning": "Hari ini tanggal satu Februari."
+    }
+  },
+  {
+    "id": "hsk3-1-050",
+    "sourceId": 50,
+    "sourceWord": "饭",
+    "hanzi": "饭",
+    "pinyin": "fàn",
+    "meaning": "makanan; nasi; hidangan",
+    "unitId": "makanan",
+    "example": {
+      "hanzi": "我在家吃饭。",
+      "pinyin": "Wǒ zài jiā chī fàn.",
+      "meaning": "Aku makan di rumah."
+    }
+  },
+  {
+    "id": "hsk3-1-051",
+    "sourceId": 51,
+    "sourceWord": "饭店",
+    "hanzi": "饭店",
+    "pinyin": "fàndiàn",
+    "meaning": "restoran; hotel",
+    "unitId": "tempat",
+    "example": {
+      "hanzi": "我们去饭店吃饭。",
+      "pinyin": "Wǒmen qù fàndiàn chī fàn.",
+      "meaning": "Kami pergi makan di restoran."
+    }
+  },
+  {
+    "id": "hsk3-1-052",
+    "sourceId": 52,
+    "sourceWord": "房间",
+    "hanzi": "房间",
+    "pinyin": "fángjiān",
+    "meaning": "kamar; ruangan",
+    "unitId": "rumah",
+    "example": {
+      "hanzi": "我的房间很大。",
+      "pinyin": "Wǒ de fángjiān hěn dà.",
+      "meaning": "Kamarku besar."
+    }
+  },
+  {
+    "id": "hsk3-1-053",
+    "sourceId": 53,
+    "sourceWord": "飞机",
+    "hanzi": "飞机",
+    "pinyin": "fēijī",
+    "meaning": "pesawat",
+    "unitId": "perjalanan",
+    "example": {
+      "hanzi": "他坐飞机来北京。",
+      "pinyin": "Tā zuò fēijī lái Běijīng.",
+      "meaning": "Dia datang ke Beijing naik pesawat."
+    }
+  },
+  {
+    "id": "hsk3-1-054",
+    "sourceId": 54,
+    "sourceWord": "非常",
+    "hanzi": "非常",
+    "pinyin": "fēicháng",
+    "meaning": "sangat",
+    "unitId": "sifat",
+    "example": {
+      "hanzi": "我非常喜欢中文。",
+      "pinyin": "Wǒ fēicháng xǐhuan Zhōngwén.",
+      "meaning": "Aku sangat menyukai bahasa Mandarin."
+    }
+  },
+  {
+    "id": "hsk3-1-055",
+    "sourceId": 55,
+    "sourceWord": "分",
+    "hanzi": "分",
+    "pinyin": "fēn",
+    "meaning": "menit; poin; satuan uang fen",
+    "unitId": "waktu",
+    "example": {
+      "hanzi": "现在九点十分。",
+      "pinyin": "Xiànzài jiǔ diǎn shí fēn.",
+      "meaning": "Sekarang pukul sembilan lewat sepuluh menit."
+    }
+  },
+  {
+    "id": "hsk3-1-056",
+    "sourceId": 56,
+    "sourceWord": "分钟",
+    "hanzi": "分钟",
+    "pinyin": "fēnzhōng",
+    "meaning": "menit",
+    "unitId": "waktu",
+    "example": {
+      "hanzi": "请等三分钟。",
+      "pinyin": "Qǐng děng sān fēnzhōng.",
+      "meaning": "Tolong tunggu tiga menit."
+    }
+  },
+  {
+    "id": "hsk3-1-057",
+    "sourceId": 57,
+    "sourceWord": "高兴",
+    "hanzi": "高兴",
+    "pinyin": "gāoxìng",
+    "meaning": "senang; gembira",
+    "unitId": "salam",
+    "example": {
+      "hanzi": "认识你很高兴。",
+      "pinyin": "Rènshi nǐ hěn gāoxìng.",
+      "meaning": "Senang berkenalan denganmu."
+    }
+  },
+  {
+    "id": "hsk3-1-058",
+    "sourceId": 58,
+    "sourceWord": "哥哥",
+    "hanzi": "哥哥",
+    "pinyin": "gēge",
+    "meaning": "kakak laki-laki",
+    "unitId": "keluarga",
+    "example": {
+      "hanzi": "哥哥在公司工作。",
+      "pinyin": "Gēge zài gōngsī gōngzuò.",
+      "meaning": "Kakak laki-laki bekerja di perusahaan."
+    }
+  },
+  {
+    "id": "hsk3-1-059",
+    "sourceId": 59,
+    "sourceWord": "歌",
+    "hanzi": "歌",
+    "pinyin": "gē",
+    "meaning": "lagu",
+    "unitId": "kegiatan",
+    "example": {
+      "hanzi": "这首歌很好听。",
+      "pinyin": "Zhè shǒu gē hěn hǎotīng.",
+      "meaning": "Lagu ini enak didengar."
+    }
+  },
+  {
+    "id": "hsk3-1-060",
+    "sourceId": 60,
+    "sourceWord": "个",
+    "hanzi": "个",
+    "pinyin": "gè",
+    "meaning": "kata penggolong umum",
+    "unitId": "angka",
+    "example": {
+      "hanzi": "我有一个朋友。",
+      "pinyin": "Wǒ yǒu yí ge péngyou.",
+      "meaning": "Aku punya seorang teman."
+    }
+  },
+  {
+    "id": "hsk3-1-061",
+    "sourceId": 61,
+    "sourceWord": "给",
+    "hanzi": "给",
+    "pinyin": "gěi",
+    "meaning": "memberi; untuk",
+    "unitId": "tata-bahasa",
+    "example": {
+      "hanzi": "我给你一本书。",
+      "pinyin": "Wǒ gěi nǐ yì běn shū.",
+      "meaning": "Aku memberimu sebuah buku."
+    }
+  },
+  {
+    "id": "hsk3-1-062",
+    "sourceId": 62,
+    "sourceWord": "工作",
+    "hanzi": "工作",
+    "pinyin": "gōngzuò",
+    "meaning": "bekerja; pekerjaan",
+    "unitId": "aktivitas",
+    "example": {
+      "hanzi": "她在医院工作。",
+      "pinyin": "Tā zài yīyuàn gōngzuò.",
+      "meaning": "Dia bekerja di rumah sakit."
+    }
+  },
+  {
+    "id": "hsk3-1-063",
+    "sourceId": 63,
+    "sourceWord": "公司",
+    "hanzi": "公司",
+    "pinyin": "gōngsī",
+    "meaning": "perusahaan",
+    "unitId": "pekerjaan",
+    "example": {
+      "hanzi": "我们公司在这里。",
+      "pinyin": "Wǒmen gōngsī zài zhèlǐ.",
+      "meaning": "Perusahaan kami ada di sini."
+    }
+  },
+  {
+    "id": "hsk3-1-064",
+    "sourceId": 64,
+    "sourceWord": "狗",
+    "hanzi": "狗",
+    "pinyin": "gǒu",
+    "meaning": "anjing",
+    "unitId": "keluarga",
+    "example": {
+      "hanzi": "我家的狗很小。",
+      "pinyin": "Wǒ jiā de gǒu hěn xiǎo.",
+      "meaning": "Anjing keluargaku kecil."
+    }
+  },
+  {
+    "id": "hsk3-1-065",
+    "sourceId": 65,
+    "sourceWord": "贵",
+    "hanzi": "贵",
+    "pinyin": "guì",
+    "meaning": "mahal",
+    "unitId": "belanja",
+    "example": {
+      "hanzi": "这个手机很贵。",
+      "pinyin": "Zhège shǒujī hěn guì.",
+      "meaning": "Ponsel ini mahal."
+    }
+  },
+  {
+    "id": "hsk3-1-066",
+    "sourceId": 66,
+    "sourceWord": "国",
+    "hanzi": "国",
+    "pinyin": "guó",
+    "meaning": "negara",
+    "unitId": "orang",
+    "example": {
+      "hanzi": "你是哪国人？",
+      "pinyin": "Nǐ shì nǎ guó rén?",
+      "meaning": "Kamu berasal dari negara mana?"
+    }
+  },
+  {
+    "id": "hsk3-1-067",
+    "sourceId": 67,
+    "sourceWord": "还",
+    "hanzi": "还",
+    "pinyin": "hái",
+    "meaning": "masih; juga",
+    "unitId": "tata-bahasa",
+    "example": {
+      "hanzi": "我还想喝水。",
+      "pinyin": "Wǒ hái xiǎng hē shuǐ.",
+      "meaning": "Aku masih ingin minum air."
+    }
+  },
+  {
+    "id": "hsk3-1-068",
+    "sourceId": 68,
+    "sourceWord": "孩子",
+    "hanzi": "孩子",
+    "pinyin": "háizi",
+    "meaning": "anak",
+    "unitId": "keluarga",
+    "example": {
+      "hanzi": "这个孩子很高兴。",
+      "pinyin": "Zhège háizi hěn gāoxìng.",
+      "meaning": "Anak ini senang."
+    }
+  },
+  {
+    "id": "hsk3-1-069",
+    "sourceId": 69,
+    "sourceWord": "汉语",
+    "hanzi": "汉语",
+    "pinyin": "Hànyǔ",
+    "meaning": "bahasa Mandarin",
+    "unitId": "belajar",
+    "example": {
+      "hanzi": "我学习汉语。",
+      "pinyin": "Wǒ xuéxí Hànyǔ.",
+      "meaning": "Aku belajar bahasa Mandarin."
+    }
+  },
+  {
+    "id": "hsk3-1-070",
+    "sourceId": 70,
+    "sourceWord": "汉字",
+    "hanzi": "汉字",
+    "pinyin": "Hànzì",
+    "meaning": "aksara Han; karakter Mandarin",
+    "unitId": "belajar",
+    "example": {
+      "hanzi": "我会写汉字。",
+      "pinyin": "Wǒ huì xiě Hànzì.",
+      "meaning": "Aku bisa menulis aksara Han."
+    }
+  },
+  {
+    "id": "hsk3-1-071",
+    "sourceId": 71,
+    "sourceWord": "好",
+    "hanzi": "好",
+    "pinyin": "hǎo",
+    "meaning": "baik; bagus",
+    "unitId": "salam",
+    "example": {
+      "hanzi": "老师好！",
+      "pinyin": "Lǎoshī hǎo!",
+      "meaning": "Halo, Guru!"
+    }
+  },
+  {
+    "id": "hsk3-1-072",
+    "sourceId": 72,
+    "sourceWord": "好吃",
+    "hanzi": "好吃",
+    "pinyin": "hǎochī",
+    "meaning": "enak dimakan",
+    "unitId": "makanan",
+    "example": {
+      "hanzi": "这些饺子很好吃。",
+      "pinyin": "Zhèxiē jiǎozi hěn hǎochī.",
+      "meaning": "Pangsit-pangsit ini enak."
+    }
+  },
+  {
+    "id": "hsk3-1-073",
+    "sourceId": 73,
+    "sourceWord": "好看",
+    "hanzi": "好看",
+    "pinyin": "hǎokàn",
+    "meaning": "bagus dilihat; menarik",
+    "unitId": "sifat",
+    "example": {
+      "hanzi": "这部电影很好看。",
+      "pinyin": "Zhè bù diànyǐng hěn hǎokàn.",
+      "meaning": "Film ini menarik."
+    }
+  },
+  {
+    "id": "hsk3-1-074",
+    "sourceId": 74,
+    "sourceWord": "好听",
+    "hanzi": "好听",
+    "pinyin": "hǎotīng",
+    "meaning": "enak didengar",
+    "unitId": "sifat",
+    "example": {
+      "hanzi": "这首歌很好听。",
+      "pinyin": "Zhè shǒu gē hěn hǎotīng.",
+      "meaning": "Lagu ini enak didengar."
+    }
+  },
+  {
+    "id": "hsk3-1-075",
+    "sourceId": 75,
+    "sourceWord": "好玩儿",
+    "hanzi": "好玩儿",
+    "pinyin": "hǎowánr",
+    "meaning": "seru; menyenangkan",
+    "unitId": "kegiatan",
+    "example": {
+      "hanzi": "这个游戏很好玩儿。",
+      "pinyin": "Zhège yóuxì hěn hǎowánr.",
+      "meaning": "Permainan ini seru."
+    }
+  },
+  {
+    "id": "hsk3-1-076",
+    "sourceId": 76,
+    "sourceWord": "号",
+    "hanzi": "号",
+    "pinyin": "hào",
+    "meaning": "tanggal; nomor",
+    "unitId": "hari",
+    "example": {
+      "hanzi": "今天十号。",
+      "pinyin": "Jīntiān shí hào.",
+      "meaning": "Hari ini tanggal sepuluh."
+    }
+  },
+  {
+    "id": "hsk3-1-077",
+    "sourceId": 77,
+    "sourceWord": "喝",
+    "hanzi": "喝",
+    "pinyin": "hē",
+    "meaning": "minum",
+    "unitId": "makanan",
+    "example": {
+      "hanzi": "你喝水吗？",
+      "pinyin": "Nǐ hē shuǐ ma?",
+      "meaning": "Apakah kamu minum air?"
+    }
+  },
+  {
+    "id": "hsk3-1-078",
+    "sourceId": 78,
+    "sourceWord": "和1",
+    "hanzi": "和",
+    "pinyin": "hé",
+    "meaning": "dan; bersama",
+    "unitId": "tata-bahasa",
+    "example": {
+      "hanzi": "我和他是同学。",
+      "pinyin": "Wǒ hé tā shì tóngxué.",
+      "meaning": "Aku dan dia teman sekelas."
+    }
+  },
+  {
+    "id": "hsk3-1-079",
+    "sourceId": 79,
+    "sourceWord": "很",
+    "hanzi": "很",
+    "pinyin": "hěn",
+    "meaning": "sangat; penghubung sebelum kata sifat",
+    "unitId": "sifat",
+    "example": {
+      "hanzi": "她很高兴。",
+      "pinyin": "Tā hěn gāoxìng.",
+      "meaning": "Dia senang."
+    }
+  },
+  {
+    "id": "hsk3-1-080",
+    "sourceId": 80,
+    "sourceWord": "后",
+    "hanzi": "后",
+    "pinyin": "hòu",
+    "meaning": "belakang; sesudah",
+    "unitId": "arah",
+    "example": {
+      "hanzi": "下课后我回家。",
+      "pinyin": "Xià kè hòu wǒ huí jiā.",
+      "meaning": "Setelah kelas selesai aku pulang."
+    }
+  },
+  {
+    "id": "hsk3-1-081",
+    "sourceId": 81,
+    "sourceWord": "回",
+    "hanzi": "回",
+    "pinyin": "huí",
+    "meaning": "kembali; pulang",
+    "unitId": "perjalanan",
+    "example": {
+      "hanzi": "我下午回家。",
+      "pinyin": "Wǒ xiàwǔ huí jiā.",
+      "meaning": "Aku pulang sore hari."
+    }
+  },
+  {
+    "id": "hsk3-1-082",
+    "sourceId": 82,
+    "sourceWord": "会1",
+    "hanzi": "会",
+    "pinyin": "huì",
+    "meaning": "bisa karena belajar",
+    "unitId": "aktivitas",
+    "example": {
+      "hanzi": "我会说汉语。",
+      "pinyin": "Wǒ huì shuō Hànyǔ.",
+      "meaning": "Aku bisa berbicara Mandarin."
+    }
+  },
+  {
+    "id": "hsk3-1-083",
+    "sourceId": 83,
+    "sourceWord": "火车",
+    "hanzi": "火车",
+    "pinyin": "huǒchē",
+    "meaning": "kereta api",
+    "unitId": "perjalanan",
+    "example": {
+      "hanzi": "我们坐火车去。",
+      "pinyin": "Wǒmen zuò huǒchē qù.",
+      "meaning": "Kami pergi naik kereta api."
+    }
+  },
+  {
+    "id": "hsk3-1-084",
+    "sourceId": 84,
+    "sourceWord": "鸡蛋",
+    "hanzi": "鸡蛋",
+    "pinyin": "jīdàn",
+    "meaning": "telur ayam",
+    "unitId": "makanan",
+    "example": {
+      "hanzi": "我早上吃两个鸡蛋。",
+      "pinyin": "Wǒ zǎoshang chī liǎng ge jīdàn.",
+      "meaning": "Aku makan dua telur pada pagi hari."
+    }
+  },
+  {
+    "id": "hsk3-1-085",
+    "sourceId": 85,
+    "sourceWord": "几",
+    "hanzi": "几",
+    "pinyin": "jǐ",
+    "meaning": "berapa (jumlah kecil)",
+    "unitId": "angka",
+    "example": {
+      "hanzi": "你有几本书？",
+      "pinyin": "Nǐ yǒu jǐ běn shū?",
+      "meaning": "Kamu punya berapa buku?"
+    }
+  },
+  {
+    "id": "hsk3-1-086",
+    "sourceId": 86,
+    "sourceWord": "家",
+    "hanzi": "家",
+    "pinyin": "jiā",
+    "meaning": "rumah; keluarga",
+    "unitId": "keluarga",
+    "example": {
+      "hanzi": "我家有三个人。",
+      "pinyin": "Wǒ jiā yǒu sān ge rén.",
+      "meaning": "Keluargaku terdiri dari tiga orang."
+    }
+  },
+  {
+    "id": "hsk3-1-087",
+    "sourceId": 87,
+    "sourceWord": "家人",
+    "hanzi": "家人",
+    "pinyin": "jiārén",
+    "meaning": "anggota keluarga",
+    "unitId": "keluarga",
+    "example": {
+      "hanzi": "我的家人都在这里。",
+      "pinyin": "Wǒ de jiārén dōu zài zhèlǐ.",
+      "meaning": "Semua anggota keluargaku ada di sini."
+    }
+  },
+  {
+    "id": "hsk3-1-088",
+    "sourceId": 88,
+    "sourceWord": "见",
+    "hanzi": "见",
+    "pinyin": "jiàn",
+    "meaning": "bertemu; melihat",
+    "unitId": "orang",
+    "example": {
+      "hanzi": "明天见！",
+      "pinyin": "Míngtiān jiàn!",
+      "meaning": "Sampai bertemu besok!"
+    }
+  },
+  {
+    "id": "hsk3-1-089",
+    "sourceId": 89,
+    "sourceWord": "件",
+    "hanzi": "件",
+    "pinyin": "jiàn",
+    "meaning": "kata penggolong pakaian atau urusan",
+    "unitId": "belanja",
+    "example": {
+      "hanzi": "我买两件衣服。",
+      "pinyin": "Wǒ mǎi liǎng jiàn yīfu.",
+      "meaning": "Aku membeli dua potong pakaian."
+    }
+  },
+  {
+    "id": "hsk3-1-090",
+    "sourceId": 90,
+    "sourceWord": "饺子",
+    "hanzi": "饺子",
+    "pinyin": "jiǎozi",
+    "meaning": "pangsit jiaozi",
+    "unitId": "makanan",
+    "example": {
+      "hanzi": "你喜欢吃饺子吗？",
+      "pinyin": "Nǐ xǐhuan chī jiǎozi ma?",
+      "meaning": "Apakah kamu suka makan pangsit?"
+    }
+  },
+  {
+    "id": "hsk3-1-091",
+    "sourceId": 91,
+    "sourceWord": "叫",
+    "hanzi": "叫",
+    "pinyin": "jiào",
+    "meaning": "bernama; memanggil",
+    "unitId": "orang",
+    "example": {
+      "hanzi": "你叫什么名字？",
+      "pinyin": "Nǐ jiào shénme míngzi?",
+      "meaning": "Siapa namamu?"
+    }
+  },
+  {
+    "id": "hsk3-1-092",
+    "sourceId": 92,
+    "sourceWord": "姐姐",
+    "hanzi": "姐姐",
+    "pinyin": "jiějie",
+    "meaning": "kakak perempuan",
+    "unitId": "keluarga",
+    "example": {
+      "hanzi": "我姐姐会开车。",
+      "pinyin": "Wǒ jiějie huì kāichē.",
+      "meaning": "Kakak perempuanku bisa mengemudi."
+    }
+  },
+  {
+    "id": "hsk3-1-093",
+    "sourceId": 93,
+    "sourceWord": "今年",
+    "hanzi": "今年",
+    "pinyin": "jīnnián",
+    "meaning": "tahun ini",
+    "unitId": "hari",
+    "example": {
+      "hanzi": "我今年十八岁。",
+      "pinyin": "Wǒ jīnnián shíbā suì.",
+      "meaning": "Tahun ini umurku delapan belas."
+    }
+  },
+  {
+    "id": "hsk3-1-094",
+    "sourceId": 94,
+    "sourceWord": "今天",
+    "hanzi": "今天",
+    "pinyin": "jīntiān",
+    "meaning": "hari ini",
+    "unitId": "hari",
+    "example": {
+      "hanzi": "今天我不去学校。",
+      "pinyin": "Jīntiān wǒ bú qù xuéxiào.",
+      "meaning": "Hari ini aku tidak pergi ke sekolah."
+    }
+  },
+  {
+    "id": "hsk3-1-095",
+    "sourceId": 95,
+    "sourceWord": "九",
+    "hanzi": "九",
+    "pinyin": "jiǔ",
+    "meaning": "sembilan",
+    "unitId": "angka",
+    "example": {
+      "hanzi": "现在九点。",
+      "pinyin": "Xiànzài jiǔ diǎn.",
+      "meaning": "Sekarang pukul sembilan."
+    }
+  },
+  {
+    "id": "hsk3-1-096",
+    "sourceId": 96,
+    "sourceWord": "觉得",
+    "hanzi": "觉得",
+    "pinyin": "juéde",
+    "meaning": "merasa; berpendapat",
+    "unitId": "sifat",
+    "example": {
+      "hanzi": "我觉得这本书很好。",
+      "pinyin": "Wǒ juéde zhè běn shū hěn hǎo.",
+      "meaning": "Menurutku buku ini bagus."
+    }
+  },
+  {
+    "id": "hsk3-1-097",
+    "sourceId": 97,
+    "sourceWord": "开",
+    "hanzi": "开",
+    "pinyin": "kāi",
+    "meaning": "membuka; mengemudikan",
+    "unitId": "perjalanan",
+    "example": {
+      "hanzi": "他会开车。",
+      "pinyin": "Tā huì kāi chē.",
+      "meaning": "Dia bisa mengemudikan mobil."
+    }
+  },
+  {
+    "id": "hsk3-1-098",
+    "sourceId": 98,
+    "sourceWord": "开车",
+    "hanzi": "开车",
+    "pinyin": "kāichē",
+    "meaning": "mengemudi",
+    "unitId": "perjalanan",
+    "example": {
+      "hanzi": "爸爸开车去上班。",
+      "pinyin": "Bàba kāichē qù shàngbān.",
+      "meaning": "Ayah mengemudi ke tempat kerja."
+    }
+  },
+  {
+    "id": "hsk3-1-099",
+    "sourceId": 99,
+    "sourceWord": "看",
+    "hanzi": "看",
+    "pinyin": "kàn",
+    "meaning": "melihat; menonton; membaca",
+    "unitId": "aktivitas",
+    "example": {
+      "hanzi": "我看这本书。",
+      "pinyin": "Wǒ kàn zhè běn shū.",
+      "meaning": "Aku membaca buku ini."
+    }
+  },
+  {
+    "id": "hsk3-1-100",
+    "sourceId": 100,
+    "sourceWord": "看病",
+    "hanzi": "看病",
+    "pinyin": "kànbìng",
+    "meaning": "berobat; memeriksa pasien",
+    "unitId": "kesehatan",
+    "example": {
+      "hanzi": "我去医院看病。",
+      "pinyin": "Wǒ qù yīyuàn kànbìng.",
+      "meaning": "Aku pergi berobat ke rumah sakit."
+    }
+  },
+  {
+    "id": "hsk3-1-101",
+    "sourceId": 101,
+    "sourceWord": "看见",
+    "hanzi": "看见",
+    "pinyin": "kànjiàn",
+    "meaning": "melihat; berhasil melihat",
+    "unitId": "aktivitas",
+    "example": {
+      "hanzi": "我看见老师了。",
+      "pinyin": "Wǒ kànjiàn lǎoshī le.",
+      "meaning": "Aku melihat guru."
+    }
+  },
+  {
+    "id": "hsk3-1-102",
+    "sourceId": 102,
+    "sourceWord": "可以",
+    "hanzi": "可以",
+    "pinyin": "kěyǐ",
+    "meaning": "boleh; bisa",
+    "unitId": "tata-bahasa",
+    "example": {
+      "hanzi": "我可以进来吗？",
+      "pinyin": "Wǒ kěyǐ jìn lái ma?",
+      "meaning": "Bolehkah aku masuk?"
+    }
+  },
+  {
+    "id": "hsk3-1-103",
+    "sourceId": 103,
+    "sourceWord": "课",
+    "hanzi": "课",
+    "pinyin": "kè",
+    "meaning": "pelajaran; kelas",
+    "unitId": "pendidikan",
+    "example": {
+      "hanzi": "今天有汉语课。",
+      "pinyin": "Jīntiān yǒu Hànyǔ kè.",
+      "meaning": "Hari ini ada pelajaran Mandarin."
+    }
+  },
+  {
+    "id": "hsk3-1-104",
+    "sourceId": 104,
+    "sourceWord": "口",
+    "hanzi": "口",
+    "pinyin": "kǒu",
+    "meaning": "mulut; penggolong anggota keluarga",
+    "unitId": "keluarga",
+    "example": {
+      "hanzi": "我家有四口人。",
+      "pinyin": "Wǒ jiā yǒu sì kǒu rén.",
+      "meaning": "Keluargaku terdiri dari empat orang."
+    }
+  },
+  {
+    "id": "hsk3-1-105",
+    "sourceId": 105,
+    "sourceWord": "块",
+    "hanzi": "块",
+    "pinyin": "kuài",
+    "meaning": "yuan dalam bahasa lisan; potong",
+    "unitId": "belanja",
+    "example": {
+      "hanzi": "这个苹果三块钱。",
+      "pinyin": "Zhège píngguǒ sān kuài qián.",
+      "meaning": "Apel ini harganya tiga yuan."
+    }
+  },
+  {
+    "id": "hsk3-1-106",
+    "sourceId": 106,
+    "sourceWord": "来",
+    "hanzi": "来",
+    "pinyin": "lái",
+    "meaning": "datang",
+    "unitId": "perjalanan",
+    "example": {
+      "hanzi": "请来我家。",
+      "pinyin": "Qǐng lái wǒ jiā.",
+      "meaning": "Silakan datang ke rumahku."
+    }
+  },
+  {
+    "id": "hsk3-1-107",
+    "sourceId": 107,
+    "sourceWord": "老师",
+    "hanzi": "老师",
+    "pinyin": "lǎoshī",
+    "meaning": "guru",
+    "unitId": "belajar",
+    "example": {
+      "hanzi": "她是我的老师。",
+      "pinyin": "Tā shì wǒ de lǎoshī.",
+      "meaning": "Dia guruku."
+    }
+  },
+  {
+    "id": "hsk3-1-108",
+    "sourceId": 108,
+    "sourceWord": "了",
+    "hanzi": "了",
+    "pinyin": "le",
+    "meaning": "partikel selesai atau perubahan keadaan",
+    "unitId": "tata-bahasa",
+    "example": {
+      "hanzi": "我买了三个苹果。",
+      "pinyin": "Wǒ mǎi le sān ge píngguǒ.",
+      "meaning": "Aku sudah membeli tiga apel."
+    }
+  },
+  {
+    "id": "hsk3-1-109",
+    "sourceId": 109,
+    "sourceWord": "冷",
+    "hanzi": "冷",
+    "pinyin": "lěng",
+    "meaning": "dingin",
+    "unitId": "sifat",
+    "example": {
+      "hanzi": "今天很冷。",
+      "pinyin": "Jīntiān hěn lěng.",
+      "meaning": "Hari ini dingin."
+    }
+  },
+  {
+    "id": "hsk3-1-110",
+    "sourceId": 110,
+    "sourceWord": "里",
+    "hanzi": "里",
+    "pinyin": "lǐ",
+    "meaning": "di dalam",
+    "unitId": "tempat",
+    "example": {
+      "hanzi": "猫在家里。",
+      "pinyin": "Māo zài jiā lǐ.",
+      "meaning": "Kucing ada di dalam rumah."
+    }
+  },
+  {
+    "id": "hsk3-1-111",
+    "sourceId": 111,
+    "sourceWord": "两1",
+    "hanzi": "两",
+    "pinyin": "liǎng",
+    "meaning": "dua sebelum penggolong",
+    "unitId": "angka",
+    "example": {
+      "hanzi": "我有两个姐姐。",
+      "pinyin": "Wǒ yǒu liǎng ge jiějie.",
+      "meaning": "Aku punya dua kakak perempuan."
+    }
+  },
+  {
+    "id": "hsk3-1-112",
+    "sourceId": 112,
+    "sourceWord": "零",
+    "hanzi": "零",
+    "pinyin": "líng",
+    "meaning": "nol",
+    "unitId": "angka",
+    "example": {
+      "hanzi": "这个号码里有零。",
+      "pinyin": "Zhège hàomǎ lǐ yǒu líng.",
+      "meaning": "Nomor ini mengandung angka nol."
+    }
+  },
+  {
+    "id": "hsk3-1-113",
+    "sourceId": 113,
+    "sourceWord": "六",
+    "hanzi": "六",
+    "pinyin": "liù",
+    "meaning": "enam",
+    "unitId": "angka",
+    "example": {
+      "hanzi": "我有六个杯子。",
+      "pinyin": "Wǒ yǒu liù ge bēizi.",
+      "meaning": "Aku punya enam gelas."
+    }
+  },
+  {
+    "id": "hsk3-1-114",
+    "sourceId": 114,
+    "sourceWord": "妈妈",
+    "hanzi": "妈妈",
+    "pinyin": "māma",
+    "meaning": "ibu",
+    "unitId": "keluarga",
+    "example": {
+      "hanzi": "妈妈喜欢喝茶。",
+      "pinyin": "Māma xǐhuan hē chá.",
+      "meaning": "Ibu suka minum teh."
+    }
+  },
+  {
+    "id": "hsk3-1-115",
+    "sourceId": 115,
+    "sourceWord": "吗",
+    "hanzi": "吗",
+    "pinyin": "ma",
+    "meaning": "partikel pertanyaan ya atau tidak",
+    "unitId": "tata-bahasa",
+    "example": {
+      "hanzi": "你是学生吗？",
+      "pinyin": "Nǐ shì xuésheng ma?",
+      "meaning": "Apakah kamu pelajar?"
+    }
+  },
+  {
+    "id": "hsk3-1-116",
+    "sourceId": 116,
+    "sourceWord": "买",
+    "hanzi": "买",
+    "pinyin": "mǎi",
+    "meaning": "membeli",
+    "unitId": "belanja",
+    "example": {
+      "hanzi": "我想买衣服。",
+      "pinyin": "Wǒ xiǎng mǎi yīfu.",
+      "meaning": "Aku ingin membeli pakaian."
+    }
+  },
+  {
+    "id": "hsk3-1-117",
+    "sourceId": 117,
+    "sourceWord": "卖",
+    "hanzi": "卖",
+    "pinyin": "mài",
+    "meaning": "menjual",
+    "unitId": "belanja",
+    "example": {
+      "hanzi": "这家店卖水果。",
+      "pinyin": "Zhè jiā diàn mài shuǐguǒ.",
+      "meaning": "Toko ini menjual buah."
+    }
+  },
+  {
+    "id": "hsk3-1-118",
+    "sourceId": 118,
+    "sourceWord": "忙",
+    "hanzi": "忙",
+    "pinyin": "máng",
+    "meaning": "sibuk",
+    "unitId": "pekerjaan",
+    "example": {
+      "hanzi": "你今天忙吗？",
+      "pinyin": "Nǐ jīntiān máng ma?",
+      "meaning": "Apakah kamu sibuk hari ini?"
+    }
+  },
+  {
+    "id": "hsk3-1-119",
+    "sourceId": 119,
+    "sourceWord": "猫",
+    "hanzi": "猫",
+    "pinyin": "māo",
+    "meaning": "kucing",
+    "unitId": "keluarga",
+    "example": {
+      "hanzi": "那是我的猫。",
+      "pinyin": "Nà shì wǒ de māo.",
+      "meaning": "Itu kucingku."
+    }
+  },
+  {
+    "id": "hsk3-1-120",
+    "sourceId": 120,
+    "sourceWord": "没关系",
+    "hanzi": "没关系",
+    "pinyin": "méi guānxi",
+    "meaning": "tidak apa-apa",
+    "unitId": "salam",
+    "example": {
+      "hanzi": "没关系，请坐。",
+      "pinyin": "Méi guānxi, qǐng zuò.",
+      "meaning": "Tidak apa-apa, silakan duduk."
+    }
+  },
+  {
+    "id": "hsk3-1-121",
+    "sourceId": 121,
+    "sourceWord": "没事",
+    "hanzi": "没事",
+    "pinyin": "méishì",
+    "meaning": "tidak apa-apa; tidak ada urusan",
+    "unitId": "salam",
+    "example": {
+      "hanzi": "没事，谢谢你。",
+      "pinyin": "Méi shì, xièxie nǐ.",
+      "meaning": "Tidak apa-apa, terima kasih."
+    }
+  },
+  {
+    "id": "hsk3-1-122",
+    "sourceId": 122,
+    "sourceWord": "没有",
+    "hanzi": "没有",
+    "pinyin": "méiyǒu",
+    "meaning": "tidak punya; tidak ada",
+    "unitId": "tata-bahasa",
+    "example": {
+      "hanzi": "我没有电脑。",
+      "pinyin": "Wǒ méiyǒu diànnǎo.",
+      "meaning": "Aku tidak punya komputer."
+    }
+  },
+  {
+    "id": "hsk3-1-123",
+    "sourceId": 123,
+    "sourceWord": "妹妹",
+    "hanzi": "妹妹",
+    "pinyin": "mèimei",
+    "meaning": "adik perempuan",
+    "unitId": "keluarga",
+    "example": {
+      "hanzi": "妹妹喜欢猫。",
+      "pinyin": "Mèimei xǐhuan māo.",
+      "meaning": "Adik perempuan suka kucing."
+    }
+  },
+  {
+    "id": "hsk3-1-124",
+    "sourceId": 124,
+    "sourceWord": "们",
+    "hanzi": "们",
+    "pinyin": "men",
+    "meaning": "akhiran jamak untuk orang",
+    "unitId": "tata-bahasa",
+    "example": {
+      "hanzi": "同学们，请听。",
+      "pinyin": "Tóngxuémen, qǐng tīng.",
+      "meaning": "Anak-anak, silakan dengarkan."
+    }
+  },
+  {
+    "id": "hsk3-1-125",
+    "sourceId": 125,
+    "sourceWord": "米饭",
+    "hanzi": "米饭",
+    "pinyin": "mǐfàn",
+    "meaning": "nasi",
+    "unitId": "makanan",
+    "example": {
+      "hanzi": "我想吃米饭。",
+      "pinyin": "Wǒ xiǎng chī mǐfàn.",
+      "meaning": "Aku ingin makan nasi."
+    }
+  },
+  {
+    "id": "hsk3-1-126",
+    "sourceId": 126,
+    "sourceWord": "面包",
+    "hanzi": "面包",
+    "pinyin": "miànbāo",
+    "meaning": "roti",
+    "unitId": "makanan",
+    "example": {
+      "hanzi": "我想买一个面包。",
+      "pinyin": "Wǒ xiǎng mǎi yí ge miànbāo.",
+      "meaning": "Aku ingin membeli sebuah roti."
+    }
+  },
+  {
+    "id": "hsk3-1-127",
+    "sourceId": 127,
+    "sourceWord": "面条儿",
+    "hanzi": "面条儿",
+    "pinyin": "miàntiáor",
+    "meaning": "mi",
+    "unitId": "makanan",
+    "example": {
+      "hanzi": "我中午吃面条儿。",
+      "pinyin": "Wǒ zhōngwǔ chī miàntiáor.",
+      "meaning": "Aku makan mi pada tengah hari."
+    }
+  },
+  {
+    "id": "hsk3-1-128",
+    "sourceId": 128,
+    "sourceWord": "名字",
+    "hanzi": "名字",
+    "pinyin": "míngzi",
+    "meaning": "nama",
+    "unitId": "orang",
+    "example": {
+      "hanzi": "我的名字是小明。",
+      "pinyin": "Wǒ de míngzi shì Xiǎomíng.",
+      "meaning": "Namaku Xiaoming."
+    }
+  },
+  {
+    "id": "hsk3-1-129",
+    "sourceId": 129,
+    "sourceWord": "明年",
+    "hanzi": "明年",
+    "pinyin": "míngnián",
+    "meaning": "tahun depan",
+    "unitId": "hari",
+    "example": {
+      "hanzi": "明年我去中国。",
+      "pinyin": "Míngnián wǒ qù Zhōngguó.",
+      "meaning": "Tahun depan aku pergi ke Tiongkok."
+    }
+  },
+  {
+    "id": "hsk3-1-130",
+    "sourceId": 130,
+    "sourceWord": "明天",
+    "hanzi": "明天",
+    "pinyin": "míngtiān",
+    "meaning": "besok",
+    "unitId": "hari",
+    "example": {
+      "hanzi": "明天我去北京。",
+      "pinyin": "Míngtiān wǒ qù Běijīng.",
+      "meaning": "Besok aku pergi ke Beijing."
+    }
+  },
+  {
+    "id": "hsk3-1-131",
+    "sourceId": 131,
+    "sourceWord": "哪",
+    "hanzi": "哪",
+    "pinyin": "nǎ",
+    "meaning": "yang mana",
+    "unitId": "orang",
+    "example": {
+      "hanzi": "你是哪国人？",
+      "pinyin": "Nǐ shì nǎ guó rén?",
+      "meaning": "Kamu orang dari negara mana?"
+    }
+  },
+  {
+    "id": "hsk3-1-132",
+    "sourceId": 132,
+    "sourceWord": "哪个",
+    "hanzi": "哪个",
+    "pinyin": "nǎge",
+    "meaning": "yang mana",
+    "unitId": "orang",
+    "example": {
+      "hanzi": "哪个是你的？",
+      "pinyin": "Nǎge shì nǐ de?",
+      "meaning": "Yang mana milikmu?"
+    }
+  },
+  {
+    "id": "hsk3-1-133",
+    "sourceId": 133,
+    "sourceWord": "哪里",
+    "hanzi": "哪里",
+    "pinyin": "nǎlǐ",
+    "meaning": "di mana",
+    "unitId": "arah",
+    "example": {
+      "hanzi": "学校在哪里？",
+      "pinyin": "Xuéxiào zài nǎlǐ?",
+      "meaning": "Sekolah ada di mana?"
+    }
+  },
+  {
+    "id": "hsk3-1-134",
+    "sourceId": 134,
+    "sourceWord": "哪儿",
+    "hanzi": "哪儿",
+    "pinyin": "nǎr",
+    "meaning": "di mana; ke mana",
+    "unitId": "tempat",
+    "example": {
+      "hanzi": "你住在哪儿？",
+      "pinyin": "Nǐ zhù zài nǎr?",
+      "meaning": "Kamu tinggal di mana?"
+    }
+  },
+  {
+    "id": "hsk3-1-135",
+    "sourceId": 135,
+    "sourceWord": "哪些",
+    "hanzi": "哪些",
+    "pinyin": "nǎxiē",
+    "meaning": "yang mana saja",
+    "unitId": "belanja",
+    "example": {
+      "hanzi": "你喜欢哪些水果？",
+      "pinyin": "Nǐ xǐhuan nǎxiē shuǐguǒ?",
+      "meaning": "Buah apa saja yang kamu suka?"
+    }
+  },
+  {
+    "id": "hsk3-1-136",
+    "sourceId": 136,
+    "sourceWord": "那",
+    "hanzi": "那",
+    "pinyin": "nà",
+    "meaning": "itu",
+    "unitId": "tata-bahasa",
+    "example": {
+      "hanzi": "那是我的朋友。",
+      "pinyin": "Nà shì wǒ de péngyou.",
+      "meaning": "Itu temanku."
+    }
+  },
+  {
+    "id": "hsk3-1-137",
+    "sourceId": 137,
+    "sourceWord": "那边",
+    "hanzi": "那边",
+    "pinyin": "nàbiān",
+    "meaning": "sebelah sana",
+    "unitId": "arah",
+    "example": {
+      "hanzi": "医院在那边。",
+      "pinyin": "Yīyuàn zài nàbiān.",
+      "meaning": "Rumah sakit ada di sebelah sana."
+    }
+  },
+  {
+    "id": "hsk3-1-138",
+    "sourceId": 138,
+    "sourceWord": "那个",
+    "hanzi": "那个",
+    "pinyin": "nàge",
+    "meaning": "yang itu",
+    "unitId": "tata-bahasa",
+    "example": {
+      "hanzi": "那个杯子是我的。",
+      "pinyin": "Nàge bēizi shì wǒ de.",
+      "meaning": "Gelas yang itu milikku."
+    }
+  },
+  {
+    "id": "hsk3-1-139",
+    "sourceId": 139,
+    "sourceWord": "那里",
+    "hanzi": "那里",
+    "pinyin": "nàlǐ",
+    "meaning": "di sana",
+    "unitId": "arah",
+    "example": {
+      "hanzi": "我住在那里。",
+      "pinyin": "Wǒ zhù zài nàlǐ.",
+      "meaning": "Aku tinggal di sana."
+    }
+  },
+  {
+    "id": "hsk3-1-140",
+    "sourceId": 140,
+    "sourceWord": "那儿",
+    "hanzi": "那儿",
+    "pinyin": "nàr",
+    "meaning": "di sana",
+    "unitId": "arah",
+    "example": {
+      "hanzi": "他在那儿。",
+      "pinyin": "Tā zài nàr.",
+      "meaning": "Dia ada di sana."
+    }
+  },
+  {
+    "id": "hsk3-1-141",
+    "sourceId": 141,
+    "sourceWord": "那些",
+    "hanzi": "那些",
+    "pinyin": "nàxiē",
+    "meaning": "yang itu semua",
+    "unitId": "tata-bahasa",
+    "example": {
+      "hanzi": "那些书是老师的。",
+      "pinyin": "Nàxiē shū shì lǎoshī de.",
+      "meaning": "Buku-buku itu milik guru."
+    }
+  },
+  {
+    "id": "hsk3-1-142",
+    "sourceId": 142,
+    "sourceWord": "男",
+    "hanzi": "男",
+    "pinyin": "nán",
+    "meaning": "laki-laki",
+    "unitId": "orang",
+    "example": {
+      "hanzi": "他是男学生。",
+      "pinyin": "Tā shì nán xuésheng.",
+      "meaning": "Dia pelajar laki-laki."
+    }
+  },
+  {
+    "id": "hsk3-1-143",
+    "sourceId": 143,
+    "sourceWord": "男朋友",
+    "hanzi": "男朋友",
+    "pinyin": "nánpéngyou",
+    "meaning": "pacar laki-laki",
+    "unitId": "orang",
+    "example": {
+      "hanzi": "她男朋友是医生。",
+      "pinyin": "Tā nánpéngyou shì yīshēng.",
+      "meaning": "Pacar laki-lakinya seorang dokter."
+    }
+  },
+  {
+    "id": "hsk3-1-144",
+    "sourceId": 144,
+    "sourceWord": "呢",
+    "hanzi": "呢",
+    "pinyin": "ne",
+    "meaning": "partikel pertanyaan balik atau topik",
+    "unitId": "tata-bahasa",
+    "example": {
+      "hanzi": "我很好，你呢？",
+      "pinyin": "Wǒ hěn hǎo, nǐ ne?",
+      "meaning": "Aku baik, kalau kamu?"
+    }
+  },
+  {
+    "id": "hsk3-1-145",
+    "sourceId": 145,
+    "sourceWord": "能",
+    "hanzi": "能",
+    "pinyin": "néng",
+    "meaning": "bisa; mampu; boleh",
+    "unitId": "aktivitas",
+    "example": {
+      "hanzi": "我能坐这儿吗？",
+      "pinyin": "Wǒ néng zuò zhèr ma?",
+      "meaning": "Bolehkah aku duduk di sini?"
+    }
+  },
+  {
+    "id": "hsk3-1-146",
+    "sourceId": 146,
+    "sourceWord": "你",
+    "hanzi": "你",
+    "pinyin": "nǐ",
+    "meaning": "kamu",
+    "unitId": "orang",
+    "example": {
+      "hanzi": "你是老师吗？",
+      "pinyin": "Nǐ shì lǎoshī ma?",
+      "meaning": "Apakah kamu guru?"
+    }
+  },
+  {
+    "id": "hsk3-1-147",
+    "sourceId": 147,
+    "sourceWord": "你好",
+    "hanzi": "你好",
+    "pinyin": "nǐ hǎo",
+    "meaning": "halo",
+    "unitId": "salam",
+    "example": {
+      "hanzi": "你好，我叫小明。",
+      "pinyin": "Nǐ hǎo, wǒ jiào Xiǎomíng.",
+      "meaning": "Halo, namaku Xiaoming."
+    }
+  },
+  {
+    "id": "hsk3-1-148",
+    "sourceId": 148,
+    "sourceWord": "你们",
+    "hanzi": "你们",
+    "pinyin": "nǐmen",
+    "meaning": "kalian",
+    "unitId": "orang",
+    "example": {
+      "hanzi": "你们都是学生吗？",
+      "pinyin": "Nǐmen dōu shì xuésheng ma?",
+      "meaning": "Apakah kalian semua pelajar?"
+    }
+  },
+  {
+    "id": "hsk3-1-149",
+    "sourceId": 149,
+    "sourceWord": "年",
+    "hanzi": "年",
+    "pinyin": "nián",
+    "meaning": "tahun",
+    "unitId": "hari",
+    "example": {
+      "hanzi": "一年有十二个月。",
+      "pinyin": "Yì nián yǒu shí'èr ge yuè.",
+      "meaning": "Satu tahun memiliki dua belas bulan."
+    }
+  },
+  {
+    "id": "hsk3-1-150",
+    "sourceId": 150,
+    "sourceWord": "您",
+    "hanzi": "您",
+    "pinyin": "nín",
+    "meaning": "Anda; sapaan hormat",
+    "unitId": "salam",
+    "example": {
+      "hanzi": "您好，请坐。",
+      "pinyin": "Nín hǎo, qǐng zuò.",
+      "meaning": "Halo, silakan duduk."
+    }
+  },
+  {
+    "id": "hsk3-1-151",
+    "sourceId": 151,
+    "sourceWord": "牛奶",
+    "hanzi": "牛奶",
+    "pinyin": "niúnǎi",
+    "meaning": "susu sapi",
+    "unitId": "makanan",
+    "example": {
+      "hanzi": "我每天喝牛奶。",
+      "pinyin": "Wǒ měitiān hē niúnǎi.",
+      "meaning": "Aku minum susu setiap hari."
+    }
+  },
+  {
+    "id": "hsk3-1-152",
+    "sourceId": 152,
+    "sourceWord": "女",
+    "hanzi": "女",
+    "pinyin": "nǚ",
+    "meaning": "perempuan",
+    "unitId": "orang",
+    "example": {
+      "hanzi": "她是女医生。",
+      "pinyin": "Tā shì nǚ yīshēng.",
+      "meaning": "Dia dokter perempuan."
+    }
+  },
+  {
+    "id": "hsk3-1-153",
+    "sourceId": 153,
+    "sourceWord": "女儿",
+    "hanzi": "女儿",
+    "pinyin": "nǚ’ér",
+    "meaning": "anak perempuan",
+    "unitId": "keluarga",
+    "example": {
+      "hanzi": "她女儿是学生。",
+      "pinyin": "Tā nǚ'ér shì xuésheng.",
+      "meaning": "Anak perempuannya pelajar."
+    }
+  },
+  {
+    "id": "hsk3-1-154",
+    "sourceId": 154,
+    "sourceWord": "女朋友",
+    "hanzi": "女朋友",
+    "pinyin": "nǚpéngyou",
+    "meaning": "pacar perempuan",
+    "unitId": "orang",
+    "example": {
+      "hanzi": "我女朋友喜欢读书。",
+      "pinyin": "Wǒ nǚpéngyou xǐhuan dúshū.",
+      "meaning": "Pacar perempuanku suka membaca buku."
+    }
+  },
+  {
+    "id": "hsk3-1-155",
+    "sourceId": 155,
+    "sourceWord": "女士",
+    "hanzi": "女士",
+    "pinyin": "nǚshì",
+    "meaning": "ibu; nyonya; wanita",
+    "unitId": "salam",
+    "example": {
+      "hanzi": "这位女士是老师。",
+      "pinyin": "Zhè wèi nǚshì shì lǎoshī.",
+      "meaning": "Ibu ini seorang guru."
+    }
+  },
+  {
+    "id": "hsk3-1-156",
+    "sourceId": 156,
+    "sourceWord": "朋友",
+    "hanzi": "朋友",
+    "pinyin": "péngyou",
+    "meaning": "teman",
+    "unitId": "orang",
+    "example": {
+      "hanzi": "他是我的朋友。",
+      "pinyin": "Tā shì wǒ de péngyou.",
+      "meaning": "Dia temanku."
+    }
+  },
+  {
+    "id": "hsk3-1-157",
+    "sourceId": 157,
+    "sourceWord": "便宜",
+    "hanzi": "便宜",
+    "pinyin": "piányi",
+    "meaning": "murah",
+    "unitId": "belanja",
+    "example": {
+      "hanzi": "这个杯子很便宜。",
+      "pinyin": "Zhège bēizi hěn piányi.",
+      "meaning": "Gelas ini murah."
+    }
+  },
+  {
+    "id": "hsk3-1-158",
+    "sourceId": 158,
+    "sourceWord": "漂亮",
+    "hanzi": "漂亮",
+    "pinyin": "piàoliang",
+    "meaning": "cantik; indah",
+    "unitId": "sifat",
+    "example": {
+      "hanzi": "这件衣服很漂亮。",
+      "pinyin": "Zhè jiàn yīfu hěn piàoliang.",
+      "meaning": "Pakaian ini indah."
+    }
+  },
+  {
+    "id": "hsk3-1-159",
+    "sourceId": 159,
+    "sourceWord": "苹果",
+    "hanzi": "苹果",
+    "pinyin": "píngguǒ",
+    "meaning": "apel",
+    "unitId": "makanan",
+    "example": {
+      "hanzi": "我喜欢吃苹果。",
+      "pinyin": "Wǒ xǐhuan chī píngguǒ.",
+      "meaning": "Aku suka makan apel."
+    }
+  },
+  {
+    "id": "hsk3-1-160",
+    "sourceId": 160,
+    "sourceWord": "七",
+    "hanzi": "七",
+    "pinyin": "qī",
+    "meaning": "tujuh",
+    "unitId": "angka",
+    "example": {
+      "hanzi": "我七点去学校。",
+      "pinyin": "Wǒ qī diǎn qù xuéxiào.",
+      "meaning": "Aku pergi ke sekolah pukul tujuh."
+    }
+  },
+  {
+    "id": "hsk3-1-161",
+    "sourceId": 161,
+    "sourceWord": "起床",
+    "hanzi": "起床",
+    "pinyin": "qǐchuáng",
+    "meaning": "bangun tidur",
+    "unitId": "kegiatan",
+    "example": {
+      "hanzi": "我早上六点起床。",
+      "pinyin": "Wǒ zǎoshang liù diǎn qǐchuáng.",
+      "meaning": "Aku bangun pukul enam pagi."
+    }
+  },
+  {
+    "id": "hsk3-1-162",
+    "sourceId": 162,
+    "sourceWord": "千",
+    "hanzi": "千",
+    "pinyin": "qiān",
+    "meaning": "seribu",
+    "unitId": "angka",
+    "example": {
+      "hanzi": "这个手机一千元。",
+      "pinyin": "Zhège shǒujī yì qiān yuán.",
+      "meaning": "Ponsel ini seribu yuan."
+    }
+  },
+  {
+    "id": "hsk3-1-163",
+    "sourceId": 163,
+    "sourceWord": "前",
+    "hanzi": "前",
+    "pinyin": "qián",
+    "meaning": "depan; sebelum",
+    "unitId": "arah",
+    "example": {
+      "hanzi": "吃饭前请洗手。",
+      "pinyin": "Chī fàn qián qǐng xǐ shǒu.",
+      "meaning": "Tolong cuci tangan sebelum makan."
+    }
+  },
+  {
+    "id": "hsk3-1-164",
+    "sourceId": 164,
+    "sourceWord": "钱",
+    "hanzi": "钱",
+    "pinyin": "qián",
+    "meaning": "uang",
+    "unitId": "belanja",
+    "example": {
+      "hanzi": "我没有钱。",
+      "pinyin": "Wǒ méiyǒu qián.",
+      "meaning": "Aku tidak punya uang."
+    }
+  },
+  {
+    "id": "hsk3-1-165",
+    "sourceId": 165,
+    "sourceWord": "请",
+    "hanzi": "请",
+    "pinyin": "qǐng",
+    "meaning": "silakan; tolong",
+    "unitId": "salam",
+    "example": {
+      "hanzi": "请坐。",
+      "pinyin": "Qǐng zuò.",
+      "meaning": "Silakan duduk."
+    }
+  },
+  {
+    "id": "hsk3-1-166",
+    "sourceId": 166,
+    "sourceWord": "请问",
+    "hanzi": "请问",
+    "pinyin": "qǐngwèn",
+    "meaning": "permisi, boleh bertanya",
+    "unitId": "salam",
+    "example": {
+      "hanzi": "请问，医院在哪里？",
+      "pinyin": "Qǐngwèn, yīyuàn zài nǎlǐ?",
+      "meaning": "Permisi, rumah sakit di mana?"
+    }
+  },
+  {
+    "id": "hsk3-1-167",
+    "sourceId": 167,
+    "sourceWord": "去",
+    "hanzi": "去",
+    "pinyin": "qù",
+    "meaning": "pergi",
+    "unitId": "perjalanan",
+    "example": {
+      "hanzi": "我们去商店。",
+      "pinyin": "Wǒmen qù shāngdiàn.",
+      "meaning": "Kami pergi ke toko."
+    }
+  },
+  {
+    "id": "hsk3-1-168",
+    "sourceId": 168,
+    "sourceWord": "去年",
+    "hanzi": "去年",
+    "pinyin": "qùnián",
+    "meaning": "tahun lalu",
+    "unitId": "hari",
+    "example": {
+      "hanzi": "去年我在中国。",
+      "pinyin": "Qùnián wǒ zài Zhōngguó.",
+      "meaning": "Tahun lalu aku berada di Tiongkok."
+    }
+  },
+  {
+    "id": "hsk3-1-169",
+    "sourceId": 169,
+    "sourceWord": "热",
+    "hanzi": "热",
+    "pinyin": "rè",
+    "meaning": "panas",
+    "unitId": "sifat",
+    "example": {
+      "hanzi": "今天太热了。",
+      "pinyin": "Jīntiān tài rè le.",
+      "meaning": "Hari ini panas sekali."
+    }
+  },
+  {
+    "id": "hsk3-1-170",
+    "sourceId": 170,
+    "sourceWord": "人",
+    "hanzi": "人",
+    "pinyin": "rén",
+    "meaning": "orang",
+    "unitId": "orang",
+    "example": {
+      "hanzi": "他是中国人。",
+      "pinyin": "Tā shì Zhōngguó rén.",
+      "meaning": "Dia orang Tiongkok."
+    }
+  },
+  {
+    "id": "hsk3-1-171",
+    "sourceId": 171,
+    "sourceWord": "认识",
+    "hanzi": "认识",
+    "pinyin": "rènshi",
+    "meaning": "mengenal",
+    "unitId": "orang",
+    "example": {
+      "hanzi": "你认识她吗？",
+      "pinyin": "Nǐ rènshi tā ma?",
+      "meaning": "Apakah kamu mengenalnya?"
+    }
+  },
+  {
+    "id": "hsk3-1-172",
+    "sourceId": 172,
+    "sourceWord": "日",
+    "hanzi": "日",
+    "pinyin": "rì",
+    "meaning": "hari; tanggal dalam bentuk formal",
+    "unitId": "hari",
+    "example": {
+      "hanzi": "今天五月一日。",
+      "pinyin": "Jīntiān wǔ yuè yī rì.",
+      "meaning": "Hari ini tanggal satu Mei."
+    }
+  },
+  {
+    "id": "hsk3-1-173",
+    "sourceId": 173,
+    "sourceWord": "三",
+    "hanzi": "三",
+    "pinyin": "sān",
+    "meaning": "tiga",
+    "unitId": "angka",
+    "example": {
+      "hanzi": "桌子上有三个杯子。",
+      "pinyin": "Zhuōzi shàng yǒu sān ge bēizi.",
+      "meaning": "Ada tiga gelas di atas meja."
+    }
+  },
+  {
+    "id": "hsk3-1-174",
+    "sourceId": 174,
+    "sourceWord": "商店",
+    "hanzi": "商店",
+    "pinyin": "shāngdiàn",
+    "meaning": "toko",
+    "unitId": "belanja",
+    "example": {
+      "hanzi": "商店里有水果。",
+      "pinyin": "Shāngdiàn lǐ yǒu shuǐguǒ.",
+      "meaning": "Ada buah di dalam toko."
+    }
+  },
+  {
+    "id": "hsk3-1-175",
+    "sourceId": 175,
+    "sourceWord": "上",
+    "hanzi": "上",
+    "pinyin": "shàng",
+    "meaning": "atas; naik",
+    "unitId": "tempat",
+    "example": {
+      "hanzi": "书在桌子上。",
+      "pinyin": "Shū zài zhuōzi shàng.",
+      "meaning": "Buku ada di atas meja."
+    }
+  },
+  {
+    "id": "hsk3-1-176",
+    "sourceId": 176,
+    "sourceWord": "上班",
+    "hanzi": "上班",
+    "pinyin": "shàngbān",
+    "meaning": "mulai kerja; bekerja",
+    "unitId": "pekerjaan",
+    "example": {
+      "hanzi": "我九点上班。",
+      "pinyin": "Wǒ jiǔ diǎn shàngbān.",
+      "meaning": "Aku mulai bekerja pukul sembilan."
+    }
+  },
+  {
+    "id": "hsk3-1-177",
+    "sourceId": 177,
+    "sourceWord": "上课",
+    "hanzi": "上课",
+    "pinyin": "shàngkè",
+    "meaning": "mengikuti atau mengajar kelas",
+    "unitId": "pendidikan",
+    "example": {
+      "hanzi": "我们八点上课。",
+      "pinyin": "Wǒmen bā diǎn shàngkè.",
+      "meaning": "Kami mulai kelas pukul delapan."
+    }
+  },
+  {
+    "id": "hsk3-1-178",
+    "sourceId": 178,
+    "sourceWord": "上午",
+    "hanzi": "上午",
+    "pinyin": "shàngwǔ",
+    "meaning": "pagi menjelang siang",
+    "unitId": "waktu",
+    "example": {
+      "hanzi": "我上午学习汉语。",
+      "pinyin": "Wǒ shàngwǔ xuéxí Hànyǔ.",
+      "meaning": "Aku belajar Mandarin pada pagi hari."
+    }
+  },
+  {
+    "id": "hsk3-1-179",
+    "sourceId": 179,
+    "sourceWord": "上学",
+    "hanzi": "上学",
+    "pinyin": "shàngxué",
+    "meaning": "bersekolah; pergi sekolah",
+    "unitId": "pendidikan",
+    "example": {
+      "hanzi": "弟弟去上学了。",
+      "pinyin": "Dìdi qù shàngxué le.",
+      "meaning": "Adik laki-laki sudah pergi sekolah."
+    }
+  },
+  {
+    "id": "hsk3-1-180",
+    "sourceId": 180,
+    "sourceWord": "少",
+    "hanzi": "少",
+    "pinyin": "shǎo",
+    "meaning": "sedikit",
+    "unitId": "sifat",
+    "example": {
+      "hanzi": "这里的东西很少。",
+      "pinyin": "Zhèlǐ de dōngxi hěn shǎo.",
+      "meaning": "Barang di sini sedikit."
+    }
+  },
+  {
+    "id": "hsk3-1-181",
+    "sourceId": 181,
+    "sourceWord": "谁",
+    "hanzi": "谁",
+    "pinyin": "shéi",
+    "meaning": "siapa",
+    "unitId": "orang",
+    "example": {
+      "hanzi": "他是谁？",
+      "pinyin": "Tā shì shéi?",
+      "meaning": "Siapa dia?"
+    }
+  },
+  {
+    "id": "hsk3-1-182",
+    "sourceId": 182,
+    "sourceWord": "什么",
+    "hanzi": "什么",
+    "pinyin": "shénme",
+    "meaning": "apa",
+    "unitId": "orang",
+    "example": {
+      "hanzi": "你想吃什么？",
+      "pinyin": "Nǐ xiǎng chī shénme?",
+      "meaning": "Kamu ingin makan apa?"
+    }
+  },
+  {
+    "id": "hsk3-1-183",
+    "sourceId": 183,
+    "sourceWord": "生病",
+    "hanzi": "生病",
+    "pinyin": "shēngbìng",
+    "meaning": "jatuh sakit",
+    "unitId": "kesehatan",
+    "example": {
+      "hanzi": "我生病了，今天休息。",
+      "pinyin": "Wǒ shēngbìng le, jīntiān xiūxi.",
+      "meaning": "Aku sakit, hari ini istirahat."
+    }
+  },
+  {
+    "id": "hsk3-1-184",
+    "sourceId": 184,
+    "sourceWord": "十",
+    "hanzi": "十",
+    "pinyin": "shí",
+    "meaning": "sepuluh",
+    "unitId": "angka",
+    "example": {
+      "hanzi": "我有十本书。",
+      "pinyin": "Wǒ yǒu shí běn shū.",
+      "meaning": "Aku punya sepuluh buku."
+    }
+  },
+  {
+    "id": "hsk3-1-185",
+    "sourceId": 185,
+    "sourceWord": "时候",
+    "hanzi": "时候",
+    "pinyin": "shíhou",
+    "meaning": "waktu; saat",
+    "unitId": "waktu",
+    "example": {
+      "hanzi": "你什么时候来？",
+      "pinyin": "Nǐ shénme shíhou lái?",
+      "meaning": "Kapan kamu datang?"
+    }
+  },
+  {
+    "id": "hsk3-1-186",
+    "sourceId": 186,
+    "sourceWord": "时间",
+    "hanzi": "时间",
+    "pinyin": "shíjiān",
+    "meaning": "waktu",
+    "unitId": "waktu",
+    "example": {
+      "hanzi": "你明天有时间吗？",
+      "pinyin": "Nǐ míngtiān yǒu shíjiān ma?",
+      "meaning": "Apakah kamu punya waktu besok?"
+    }
+  },
+  {
+    "id": "hsk3-1-187",
+    "sourceId": 187,
+    "sourceWord": "事",
+    "hanzi": "事",
+    "pinyin": "shì",
+    "meaning": "urusan; hal",
+    "unitId": "pekerjaan",
+    "example": {
+      "hanzi": "我今天有事。",
+      "pinyin": "Wǒ jīntiān yǒu shì.",
+      "meaning": "Aku ada urusan hari ini."
+    }
+  },
+  {
+    "id": "hsk3-1-188",
+    "sourceId": 188,
+    "sourceWord": "是",
+    "hanzi": "是",
+    "pinyin": "shì",
+    "meaning": "adalah",
+    "unitId": "tata-bahasa",
+    "example": {
+      "hanzi": "我是学生。",
+      "pinyin": "Wǒ shì xuésheng.",
+      "meaning": "Aku pelajar."
+    }
+  },
+  {
+    "id": "hsk3-1-189",
+    "sourceId": 189,
+    "sourceWord": "手机",
+    "hanzi": "手机",
+    "pinyin": "shǒujī",
+    "meaning": "ponsel",
+    "unitId": "rumah",
+    "example": {
+      "hanzi": "我的手机在桌子上。",
+      "pinyin": "Wǒ de shǒujī zài zhuōzi shàng.",
+      "meaning": "Ponselku ada di atas meja."
+    }
+  },
+  {
+    "id": "hsk3-1-190",
+    "sourceId": 190,
+    "sourceWord": "书",
+    "hanzi": "书",
+    "pinyin": "shū",
+    "meaning": "buku",
+    "unitId": "belajar",
+    "example": {
+      "hanzi": "这本书很好。",
+      "pinyin": "Zhè běn shū hěn hǎo.",
+      "meaning": "Buku ini bagus."
+    }
+  },
+  {
+    "id": "hsk3-1-191",
+    "sourceId": 191,
+    "sourceWord": "书店",
+    "hanzi": "书店",
+    "pinyin": "shūdiàn",
+    "meaning": "toko buku",
+    "unitId": "tempat",
+    "example": {
+      "hanzi": "我去书店买书。",
+      "pinyin": "Wǒ qù shūdiàn mǎi shū.",
+      "meaning": "Aku pergi membeli buku di toko buku."
+    }
+  },
+  {
+    "id": "hsk3-1-192",
+    "sourceId": 192,
+    "sourceWord": "水",
+    "hanzi": "水",
+    "pinyin": "shuǐ",
+    "meaning": "air",
+    "unitId": "makanan",
+    "example": {
+      "hanzi": "杯子里没有水。",
+      "pinyin": "Bēizi lǐ méiyǒu shuǐ.",
+      "meaning": "Tidak ada air di dalam gelas."
+    }
+  },
+  {
+    "id": "hsk3-1-193",
+    "sourceId": 193,
+    "sourceWord": "水果",
+    "hanzi": "水果",
+    "pinyin": "shuǐguǒ",
+    "meaning": "buah",
+    "unitId": "makanan",
+    "example": {
+      "hanzi": "我买了水果。",
+      "pinyin": "Wǒ mǎi le shuǐguǒ.",
+      "meaning": "Aku sudah membeli buah."
+    }
+  },
+  {
+    "id": "hsk3-1-194",
+    "sourceId": 194,
+    "sourceWord": "睡",
+    "hanzi": "睡",
+    "pinyin": "shuì",
+    "meaning": "tidur",
+    "unitId": "kegiatan",
+    "example": {
+      "hanzi": "我想睡一会儿。",
+      "pinyin": "Wǒ xiǎng shuì yíhuìr.",
+      "meaning": "Aku ingin tidur sebentar."
+    }
+  },
+  {
+    "id": "hsk3-1-195",
+    "sourceId": 195,
+    "sourceWord": "睡觉",
+    "hanzi": "睡觉",
+    "pinyin": "shuìjiào",
+    "meaning": "tidur",
+    "unitId": "aktivitas",
+    "example": {
+      "hanzi": "我十点睡觉。",
+      "pinyin": "Wǒ shí diǎn shuìjiào.",
+      "meaning": "Aku tidur pukul sepuluh."
+    }
+  },
+  {
+    "id": "hsk3-1-196",
+    "sourceId": 196,
+    "sourceWord": "说",
+    "hanzi": "说",
+    "pinyin": "shuō",
+    "meaning": "berbicara; mengatakan",
+    "unitId": "belajar",
+    "example": {
+      "hanzi": "请说汉语。",
+      "pinyin": "Qǐng shuō Hànyǔ.",
+      "meaning": "Silakan berbicara Mandarin."
+    }
+  },
+  {
+    "id": "hsk3-1-197",
+    "sourceId": 197,
+    "sourceWord": "说话",
+    "hanzi": "说话",
+    "pinyin": "shuōhuà",
+    "meaning": "berbicara",
+    "unitId": "belajar",
+    "example": {
+      "hanzi": "请不要说话。",
+      "pinyin": "Qǐng bú yào shuōhuà.",
+      "meaning": "Tolong jangan berbicara."
+    }
+  },
+  {
+    "id": "hsk3-1-198",
+    "sourceId": 198,
+    "sourceWord": "四",
+    "hanzi": "四",
+    "pinyin": "sì",
+    "meaning": "empat",
+    "unitId": "angka",
+    "example": {
+      "hanzi": "我买四个苹果。",
+      "pinyin": "Wǒ mǎi sì ge píngguǒ.",
+      "meaning": "Aku membeli empat apel."
+    }
+  },
+  {
+    "id": "hsk3-1-199",
+    "sourceId": 199,
+    "sourceWord": "岁",
+    "hanzi": "岁",
+    "pinyin": "suì",
+    "meaning": "tahun umur",
+    "unitId": "angka",
+    "example": {
+      "hanzi": "你女儿几岁？",
+      "pinyin": "Nǐ nǚ'ér jǐ suì?",
+      "meaning": "Berapa umur anak perempuanmu?"
+    }
+  },
+  {
+    "id": "hsk3-1-200",
+    "sourceId": 200,
+    "sourceWord": "他",
+    "hanzi": "他",
+    "pinyin": "tā",
+    "meaning": "dia laki-laki",
+    "unitId": "orang",
+    "example": {
+      "hanzi": "他在学校。",
+      "pinyin": "Tā zài xuéxiào.",
+      "meaning": "Dia ada di sekolah."
+    }
+  },
+  {
+    "id": "hsk3-1-201",
+    "sourceId": 201,
+    "sourceWord": "他们",
+    "hanzi": "他们",
+    "pinyin": "tāmen",
+    "meaning": "mereka laki-laki atau campuran",
+    "unitId": "orang",
+    "example": {
+      "hanzi": "他们在学校。",
+      "pinyin": "Tāmen zài xuéxiào.",
+      "meaning": "Mereka ada di sekolah."
+    }
+  },
+  {
+    "id": "hsk3-1-202",
+    "sourceId": 202,
+    "sourceWord": "它",
+    "hanzi": "它",
+    "pinyin": "tā",
+    "meaning": "dia atau itu untuk benda dan hewan",
+    "unitId": "orang",
+    "example": {
+      "hanzi": "它是我的猫。",
+      "pinyin": "Tā shì wǒ de māo.",
+      "meaning": "Itu kucingku."
+    }
+  },
+  {
+    "id": "hsk3-1-203",
+    "sourceId": 203,
+    "sourceWord": "它们",
+    "hanzi": "它们",
+    "pinyin": "tāmen",
+    "meaning": "mereka untuk benda dan hewan",
+    "unitId": "orang",
+    "example": {
+      "hanzi": "它们都很小。",
+      "pinyin": "Tāmen dōu hěn xiǎo.",
+      "meaning": "Mereka semuanya kecil."
+    }
+  },
+  {
+    "id": "hsk3-1-204",
+    "sourceId": 204,
+    "sourceWord": "她",
+    "hanzi": "她",
+    "pinyin": "tā",
+    "meaning": "dia perempuan",
+    "unitId": "orang",
+    "example": {
+      "hanzi": "她喜欢看电影。",
+      "pinyin": "Tā xǐhuan kàn diànyǐng.",
+      "meaning": "Dia suka menonton film."
+    }
+  },
+  {
+    "id": "hsk3-1-205",
+    "sourceId": 205,
+    "sourceWord": "她们",
+    "hanzi": "她们",
+    "pinyin": "tāmen",
+    "meaning": "mereka perempuan",
+    "unitId": "orang",
+    "example": {
+      "hanzi": "她们是我的同学。",
+      "pinyin": "Tāmen shì wǒ de tóngxué.",
+      "meaning": "Mereka teman-teman sekelasku."
+    }
+  },
+  {
+    "id": "hsk3-1-206",
+    "sourceId": 206,
+    "sourceWord": "太",
+    "hanzi": "太",
+    "pinyin": "tài",
+    "meaning": "terlalu; sangat",
+    "unitId": "sifat",
+    "example": {
+      "hanzi": "这个杯子太大了。",
+      "pinyin": "Zhège bēizi tài dà le.",
+      "meaning": "Gelas ini terlalu besar."
+    }
+  },
+  {
+    "id": "hsk3-1-207",
+    "sourceId": 207,
+    "sourceWord": "天",
+    "hanzi": "天",
+    "pinyin": "tiān",
+    "meaning": "hari; langit",
+    "unitId": "hari",
+    "example": {
+      "hanzi": "我在这里住三天。",
+      "pinyin": "Wǒ zài zhèlǐ zhù sān tiān.",
+      "meaning": "Aku tinggal di sini selama tiga hari."
+    }
+  },
+  {
+    "id": "hsk3-1-208",
+    "sourceId": 208,
+    "sourceWord": "天气",
+    "hanzi": "天气",
+    "pinyin": "tiānqì",
+    "meaning": "cuaca",
+    "unitId": "hari",
+    "example": {
+      "hanzi": "今天天气怎么样？",
+      "pinyin": "Jīntiān tiānqì zěnmeyàng?",
+      "meaning": "Bagaimana cuaca hari ini?"
+    }
+  },
+  {
+    "id": "hsk3-1-209",
+    "sourceId": 209,
+    "sourceWord": "听",
+    "hanzi": "听",
+    "pinyin": "tīng",
+    "meaning": "mendengarkan",
+    "unitId": "belajar",
+    "example": {
+      "hanzi": "请听老师说。",
+      "pinyin": "Qǐng tīng lǎoshī shuō.",
+      "meaning": "Tolong dengarkan guru berbicara."
+    }
+  },
+  {
+    "id": "hsk3-1-210",
+    "sourceId": 210,
+    "sourceWord": "听见",
+    "hanzi": "听见",
+    "pinyin": "tīngjiàn",
+    "meaning": "mendengar; berhasil mendengar",
+    "unitId": "belajar",
+    "example": {
+      "hanzi": "我听见你说话了。",
+      "pinyin": "Wǒ tīngjiàn nǐ shuōhuà le.",
+      "meaning": "Aku mendengar kamu berbicara."
+    }
+  },
+  {
+    "id": "hsk3-1-211",
+    "sourceId": 211,
+    "sourceWord": "同学",
+    "hanzi": "同学",
+    "pinyin": "tóngxué",
+    "meaning": "teman sekelas",
+    "unitId": "belajar",
+    "example": {
+      "hanzi": "他是我的同学。",
+      "pinyin": "Tā shì wǒ de tóngxué.",
+      "meaning": "Dia teman sekelasku."
+    }
+  },
+  {
+    "id": "hsk3-1-212",
+    "sourceId": 212,
+    "sourceWord": "外",
+    "hanzi": "外",
+    "pinyin": "wài",
+    "meaning": "luar",
+    "unitId": "arah",
+    "example": {
+      "hanzi": "学校外有商店。",
+      "pinyin": "Xuéxiào wài yǒu shāngdiàn.",
+      "meaning": "Ada toko di luar sekolah."
+    }
+  },
+  {
+    "id": "hsk3-1-213",
+    "sourceId": 213,
+    "sourceWord": "外边",
+    "hanzi": "外边",
+    "pinyin": "wàibian",
+    "meaning": "di luar",
+    "unitId": "arah",
+    "example": {
+      "hanzi": "孩子们在外边玩。",
+      "pinyin": "Háizimen zài wàibian wán.",
+      "meaning": "Anak-anak bermain di luar."
+    }
+  },
+  {
+    "id": "hsk3-1-214",
+    "sourceId": 214,
+    "sourceWord": "玩",
+    "hanzi": "玩",
+    "pinyin": "wán",
+    "meaning": "bermain",
+    "unitId": "kegiatan",
+    "example": {
+      "hanzi": "我们一起玩吧。",
+      "pinyin": "Wǒmen yìqǐ wán ba.",
+      "meaning": "Ayo bermain bersama."
+    }
+  },
+  {
+    "id": "hsk3-1-215",
+    "sourceId": 215,
+    "sourceWord": "晚",
+    "hanzi": "晚",
+    "pinyin": "wǎn",
+    "meaning": "malam; terlambat",
+    "unitId": "waktu",
+    "example": {
+      "hanzi": "现在太晚了。",
+      "pinyin": "Xiànzài tài wǎn le.",
+      "meaning": "Sekarang sudah terlalu larut."
+    }
+  },
+  {
+    "id": "hsk3-1-216",
+    "sourceId": 216,
+    "sourceWord": "晚饭",
+    "hanzi": "晚饭",
+    "pinyin": "wǎnfàn",
+    "meaning": "makan malam",
+    "unitId": "makanan",
+    "example": {
+      "hanzi": "我六点吃晚饭。",
+      "pinyin": "Wǒ liù diǎn chī wǎnfàn.",
+      "meaning": "Aku makan malam pukul enam."
+    }
+  },
+  {
+    "id": "hsk3-1-217",
+    "sourceId": 217,
+    "sourceWord": "晚上",
+    "hanzi": "晚上",
+    "pinyin": "wǎnshang",
+    "meaning": "malam hari",
+    "unitId": "waktu",
+    "example": {
+      "hanzi": "我晚上看书。",
+      "pinyin": "Wǒ wǎnshang kàn shū.",
+      "meaning": "Aku membaca buku pada malam hari."
+    }
+  },
+  {
+    "id": "hsk3-1-218",
+    "sourceId": 218,
+    "sourceWord": "喂1",
+    "hanzi": "喂",
+    "pinyin": "wèi",
+    "meaning": "halo saat menelepon",
+    "unitId": "salam",
+    "example": {
+      "hanzi": "喂，你好！",
+      "pinyin": "Wèi, nǐ hǎo!",
+      "meaning": "Halo!"
+    }
+  },
+  {
+    "id": "hsk3-1-219",
+    "sourceId": 219,
+    "sourceWord": "问",
+    "hanzi": "问",
+    "pinyin": "wèn",
+    "meaning": "bertanya",
+    "unitId": "belajar",
+    "example": {
+      "hanzi": "我想问你一个问题。",
+      "pinyin": "Wǒ xiǎng wèn nǐ yí ge wèntí.",
+      "meaning": "Aku ingin mengajukan satu pertanyaan kepadamu."
+    }
+  },
+  {
+    "id": "hsk3-1-220",
+    "sourceId": 220,
+    "sourceWord": "问题",
+    "hanzi": "问题",
+    "pinyin": "wèntí",
+    "meaning": "pertanyaan; masalah",
+    "unitId": "belajar",
+    "example": {
+      "hanzi": "这个问题很难。",
+      "pinyin": "Zhège wèntí hěn nán.",
+      "meaning": "Pertanyaan ini sulit."
+    }
+  },
+  {
+    "id": "hsk3-1-221",
+    "sourceId": 221,
+    "sourceWord": "我",
+    "hanzi": "我",
+    "pinyin": "wǒ",
+    "meaning": "saya; aku",
+    "unitId": "orang",
+    "example": {
+      "hanzi": "我叫小明。",
+      "pinyin": "Wǒ jiào Xiǎomíng.",
+      "meaning": "Namaku Xiaoming."
+    }
+  },
+  {
+    "id": "hsk3-1-222",
+    "sourceId": 222,
+    "sourceWord": "我们",
+    "hanzi": "我们",
+    "pinyin": "wǒmen",
+    "meaning": "kami; kita",
+    "unitId": "orang",
+    "example": {
+      "hanzi": "我们一起学习。",
+      "pinyin": "Wǒmen yìqǐ xuéxí.",
+      "meaning": "Kita belajar bersama."
+    }
+  },
+  {
+    "id": "hsk3-1-223",
+    "sourceId": 223,
+    "sourceWord": "五",
+    "hanzi": "五",
+    "pinyin": "wǔ",
+    "meaning": "lima",
+    "unitId": "angka",
+    "example": {
+      "hanzi": "我有五块钱。",
+      "pinyin": "Wǒ yǒu wǔ kuài qián.",
+      "meaning": "Aku punya lima yuan."
+    }
+  },
+  {
+    "id": "hsk3-1-224",
+    "sourceId": 224,
+    "sourceWord": "午饭",
+    "hanzi": "午饭",
+    "pinyin": "wǔfàn",
+    "meaning": "makan siang",
+    "unitId": "makanan",
+    "example": {
+      "hanzi": "你吃午饭了吗？",
+      "pinyin": "Nǐ chī wǔfàn le ma?",
+      "meaning": "Apakah kamu sudah makan siang?"
+    }
+  },
+  {
+    "id": "hsk3-1-225",
+    "sourceId": 225,
+    "sourceWord": "喜欢",
+    "hanzi": "喜欢",
+    "pinyin": "xǐhuan",
+    "meaning": "suka; menyukai",
+    "unitId": "sifat",
+    "example": {
+      "hanzi": "你喜欢喝茶吗？",
+      "pinyin": "Nǐ xǐhuan hē chá ma?",
+      "meaning": "Apakah kamu suka minum teh?"
+    }
+  },
+  {
+    "id": "hsk3-1-226",
+    "sourceId": 226,
+    "sourceWord": "下",
+    "hanzi": "下",
+    "pinyin": "xià",
+    "meaning": "bawah; turun; berikutnya",
+    "unitId": "tempat",
+    "example": {
+      "hanzi": "狗在桌子下。",
+      "pinyin": "Gǒu zài zhuōzi xià.",
+      "meaning": "Anjing ada di bawah meja."
+    }
+  },
+  {
+    "id": "hsk3-1-227",
+    "sourceId": 227,
+    "sourceWord": "下班",
+    "hanzi": "下班",
+    "pinyin": "xiàbān",
+    "meaning": "selesai kerja; pulang kerja",
+    "unitId": "pekerjaan",
+    "example": {
+      "hanzi": "爸爸五点下班。",
+      "pinyin": "Bàba wǔ diǎn xiàbān.",
+      "meaning": "Ayah selesai bekerja pukul lima."
+    }
+  },
+  {
+    "id": "hsk3-1-228",
+    "sourceId": 228,
+    "sourceWord": "下课",
+    "hanzi": "下课",
+    "pinyin": "xiàkè",
+    "meaning": "kelas selesai",
+    "unitId": "pendidikan",
+    "example": {
+      "hanzi": "下课了，我们回家吧。",
+      "pinyin": "Xiàkè le, wǒmen huí jiā ba.",
+      "meaning": "Kelas sudah selesai, ayo kita pulang."
+    }
+  },
+  {
+    "id": "hsk3-1-229",
+    "sourceId": 229,
+    "sourceWord": "下午",
+    "hanzi": "下午",
+    "pinyin": "xiàwǔ",
+    "meaning": "siang hingga sore",
+    "unitId": "waktu",
+    "example": {
+      "hanzi": "我下午三点回家。",
+      "pinyin": "Wǒ xiàwǔ sān diǎn huí jiā.",
+      "meaning": "Aku pulang pukul tiga sore."
+    }
+  },
+  {
+    "id": "hsk3-1-230",
+    "sourceId": 230,
+    "sourceWord": "下雨",
+    "hanzi": "下雨",
+    "pinyin": "xià yǔ",
+    "meaning": "turun hujan",
+    "unitId": "hari",
+    "example": {
+      "hanzi": "今天下雨了。",
+      "pinyin": "Jīntiān xià yǔ le.",
+      "meaning": "Hari ini hujan."
+    }
+  },
+  {
+    "id": "hsk3-1-231",
+    "sourceId": 231,
+    "sourceWord": "先生",
+    "hanzi": "先生",
+    "pinyin": "xiānsheng",
+    "meaning": "bapak; tuan",
+    "unitId": "salam",
+    "example": {
+      "hanzi": "王先生，你好！",
+      "pinyin": "Wáng xiānsheng, nǐ hǎo!",
+      "meaning": "Halo, Pak Wang!"
+    }
+  },
+  {
+    "id": "hsk3-1-232",
+    "sourceId": 232,
+    "sourceWord": "现在",
+    "hanzi": "现在",
+    "pinyin": "xiànzài",
+    "meaning": "sekarang",
+    "unitId": "waktu",
+    "example": {
+      "hanzi": "你现在在哪儿？",
+      "pinyin": "Nǐ xiànzài zài nǎr?",
+      "meaning": "Sekarang kamu di mana?"
+    }
+  },
+  {
+    "id": "hsk3-1-233",
+    "sourceId": 233,
+    "sourceWord": "想",
+    "hanzi": "想",
+    "pinyin": "xiǎng",
+    "meaning": "ingin; berpikir; rindu",
+    "unitId": "aktivitas",
+    "example": {
+      "hanzi": "我想喝水。",
+      "pinyin": "Wǒ xiǎng hē shuǐ.",
+      "meaning": "Aku ingin minum air."
+    }
+  },
+  {
+    "id": "hsk3-1-234",
+    "sourceId": 234,
+    "sourceWord": "小",
+    "hanzi": "小",
+    "pinyin": "xiǎo",
+    "meaning": "kecil",
+    "unitId": "sifat",
+    "example": {
+      "hanzi": "这个苹果很小。",
+      "pinyin": "Zhège píngguǒ hěn xiǎo.",
+      "meaning": "Apel ini kecil."
+    }
+  },
+  {
+    "id": "hsk3-1-235",
+    "sourceId": 235,
+    "sourceWord": "小朋友",
+    "hanzi": "小朋友",
+    "pinyin": "xiǎopéngyou",
+    "meaning": "anak kecil; sapaan untuk anak",
+    "unitId": "keluarga",
+    "example": {
+      "hanzi": "小朋友，你叫什么名字？",
+      "pinyin": "Xiǎopéngyǒu, nǐ jiào shénme míngzi?",
+      "meaning": "Adik kecil, siapa namamu?"
+    }
+  },
+  {
+    "id": "hsk3-1-236",
+    "sourceId": 236,
+    "sourceWord": "小时",
+    "hanzi": "小时",
+    "pinyin": "xiǎoshí",
+    "meaning": "jam sebagai durasi",
+    "unitId": "waktu",
+    "example": {
+      "hanzi": "我学习了一个小时。",
+      "pinyin": "Wǒ xuéxí le yí ge xiǎoshí.",
+      "meaning": "Aku sudah belajar selama satu jam."
+    }
+  },
+  {
+    "id": "hsk3-1-237",
+    "sourceId": 237,
+    "sourceWord": "小学",
+    "hanzi": "小学",
+    "pinyin": "xiǎoxué",
+    "meaning": "sekolah dasar",
+    "unitId": "pendidikan",
+    "example": {
+      "hanzi": "我家前边有小学。",
+      "pinyin": "Wǒ jiā qiánbian yǒu xiǎoxué.",
+      "meaning": "Ada sekolah dasar di depan rumahku."
+    }
+  },
+  {
+    "id": "hsk3-1-238",
+    "sourceId": 238,
+    "sourceWord": "小学生",
+    "hanzi": "小学生",
+    "pinyin": "xiǎoxuésheng",
+    "meaning": "murid sekolah dasar",
+    "unitId": "pendidikan",
+    "example": {
+      "hanzi": "我妹妹是小学生。",
+      "pinyin": "Wǒ mèimei shì xiǎoxuéshēng.",
+      "meaning": "Adik perempuanku murid sekolah dasar."
+    }
+  },
+  {
+    "id": "hsk3-1-239",
+    "sourceId": 239,
+    "sourceWord": "些",
+    "hanzi": "些",
+    "pinyin": "xiē",
+    "meaning": "beberapa",
+    "unitId": "belanja",
+    "example": {
+      "hanzi": "我想买些水果。",
+      "pinyin": "Wǒ xiǎng mǎi xiē shuǐguǒ.",
+      "meaning": "Aku ingin membeli beberapa buah."
+    }
+  },
+  {
+    "id": "hsk3-1-240",
+    "sourceId": 240,
+    "sourceWord": "写",
+    "hanzi": "写",
+    "pinyin": "xiě",
+    "meaning": "menulis",
+    "unitId": "belajar",
+    "example": {
+      "hanzi": "我会写这个字。",
+      "pinyin": "Wǒ huì xiě zhège zì.",
+      "meaning": "Aku bisa menulis karakter ini."
+    }
+  },
+  {
+    "id": "hsk3-1-241",
+    "sourceId": 241,
+    "sourceWord": "谢谢",
+    "hanzi": "谢谢",
+    "pinyin": "xièxie",
+    "meaning": "terima kasih",
+    "unitId": "salam",
+    "example": {
+      "hanzi": "谢谢老师！",
+      "pinyin": "Xièxie lǎoshī!",
+      "meaning": "Terima kasih, Guru!"
+    }
+  },
+  {
+    "id": "hsk3-1-242",
+    "sourceId": 242,
+    "sourceWord": "新",
+    "hanzi": "新",
+    "pinyin": "xīn",
+    "meaning": "baru",
+    "unitId": "sifat",
+    "example": {
+      "hanzi": "这是我的新手机。",
+      "pinyin": "Zhè shì wǒ de xīn shǒujī.",
+      "meaning": "Ini ponsel baruku."
+    }
+  },
+  {
+    "id": "hsk3-1-243",
+    "sourceId": 243,
+    "sourceWord": "星期",
+    "hanzi": "星期",
+    "pinyin": "xīngqī",
+    "meaning": "minggu; pekan",
+    "unitId": "hari",
+    "example": {
+      "hanzi": "今天星期一。",
+      "pinyin": "Jīntiān xīngqīyī.",
+      "meaning": "Hari ini hari Senin."
+    }
+  },
+  {
+    "id": "hsk3-1-244",
+    "sourceId": 244,
+    "sourceWord": "星期日",
+    "hanzi": "星期日",
+    "pinyin": "xīngqīrì",
+    "meaning": "hari Minggu",
+    "unitId": "hari",
+    "example": {
+      "hanzi": "星期日我休息。",
+      "pinyin": "Xīngqīrì wǒ xiūxi.",
+      "meaning": "Aku beristirahat pada hari Minggu."
+    }
+  },
+  {
+    "id": "hsk3-1-245",
+    "sourceId": 245,
+    "sourceWord": "星期天",
+    "hanzi": "星期天",
+    "pinyin": "xīngqītiān",
+    "meaning": "hari Minggu",
+    "unitId": "hari",
+    "example": {
+      "hanzi": "星期天我们去看电影。",
+      "pinyin": "Xīngqītiān wǒmen qù kàn diànyǐng.",
+      "meaning": "Hari Minggu kami pergi menonton film."
+    }
+  },
+  {
+    "id": "hsk3-1-246",
+    "sourceId": 246,
+    "sourceWord": "休息",
+    "hanzi": "休息",
+    "pinyin": "xiūxi",
+    "meaning": "beristirahat",
+    "unitId": "kesehatan",
+    "example": {
+      "hanzi": "你休息一下吧。",
+      "pinyin": "Nǐ xiūxi yíxià ba.",
+      "meaning": "Beristirahatlah sebentar."
+    }
+  },
+  {
+    "id": "hsk3-1-247",
+    "sourceId": 247,
+    "sourceWord": "学",
+    "hanzi": "学",
+    "pinyin": "xué",
+    "meaning": "belajar; mempelajari",
+    "unitId": "belajar",
+    "example": {
+      "hanzi": "我想学中文。",
+      "pinyin": "Wǒ xiǎng xué Zhōngwén.",
+      "meaning": "Aku ingin belajar Mandarin."
+    }
+  },
+  {
+    "id": "hsk3-1-248",
+    "sourceId": 248,
+    "sourceWord": "学生",
+    "hanzi": "学生",
+    "pinyin": "xuésheng",
+    "meaning": "pelajar; murid",
+    "unitId": "belajar",
+    "example": {
+      "hanzi": "我们都是学生。",
+      "pinyin": "Wǒmen dōu shì xuésheng.",
+      "meaning": "Kami semua pelajar."
+    }
+  },
+  {
+    "id": "hsk3-1-249",
+    "sourceId": 249,
+    "sourceWord": "学习",
+    "hanzi": "学习",
+    "pinyin": "xuéxí",
+    "meaning": "belajar",
+    "unitId": "belajar",
+    "example": {
+      "hanzi": "我在家学习。",
+      "pinyin": "Wǒ zài jiā xuéxí.",
+      "meaning": "Aku belajar di rumah."
+    }
+  },
+  {
+    "id": "hsk3-1-250",
+    "sourceId": 250,
+    "sourceWord": "学校",
+    "hanzi": "学校",
+    "pinyin": "xuéxiào",
+    "meaning": "sekolah",
+    "unitId": "belajar",
+    "example": {
+      "hanzi": "学校在前面。",
+      "pinyin": "Xuéxiào zài qiánmian.",
+      "meaning": "Sekolah ada di depan."
+    }
+  },
+  {
+    "id": "hsk3-1-251",
+    "sourceId": 251,
+    "sourceWord": "雪",
+    "hanzi": "雪",
+    "pinyin": "xuě",
+    "meaning": "salju",
+    "unitId": "hari",
+    "example": {
+      "hanzi": "今天下雪了。",
+      "pinyin": "Jīntiān xià xuě le.",
+      "meaning": "Hari ini turun salju."
+    }
+  },
+  {
+    "id": "hsk3-1-252",
+    "sourceId": 252,
+    "sourceWord": "要",
+    "hanzi": "要",
+    "pinyin": "yào",
+    "meaning": "mau; perlu; akan",
+    "unitId": "tata-bahasa",
+    "example": {
+      "hanzi": "我要一杯茶。",
+      "pinyin": "Wǒ yào yì bēi chá.",
+      "meaning": "Aku mau secangkir teh."
+    }
+  },
+  {
+    "id": "hsk3-1-253",
+    "sourceId": 253,
+    "sourceWord": "也",
+    "hanzi": "也",
+    "pinyin": "yě",
+    "meaning": "juga",
+    "unitId": "tata-bahasa",
+    "example": {
+      "hanzi": "我也是学生。",
+      "pinyin": "Wǒ yě shì xuésheng.",
+      "meaning": "Aku juga pelajar."
+    }
+  },
+  {
+    "id": "hsk3-1-254",
+    "sourceId": 254,
+    "sourceWord": "一",
+    "hanzi": "一",
+    "pinyin": "yī",
+    "meaning": "satu",
+    "unitId": "angka",
+    "example": {
+      "hanzi": "我有一个女儿。",
+      "pinyin": "Wǒ yǒu yí ge nǚ'ér.",
+      "meaning": "Aku punya seorang anak perempuan."
+    }
+  },
+  {
+    "id": "hsk3-1-255",
+    "sourceId": 255,
+    "sourceWord": "一半",
+    "hanzi": "一半",
+    "pinyin": "yíbàn",
+    "meaning": "separuh",
+    "unitId": "angka",
+    "example": {
+      "hanzi": "我吃了一半。",
+      "pinyin": "Wǒ chī le yíbàn.",
+      "meaning": "Aku sudah makan separuhnya."
+    }
+  },
+  {
+    "id": "hsk3-1-256",
+    "sourceId": 256,
+    "sourceWord": "一点儿",
+    "hanzi": "一点儿",
+    "pinyin": "yìdiǎnr",
+    "meaning": "sedikit",
+    "unitId": "belanja",
+    "example": {
+      "hanzi": "我想喝一点儿水。",
+      "pinyin": "Wǒ xiǎng hē yìdiǎnr shuǐ.",
+      "meaning": "Aku ingin minum sedikit air."
+    }
+  },
+  {
+    "id": "hsk3-1-257",
+    "sourceId": 257,
+    "sourceWord": "一下",
+    "hanzi": "一下",
+    "pinyin": "yíxià",
+    "meaning": "sebentar; satu kali untuk melembutkan",
+    "unitId": "tata-bahasa",
+    "example": {
+      "hanzi": "请看一下。",
+      "pinyin": "Qǐng kàn yíxià.",
+      "meaning": "Tolong lihat sebentar."
+    }
+  },
+  {
+    "id": "hsk3-1-258",
+    "sourceId": 258,
+    "sourceWord": "一些",
+    "hanzi": "一些",
+    "pinyin": "yìxiē",
+    "meaning": "beberapa; sejumlah",
+    "unitId": "belanja",
+    "example": {
+      "hanzi": "我买了一些书。",
+      "pinyin": "Wǒ mǎi le yìxiē shū.",
+      "meaning": "Aku sudah membeli beberapa buku."
+    }
+  },
+  {
+    "id": "hsk3-1-259",
+    "sourceId": 259,
+    "sourceWord": "衣服",
+    "hanzi": "衣服",
+    "pinyin": "yīfu",
+    "meaning": "pakaian",
+    "unitId": "belanja",
+    "example": {
+      "hanzi": "这件衣服多少钱？",
+      "pinyin": "Zhè jiàn yīfu duōshao qián?",
+      "meaning": "Berapa harga pakaian ini?"
+    }
+  },
+  {
+    "id": "hsk3-1-260",
+    "sourceId": 260,
+    "sourceWord": "医生",
+    "hanzi": "医生",
+    "pinyin": "yīshēng",
+    "meaning": "dokter",
+    "unitId": "tempat",
+    "example": {
+      "hanzi": "我爸爸是医生。",
+      "pinyin": "Wǒ bàba shì yīshēng.",
+      "meaning": "Ayahku dokter."
+    }
+  },
+  {
+    "id": "hsk3-1-261",
+    "sourceId": 261,
+    "sourceWord": "医院",
+    "hanzi": "医院",
+    "pinyin": "yīyuàn",
+    "meaning": "rumah sakit",
+    "unitId": "tempat",
+    "example": {
+      "hanzi": "医院在哪儿？",
+      "pinyin": "Yīyuàn zài nǎr?",
+      "meaning": "Rumah sakit di mana?"
+    }
+  },
+  {
+    "id": "hsk3-1-262",
+    "sourceId": 262,
+    "sourceWord": "椅子",
+    "hanzi": "椅子",
+    "pinyin": "yǐzi",
+    "meaning": "kursi",
+    "unitId": "rumah",
+    "example": {
+      "hanzi": "这里有一把椅子。",
+      "pinyin": "Zhèlǐ yǒu yì bǎ yǐzi.",
+      "meaning": "Ada sebuah kursi di sini."
+    }
+  },
+  {
+    "id": "hsk3-1-263",
+    "sourceId": 263,
+    "sourceWord": "有",
+    "hanzi": "有",
+    "pinyin": "yǒu",
+    "meaning": "punya; ada",
+    "unitId": "tata-bahasa",
+    "example": {
+      "hanzi": "你有电脑吗？",
+      "pinyin": "Nǐ yǒu diànnǎo ma?",
+      "meaning": "Apakah kamu punya komputer?"
+    }
+  },
+  {
+    "id": "hsk3-1-264",
+    "sourceId": 264,
+    "sourceWord": "有的",
+    "hanzi": "有的",
+    "pinyin": "yǒude",
+    "meaning": "sebagian; ada yang",
+    "unitId": "tata-bahasa",
+    "example": {
+      "hanzi": "有的人喜欢喝茶。",
+      "pinyin": "Yǒude rén xǐhuan hē chá.",
+      "meaning": "Sebagian orang suka minum teh."
+    }
+  },
+  {
+    "id": "hsk3-1-265",
+    "sourceId": 265,
+    "sourceWord": "有点儿",
+    "hanzi": "有点儿",
+    "pinyin": "yǒudiǎnr",
+    "meaning": "agak; sedikit",
+    "unitId": "sifat",
+    "example": {
+      "hanzi": "今天有点儿冷。",
+      "pinyin": "Jīntiān yǒudiǎnr lěng.",
+      "meaning": "Hari ini agak dingin."
+    }
+  },
+  {
+    "id": "hsk3-1-266",
+    "sourceId": 266,
+    "sourceWord": "有些",
+    "hanzi": "有些",
+    "pinyin": "yǒuxiē",
+    "meaning": "sebagian; beberapa",
+    "unitId": "tata-bahasa",
+    "example": {
+      "hanzi": "有些学生在读书。",
+      "pinyin": "Yǒuxiē xuésheng zài dúshū.",
+      "meaning": "Beberapa pelajar sedang membaca buku."
+    }
+  },
+  {
+    "id": "hsk3-1-267",
+    "sourceId": 267,
+    "sourceWord": "雨",
+    "hanzi": "雨",
+    "pinyin": "yǔ",
+    "meaning": "hujan",
+    "unitId": "hari",
+    "example": {
+      "hanzi": "今天的雨很大。",
+      "pinyin": "Jīntiān de yǔ hěn dà.",
+      "meaning": "Hujan hari ini deras."
+    }
+  },
+  {
+    "id": "hsk3-1-268",
+    "sourceId": 268,
+    "sourceWord": "元",
+    "hanzi": "元",
+    "pinyin": "yuán",
+    "meaning": "yuan; satuan mata uang",
+    "unitId": "belanja",
+    "example": {
+      "hanzi": "这本书十元。",
+      "pinyin": "Zhè běn shū shí yuán.",
+      "meaning": "Buku ini sepuluh yuan."
+    }
+  },
+  {
+    "id": "hsk3-1-269",
+    "sourceId": 269,
+    "sourceWord": "月",
+    "hanzi": "月",
+    "pinyin": "yuè",
+    "meaning": "bulan",
+    "unitId": "hari",
+    "example": {
+      "hanzi": "现在是五月。",
+      "pinyin": "Xiànzài shì wǔ yuè.",
+      "meaning": "Sekarang bulan Mei."
+    }
+  },
+  {
+    "id": "hsk3-1-270",
+    "sourceId": 270,
+    "sourceWord": "再",
+    "hanzi": "再",
+    "pinyin": "zài",
+    "meaning": "lagi; kemudian",
+    "unitId": "tata-bahasa",
+    "example": {
+      "hanzi": "请再说一次。",
+      "pinyin": "Qǐng zài shuō yí cì.",
+      "meaning": "Tolong ucapkan sekali lagi."
+    }
+  },
+  {
+    "id": "hsk3-1-271",
+    "sourceId": 271,
+    "sourceWord": "再见",
+    "hanzi": "再见",
+    "pinyin": "zàijiàn",
+    "meaning": "sampai jumpa",
+    "unitId": "salam",
+    "example": {
+      "hanzi": "老师，再见！",
+      "pinyin": "Lǎoshī, zàijiàn!",
+      "meaning": "Sampai jumpa, Guru!"
+    }
+  },
+  {
+    "id": "hsk3-1-272",
+    "sourceId": 272,
+    "sourceWord": "在",
+    "hanzi": "在",
+    "pinyin": "zài",
+    "meaning": "berada di; sedang",
+    "unitId": "tata-bahasa",
+    "example": {
+      "hanzi": "妈妈在家。",
+      "pinyin": "Māma zài jiā.",
+      "meaning": "Ibu ada di rumah."
+    }
+  },
+  {
+    "id": "hsk3-1-273",
+    "sourceId": 273,
+    "sourceWord": "早",
+    "hanzi": "早",
+    "pinyin": "zǎo",
+    "meaning": "pagi; awal",
+    "unitId": "waktu",
+    "example": {
+      "hanzi": "老师，早！",
+      "pinyin": "Lǎoshī, zǎo!",
+      "meaning": "Selamat pagi, Guru!"
+    }
+  },
+  {
+    "id": "hsk3-1-274",
+    "sourceId": 274,
+    "sourceWord": "早饭",
+    "hanzi": "早饭",
+    "pinyin": "zǎofàn",
+    "meaning": "sarapan",
+    "unitId": "makanan",
+    "example": {
+      "hanzi": "你吃早饭了吗？",
+      "pinyin": "Nǐ chī zǎofàn le ma?",
+      "meaning": "Apakah kamu sudah sarapan?"
+    }
+  },
+  {
+    "id": "hsk3-1-275",
+    "sourceId": 275,
+    "sourceWord": "早上",
+    "hanzi": "早上",
+    "pinyin": "zǎoshang",
+    "meaning": "pagi hari",
+    "unitId": "waktu",
+    "example": {
+      "hanzi": "我早上喝牛奶。",
+      "pinyin": "Wǒ zǎoshang hē niúnǎi.",
+      "meaning": "Aku minum susu pada pagi hari."
+    }
+  },
+  {
+    "id": "hsk3-1-276",
+    "sourceId": 276,
+    "sourceWord": "怎么",
+    "hanzi": "怎么",
+    "pinyin": "zěnme",
+    "meaning": "bagaimana caranya",
+    "unitId": "perjalanan",
+    "example": {
+      "hanzi": "你怎么去学校？",
+      "pinyin": "Nǐ zěnme qù xuéxiào?",
+      "meaning": "Bagaimana kamu pergi ke sekolah?"
+    }
+  },
+  {
+    "id": "hsk3-1-277",
+    "sourceId": 277,
+    "sourceWord": "怎么样",
+    "hanzi": "怎么样",
+    "pinyin": "zěnmeyàng",
+    "meaning": "bagaimana keadaannya",
+    "unitId": "sifat",
+    "example": {
+      "hanzi": "这本书怎么样？",
+      "pinyin": "Zhè běn shū zěnmeyàng?",
+      "meaning": "Bagaimana menurutmu buku ini?"
+    }
+  },
+  {
+    "id": "hsk3-1-278",
+    "sourceId": 278,
+    "sourceWord": "找",
+    "hanzi": "找",
+    "pinyin": "zhǎo",
+    "meaning": "mencari",
+    "unitId": "kegiatan",
+    "example": {
+      "hanzi": "我在找我的手机。",
+      "pinyin": "Wǒ zài zhǎo wǒ de shǒujī.",
+      "meaning": "Aku sedang mencari ponselku."
+    }
+  },
+  {
+    "id": "hsk3-1-279",
+    "sourceId": 279,
+    "sourceWord": "这",
+    "hanzi": "这",
+    "pinyin": "zhè",
+    "meaning": "ini",
+    "unitId": "tata-bahasa",
+    "example": {
+      "hanzi": "这是我的家。",
+      "pinyin": "Zhè shì wǒ de jiā.",
+      "meaning": "Ini rumahku."
+    }
+  },
+  {
+    "id": "hsk3-1-280",
+    "sourceId": 280,
+    "sourceWord": "这边",
+    "hanzi": "这边",
+    "pinyin": "zhèbiān",
+    "meaning": "sebelah sini",
+    "unitId": "arah",
+    "example": {
+      "hanzi": "请坐这边。",
+      "pinyin": "Qǐng zuò zhèbiān.",
+      "meaning": "Silakan duduk di sebelah sini."
+    }
+  },
+  {
+    "id": "hsk3-1-281",
+    "sourceId": 281,
+    "sourceWord": "这个",
+    "hanzi": "这个",
+    "pinyin": "zhège",
+    "meaning": "yang ini",
+    "unitId": "tata-bahasa",
+    "example": {
+      "hanzi": "这个苹果很好吃。",
+      "pinyin": "Zhège píngguǒ hěn hǎochī.",
+      "meaning": "Apel ini enak."
+    }
+  },
+  {
+    "id": "hsk3-1-282",
+    "sourceId": 282,
+    "sourceWord": "这里",
+    "hanzi": "这里",
+    "pinyin": "zhèlǐ",
+    "meaning": "di sini",
+    "unitId": "arah",
+    "example": {
+      "hanzi": "这里有一家书店。",
+      "pinyin": "Zhèlǐ yǒu yì jiā shūdiàn.",
+      "meaning": "Ada sebuah toko buku di sini."
+    }
+  },
+  {
+    "id": "hsk3-1-283",
+    "sourceId": 283,
+    "sourceWord": "这儿",
+    "hanzi": "这儿",
+    "pinyin": "zhèr",
+    "meaning": "di sini",
+    "unitId": "arah",
+    "example": {
+      "hanzi": "我在这儿等你。",
+      "pinyin": "Wǒ zài zhèr děng nǐ.",
+      "meaning": "Aku menunggumu di sini."
+    }
+  },
+  {
+    "id": "hsk3-1-284",
+    "sourceId": 284,
+    "sourceWord": "这些",
+    "hanzi": "这些",
+    "pinyin": "zhèxiē",
+    "meaning": "yang ini semua",
+    "unitId": "tata-bahasa",
+    "example": {
+      "hanzi": "这些都是我的书。",
+      "pinyin": "Zhèxiē dōu shì wǒ de shū.",
+      "meaning": "Semua ini bukuku."
+    }
+  },
+  {
+    "id": "hsk3-1-285",
+    "sourceId": 285,
+    "sourceWord": "真",
+    "hanzi": "真",
+    "pinyin": "zhēn",
+    "meaning": "sungguh; benar-benar",
+    "unitId": "sifat",
+    "example": {
+      "hanzi": "这个菜真好吃。",
+      "pinyin": "Zhège cài zhēn hǎochī.",
+      "meaning": "Masakan ini sungguh enak."
+    }
+  },
+  {
+    "id": "hsk3-1-286",
+    "sourceId": 286,
+    "sourceWord": "正在",
+    "hanzi": "正在",
+    "pinyin": "zhèngzài",
+    "meaning": "sedang berlangsung",
+    "unitId": "tata-bahasa",
+    "example": {
+      "hanzi": "她正在做饭。",
+      "pinyin": "Tā zhèngzài zuòfàn.",
+      "meaning": "Dia sedang memasak."
+    }
+  },
+  {
+    "id": "hsk3-1-287",
+    "sourceId": 287,
+    "sourceWord": "只",
+    "hanzi": "只",
+    "pinyin": "zhī",
+    "meaning": "kata penggolong hewan tertentu",
+    "unitId": "angka",
+    "example": {
+      "hanzi": "我家有一只猫。",
+      "pinyin": "Wǒ jiā yǒu yì zhī māo.",
+      "meaning": "Keluargaku punya seekor kucing."
+    }
+  },
+  {
+    "id": "hsk3-1-288",
+    "sourceId": 288,
+    "sourceWord": "知道",
+    "hanzi": "知道",
+    "pinyin": "zhīdào",
+    "meaning": "tahu; mengetahui",
+    "unitId": "belajar",
+    "example": {
+      "hanzi": "我知道他的名字。",
+      "pinyin": "Wǒ zhīdào tā de míngzi.",
+      "meaning": "Aku tahu namanya."
+    }
+  },
+  {
+    "id": "hsk3-1-289",
+    "sourceId": 289,
+    "sourceWord": "中国",
+    "hanzi": "中国",
+    "pinyin": "Zhōngguó",
+    "meaning": "Tiongkok",
+    "unitId": "tempat",
+    "example": {
+      "hanzi": "我想去中国。",
+      "pinyin": "Wǒ xiǎng qù Zhōngguó.",
+      "meaning": "Aku ingin pergi ke Tiongkok."
+    }
+  },
+  {
+    "id": "hsk3-1-290",
+    "sourceId": 290,
+    "sourceWord": "中文",
+    "hanzi": "中文",
+    "pinyin": "Zhōngwén",
+    "meaning": "bahasa Mandarin; bahasa Tionghoa",
+    "unitId": "belajar",
+    "example": {
+      "hanzi": "你会说中文吗？",
+      "pinyin": "Nǐ huì shuō Zhōngwén ma?",
+      "meaning": "Apakah kamu bisa berbicara Mandarin?"
+    }
+  },
+  {
+    "id": "hsk3-1-291",
+    "sourceId": 291,
+    "sourceWord": "中午",
+    "hanzi": "中午",
+    "pinyin": "zhōngwǔ",
+    "meaning": "tengah hari",
+    "unitId": "waktu",
+    "example": {
+      "hanzi": "我们中午吃米饭。",
+      "pinyin": "Wǒmen zhōngwǔ chī mǐfàn.",
+      "meaning": "Kami makan nasi pada tengah hari."
+    }
+  },
+  {
+    "id": "hsk3-1-292",
+    "sourceId": 292,
+    "sourceWord": "中学",
+    "hanzi": "中学",
+    "pinyin": "zhōngxué",
+    "meaning": "sekolah menengah",
+    "unitId": "pendidikan",
+    "example": {
+      "hanzi": "这所中学很大。",
+      "pinyin": "Zhè suǒ zhōngxué hěn dà.",
+      "meaning": "Sekolah menengah ini besar."
+    }
+  },
+  {
+    "id": "hsk3-1-293",
+    "sourceId": 293,
+    "sourceWord": "中学生",
+    "hanzi": "中学生",
+    "pinyin": "zhōngxuésheng",
+    "meaning": "pelajar sekolah menengah",
+    "unitId": "pendidikan",
+    "example": {
+      "hanzi": "我弟弟是中学生。",
+      "pinyin": "Wǒ dìdi shì zhōngxuéshēng.",
+      "meaning": "Adik laki-lakiku pelajar sekolah menengah."
+    }
+  },
+  {
+    "id": "hsk3-1-294",
+    "sourceId": 294,
+    "sourceWord": "住",
+    "hanzi": "住",
+    "pinyin": "zhù",
+    "meaning": "tinggal",
+    "unitId": "tempat",
+    "example": {
+      "hanzi": "你住在哪儿？",
+      "pinyin": "Nǐ zhù zài nǎr?",
+      "meaning": "Kamu tinggal di mana?"
+    }
+  },
+  {
+    "id": "hsk3-1-295",
+    "sourceId": 295,
+    "sourceWord": "桌子",
+    "hanzi": "桌子",
+    "pinyin": "zhuōzi",
+    "meaning": "meja",
+    "unitId": "rumah",
+    "example": {
+      "hanzi": "桌子上有书。",
+      "pinyin": "Zhuōzi shàng yǒu shū.",
+      "meaning": "Ada buku di atas meja."
+    }
+  },
+  {
+    "id": "hsk3-1-296",
+    "sourceId": 296,
+    "sourceWord": "字",
+    "hanzi": "字",
+    "pinyin": "zì",
+    "meaning": "karakter; huruf",
+    "unitId": "belajar",
+    "example": {
+      "hanzi": "这个字怎么读？",
+      "pinyin": "Zhège zì zěnme dú?",
+      "meaning": "Bagaimana membaca karakter ini?"
+    }
+  },
+  {
+    "id": "hsk3-1-297",
+    "sourceId": 297,
+    "sourceWord": "昨天",
+    "hanzi": "昨天",
+    "pinyin": "zuótiān",
+    "meaning": "kemarin",
+    "unitId": "hari",
+    "example": {
+      "hanzi": "昨天我看了电影。",
+      "pinyin": "Zuótiān wǒ kàn le diànyǐng.",
+      "meaning": "Kemarin aku menonton film."
+    }
+  },
+  {
+    "id": "hsk3-1-298",
+    "sourceId": 298,
+    "sourceWord": "坐",
+    "hanzi": "坐",
+    "pinyin": "zuò",
+    "meaning": "duduk; naik kendaraan",
+    "unitId": "perjalanan",
+    "example": {
+      "hanzi": "请坐这儿。",
+      "pinyin": "Qǐng zuò zhèr.",
+      "meaning": "Silakan duduk di sini."
+    }
+  },
+  {
+    "id": "hsk3-1-299",
+    "sourceId": 299,
+    "sourceWord": "做",
+    "hanzi": "做",
+    "pinyin": "zuò",
+    "meaning": "melakukan; membuat",
+    "unitId": "aktivitas",
+    "example": {
+      "hanzi": "你在做什么？",
+      "pinyin": "Nǐ zài zuò shénme?",
+      "meaning": "Kamu sedang melakukan apa?"
+    }
+  },
+  {
+    "id": "hsk3-1-300",
+    "sourceId": 300,
+    "sourceWord": "做饭",
+    "hanzi": "做饭",
+    "pinyin": "zuò fàn",
+    "meaning": "memasak",
+    "unitId": "kegiatan",
+    "example": {
+      "hanzi": "妈妈在家做饭。",
+      "pinyin": "Māma zài jiā zuòfàn.",
+      "meaning": "Ibu memasak di rumah."
+    }
+  }
+]
