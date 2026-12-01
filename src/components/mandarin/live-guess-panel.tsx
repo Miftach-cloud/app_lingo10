@@ -1,21 +1,231 @@
 "use client";
 
-import { gameHint, type GuessGame, type GuessMode } from "@/lib/mandarin/live-game";
+import { useState } from "react";
+import { Lightbulb, Send, Volume2 } from "lucide-react";
+import {
+  gameHint,
+  type GuessGame,
+  type GuessMode,
+} from "@/lib/mandarin/live-game";
 
-export function LiveGuessPanel({ game, busy, showHint, onStart, onReveal, onNext, onStop }: {
-  game: GuessGame | null; busy: boolean; showHint: boolean;
-  onStart: (mode: GuessMode) => void; onReveal: () => void; onNext: () => void; onStop: () => void;
+export function LiveGuessPanel({
+  game,
+  disabled,
+  canSubmit,
+  canPlayAudio,
+  showHint,
+  onStart,
+  onSubmitGuess,
+  onRequestHint,
+  onReveal,
+  onNext,
+  onStop,
+  onSpeakAnswer,
+}: {
+  game: GuessGame | null;
+  disabled: boolean;
+  canSubmit: boolean;
+  canPlayAudio: boolean;
+  showHint: boolean;
+  onStart: (mode: GuessMode) => void;
+  onSubmitGuess: (answer: string) => void;
+  onRequestHint: () => void;
+  onReveal: () => void;
+  onNext: () => void;
+  onStop: () => void;
+  onSpeakAnswer: (hanzi: string) => void;
 }) {
-  if (!game) return <div className="bao-game-picker" aria-label="Permainan bersama Bao"><span>Main sambil belajar</span><button disabled={busy} onClick={() => onStart("word")} type="button">🧩 Tebak kata</button><button disabled={busy} onClick={() => onStart("sentence")} type="button">💬 Tebak kalimat</button></div>;
+  const [inlineGuess, setInlineGuess] = useState("");
+
+  if (!game) {
+    return (
+      <div className="bao-game-picker" aria-label="Permainan bersama Bao">
+        <span>Main sambil belajar</span>
+        <button
+          disabled={disabled}
+          onClick={() => onStart("word")}
+          type="button"
+        >
+          🧩 Tebak kata
+        </button>
+        <button
+          disabled={disabled}
+          onClick={() => onStart("sentence")}
+          type="button"
+        >
+          💬 Tebak kalimat
+        </button>
+      </div>
+    );
+  }
+
   const q = game.questions[game.index];
   const revealed = game.status !== "guessing";
-  return <section className="bao-game-card" aria-label={game.mode === "word" ? "Tebak kata" : "Tebak kalimat"}>
-    <div className="bao-game-meta"><strong>{game.mode === "word" ? "🧩 Tebak kata" : "💬 Tebak kalimat"}</strong><span>{game.index + 1}/{game.questions.length} · {game.correct} benar</span><button type="button" onClick={onStop} disabled={busy} aria-label="Keluar permainan">×</button></div>
-    <small>APA BAHASA MANDARINNYA?</small><h2>{q.meaning}</h2>
-    {!revealed && <p>Jawab dengan Hanzi atau pinyin, lewat mikrofon atau tombol Ketik.</p>}
-    {showHint && !revealed && <p className="bao-game-hint">💡 {gameHint(game)}</p>}
-    <div aria-live="polite">{!revealed && game.attempts > 0 && <p className="bao-game-feedback">Belum cocok dengan contoh HSK. Coba lagi atau buka jawabannya. Jawaban terakhir: “{game.lastAnswer}”</p>}
-    {revealed && <div className="bao-game-answer"><strong>{game.status === "correct" ? "✓ Betul!" : "Kita pelajari jawabannya, yuk."}</strong><p lang="zh-CN">{q.hanzi}</p><span>{q.pinyin}</span></div>}</div>
-    <div className="bao-game-actions">{revealed ? <button type="button" disabled={busy} onClick={onNext}>{game.index === game.questions.length - 1 ? "Selesai · lihat skor" : "Soal berikutnya →"}</button> : <button type="button" disabled={busy} onClick={onReveal}>Belum tahu? Buka jawaban</button>}</div>
-  </section>;
+  const effectiveHintLevel = showHint ? Math.max(1, game.hintLevel) : game.hintLevel;
+
+  const handleInlineSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const clean = inlineGuess.trim();
+    if (!clean || !canSubmit || revealed) return;
+    setInlineGuess("");
+    onSubmitGuess(clean);
+  };
+
+  return (
+    <section
+      className="bao-game-card"
+      aria-label={game.mode === "word" ? "Tebak kata" : "Tebak kalimat"}
+    >
+      <div className="bao-game-meta">
+        <strong>
+          {game.mode === "word" ? "🧩 Tebak kata" : "💬 Tebak kalimat"}
+        </strong>
+        <div className="bao-game-dots" aria-label={`Soal ${game.index + 1} dari ${game.questions.length}`}>
+          {game.results.map((res, idx) => (
+            <span
+              key={game.questions[idx]?.id ?? idx}
+              className={`bao-game-dot ${res} ${idx === game.index ? "current" : ""}`}
+            />
+          ))}
+        </div>
+        <span className="bao-game-score">
+          {game.correct}/{game.questions.length} benar
+        </span>
+        <button
+          type="button"
+          onClick={onStop}
+          aria-label="Keluar permainan"
+          title="Keluar dari permainan"
+        >
+          ×
+        </button>
+      </div>
+
+      <small>
+        {game.mode === "word"
+          ? "APA BAHASA MANDARINNYA KATA INI?"
+          : "TERJEMAHKAN KALIMAT INI KE MANDARIN"}
+      </small>
+      <h2>{q.meaning}</h2>
+
+      {!revealed && (
+        <>
+          <form className="bao-game-input" onSubmit={handleInlineSubmit}>
+            <input
+              type="text"
+              value={inlineGuess}
+              onChange={(e) => setInlineGuess(e.target.value)}
+              placeholder="Ketik Hanzi/Pinyin di sini, atau tahan mic…"
+              maxLength={160}
+              disabled={!canSubmit}
+            />
+            <button
+              type="submit"
+              disabled={!canSubmit || !inlineGuess.trim()}
+              aria-label="Cek tebakan"
+            >
+              <Send size={15} />
+              <span>Cek</span>
+            </button>
+          </form>
+
+          {effectiveHintLevel > 0 && (
+            <div className="bao-game-hint" role="status">
+              <p>💡 {gameHint(game, 1)}</p>
+              {effectiveHintLevel >= 2 && (
+                <p className="bao-game-hint-sub">✨ {gameHint(game, 2)}</p>
+              )}
+            </div>
+          )}
+        </>
+      )}
+
+      <div aria-live="polite">
+        {!revealed && game.attempts > 0 && (
+          <p
+            className={`bao-game-feedback ${game.lastMatchKind === "close" ? "close" : ""}`}
+          >
+            {game.lastMatchKind === "close"
+              ? `🔥 Hampir tepat! Sedikit lagi — cek pelafalan atau katanya. Tebakanmu: “${game.lastAnswer}”`
+              : `Belum pas nih. Coba ucapkan/ketik lagi atau minta petunjuk. Tebakanmu: “${game.lastAnswer}”`}
+          </p>
+        )}
+
+        {revealed && (
+          <div className={`bao-game-answer ${game.status}`}>
+            <div className="bao-game-answer-top">
+              <strong>
+                {game.status === "correct"
+                  ? "✓ Betul! Keren banget."
+                  : "Jawaban yang benar:"}
+              </strong>
+              <button
+                type="button"
+                className="bao-game-speak"
+                disabled={!canPlayAudio}
+                onClick={() => onSpeakAnswer(q.hanzi)}
+                aria-label="Dengarkan pelafalan jawaban"
+              >
+                <Volume2 size={15} />
+                <span>Dengar</span>
+              </button>
+            </div>
+            <p lang="zh-CN" className="hanzi">
+              {q.hanzi}
+            </p>
+            <span className="bao-game-answer-pinyin">{q.pinyin}</span>
+            {q.example && (
+              <div className="bao-game-example">
+                <small>CONTOH KALIMAT</small>
+                <p lang="zh-CN" className="hanzi">
+                  {q.example.hanzi}
+                </p>
+                <span>
+                  {q.example.pinyin} · {q.example.meaning}
+                </span>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+
+      <div className="bao-game-actions">
+        {revealed ? (
+          <button
+            type="button"
+            className="primary"
+            disabled={disabled}
+            onClick={() => {
+              setInlineGuess("");
+              onNext();
+            }}
+          >
+            {game.index === game.questions.length - 1
+              ? "Selesai · simpan skor"
+              : "Soal berikutnya →"}
+          </button>
+        ) : (
+          <>
+            <button
+              type="button"
+              disabled={effectiveHintLevel >= 2}
+              onClick={onRequestHint}
+            >
+              <Lightbulb size={14} />
+              <span>
+                {effectiveHintLevel === 0
+                  ? "Petunjuk 1"
+                  : effectiveHintLevel === 1
+                    ? "Petunjuk 2"
+                    : "Petunjuk terbuka"}
+              </span>
+            </button>
+            <button type="button" disabled={disabled} onClick={onReveal}>
+              Buka jawaban
+            </button>
+          </>
+        )}
+      </div>
+    </section>
+  );
 }

@@ -23,7 +23,14 @@ import {
 } from "lucide-react";
 import { units, vocabulary } from "@/content/mandarin";
 import { LiveGuessPanel } from "./live-guess-panel";
-import { checkGuess, createGuessGame, gameInstruction, type GuessGame, type GuessMode } from "@/lib/mandarin/live-game";
+import {
+  checkGuess,
+  createGuessGame,
+  gameInstruction,
+  gameResultInstruction,
+  type GuessGame,
+  type GuessMode,
+} from "@/lib/mandarin/live-game";
 import { LiveCharacterSettings } from "./live-character-settings";
 import { getBaoVibe, previewCharacterLine, type BaoEmotion } from "@/lib/mandarin/bao-character";
 import { LiveAvatar } from "./live-avatar";
@@ -146,21 +153,117 @@ export function LiveCompanion() {
   const [sampleVisible, setSampleVisible] = useState(false);
   const [game, setGame] = useState<GuessGame | null>(null);
   const gameRef = useRef<GuessGame | null>(null);
+  const gameAwaitingGuessRef = useRef(false);
+  const gameGradedThisTurnRef = useRef(false);
+  const userSpokeThisTurnRef = useRef(false);
   const [gameSummary, setGameSummary] = useState<string | null>(null);
   const character = progress.pet.character;
-  const commitGame = useCallback((next: GuessGame | null) => { gameRef.current = next; setGame(next); }, []);
-  const checkCurrentGuess = useCallback((roundId: string, answer: string): Record<string, unknown> => {
-    const current = gameRef.current;
-    if (!current || current.questions[current.index]?.id !== roundId) return { error: "No matching active round. Do not grade or reveal answers." };
-    const next = current.lastAnswer === answer ? current : checkGuess(current, answer);
-    commitGame(next);
-    const revealed = next.status !== "guessing";
-    const delivery = gamePerformance(next, next.status === "correct" ? "correct" : next.status === "revealed" ? "reveal" : "wrong", softenedRef.current ? { ...character, teasing: 0, gameBanter: false } : character);
-    pendingEmotionRef.current = delivery.emotion;
-    return { suggestedExpression: delivery.emotion, deliveryHint: delivery.text, status: next.status, correct: next.status === "correct", score: next.correct,
-      ...(revealed ? { answer: next.questions[next.index].hanzi, pinyin: next.questions[next.index].pinyin } : {}),
-      instruction: revealed ? "Explain briefly. Wait for learner to press Next; do not invent another question." : "Not an exact match to the HSK example. Encourage retry. Do not reveal the answer or call show_phrase_card/update_hint." };
-  }, [character, commitGame]);
+  const commitGame = useCallback((next: GuessGame | null) => {
+    gameRef.current = next;
+    setGame(next);
+  }, []);
+
+  const effectiveGameCharacter = useCallback(
+    () =>
+      softenedRef.current
+        ? { ...character, teasing: 0, gameBanter: false }
+        : character,
+    [character],
+  );
+
+  const checkCurrentGuess = useCallback(
+    (
+      roundId: string,
+      answer: string,
+      source: "tool" | "typed" | "fallback" = "tool",
+    ): Record<string, unknown> => {
+      const current = gameRef.current;
+      if (!current) {
+        return { error: "No active game. Continue normal conversation." };
+      }
+      const activeQ = current.questions[current.index];
+      if (!activeQ) {
+        return { error: "No active round." };
+      }
+
+      // Guard against the audio model calling check_guess prematurely during the question turn.
+      if (source === "tool" && !gameAwaitingGuessRef.current) {
+        return {
+          waitingForLearner: true,
+          instruction:
+            "The learner has NOT answered yet! Ask ONLY the Indonesian clue now and wait silently for them to speak or type.",
+        };
+      }
+
+      // Ignore stale tool calls targeting an earlier completed round.
+      if (
+        roundId &&
+        roundId !== activeQ.id &&
+        current.questions.slice(0, current.index).some((q) => q.id === roundId)
+      ) {
+        return {
+          error:
+            "That round is already finished. Do not grade it again; wait for the current round.",
+        };
+      }
+
+      // If already graded/revealed on this round, return the authoritative state cleanly.
+      if (current.status !== "guessing") {
+        const delivery = gamePerformance(
+          current,
+          current.status === "correct" ? "correct" : "reveal",
+          effectiveGameCharacter(),
+        );
+        return {
+          alreadyGraded: true,
+          suggestedExpression: delivery.emotion,
+          deliveryHint: delivery.text,
+          status: current.status,
+          correct: current.status === "correct",
+          score: current.correct,
+          answer: activeQ.hanzi,
+          pinyin: activeQ.pinyin,
+          instruction:
+            "Already graded. Explain briefly and wait for the learner to press Next.",
+        };
+      }
+
+      const cleanAnswer = answer.trim();
+      const next =
+        current.lastAnswer === cleanAnswer && gameGradedThisTurnRef.current
+          ? current
+          : checkGuess(current, cleanAnswer);
+      gameGradedThisTurnRef.current = true;
+      commitGame(next);
+
+      const isCorrect = next.status === "correct";
+      const delivery = gamePerformance(
+        next,
+        isCorrect ? "correct" : "wrong",
+        effectiveGameCharacter(),
+      );
+      pendingEmotionRef.current = delivery.emotion;
+      if (source !== "tool") {
+        setEmotion(delivery.emotion);
+      }
+
+      return {
+        suggestedExpression: delivery.emotion,
+        deliveryHint: delivery.text,
+        status: next.status,
+        correct: isCorrect,
+        matchKind: next.lastMatchKind,
+        score: next.correct,
+        ...(isCorrect ? { answer: activeQ.hanzi, pinyin: activeQ.pinyin } : {}),
+        instruction: isCorrect
+          ? "Correct! Celebrate briefly using your character style and explain the phrase in one short line. Wait for the learner to click Next; do NOT invent another question."
+          : next.lastMatchKind === "close"
+            ? "Very close! Do NOT reveal the Mandarin answer yet or call show_phrase_card/update_hint. Cheer them on to try once more."
+            : "Not matched yet. Do NOT reveal the Mandarin answer or call show_phrase_card/update_hint. Give one playful short retry prompt.",
+      };
+    },
+    [commitGame, effectiveGameCharacter],
+  );
   const vibe = getBaoVibe(character.vibe);
   useEffect(() => {
     if (!inCall) return;
@@ -467,65 +570,233 @@ export function LiveCompanion() {
     ],
   );
 
-  const speakGamePreview = useCallback((beat: GameBeat, current: GuessGame) => {
-    const q = current.questions[current.index];
-    const card = current.status === "guessing" ? { hanzi: "", pinyin: "", meaning: q.meaning } : q;
-    const delivery = gamePerformance(current, beat, softenedRef.current ? { ...character, teasing: 0, gameBanter: false } : character);
-    void speakPreviewReply({ ...delivery, performed: true, card, hint: card });
-  }, [character, speakPreviewReply]);
+  const speakGamePreview = useCallback(
+    (beat: GameBeat, current: GuessGame) => {
+      const q = current.questions[current.index];
+      const card =
+        current.status === "guessing"
+          ? { hanzi: "", pinyin: "", meaning: q.meaning }
+          : q;
+      const delivery = gamePerformance(current, beat, effectiveGameCharacter());
+      if (beat === "question") {
+        gameAwaitingGuessRef.current = true;
+      }
+      void speakPreviewReply({ ...delivery, performed: true, card, hint: card });
+    },
+    [effectiveGameCharacter, speakPreviewReply],
+  );
 
-  const previewGameAnswer = useCallback((answer: string) => {
-    const current = gameRef.current;
-    if (!current) return false;
-    checkCurrentGuess(current.questions[current.index].id, answer);
-    const next = gameRef.current!;
-    speakGamePreview(next.status === "correct" ? "correct" : next.status === "revealed" ? "reveal" : "wrong", next);
-    return true;
-  }, [checkCurrentGuess, speakGamePreview]);
+  const previewGameAnswer = useCallback(
+    (answer: string) => {
+      const current = gameRef.current;
+      if (!current) return false;
+      if (current.status !== "guessing") {
+        return false;
+      }
+      gameAwaitingGuessRef.current = true;
+      gameGradedThisTurnRef.current = false;
+      checkCurrentGuess(current.questions[current.index].id, answer, "typed");
+      const next = gameRef.current!;
+      speakGamePreview(
+        next.status === "correct"
+          ? "correct"
+          : next.status === "revealed"
+            ? "reveal"
+            : "wrong",
+        next,
+      );
+      return true;
+    },
+    [checkCurrentGuess, speakGamePreview],
+  );
 
   const announceGame = (next: GuessGame) => {
     setShowHint(false);
-    if (activeEngine === "preview") speakGamePreview("question", next);
-    else controllerRef.current?.sendText(gameInstruction(next, character), { silent: true });
+    setErrorMsg(null);
+    userCaptionBufferRef.current = "";
+    gameGradedThisTurnRef.current = false;
+    userSpokeThisTurnRef.current = false;
+    if (activeEngine === "preview") {
+      gameAwaitingGuessRef.current = true;
+      speakGamePreview("question", next);
+    } else {
+      gameAwaitingGuessRef.current = false;
+      controllerRef.current?.sendText(gameInstruction(next, character), {
+        silent: true,
+      });
+    }
   };
+
+  const canControlGame =
+    inCall &&
+    sessionState !== "connecting" &&
+    sessionState !== "error" &&
+    sessionState !== "idle" &&
+    sessionState !== "listening";
+
   const startGuessing = (mode: GuessMode) => {
-    if (sessionState !== "ready") return;
+    if (!canControlGame) return;
     const next = createGuessGame(mode, unitId);
-    if (!next.questions.length) { setErrorMsg("Belum ada soal untuk unit ini. Pilih unit lain saat memulai panggilan."); return; }
+    if (!next.questions.length) {
+      setErrorMsg(
+        "Belum ada soal untuk unit ini. Pilih unit lain saat memulai panggilan.",
+      );
+      return;
+    }
+    stopPreviewSpeech();
     cardSpeech.stop();
     setGameSummary(null);
     commitGame(next);
     announceGame(next);
   };
+
   const leaveGame = () => {
+    gameAwaitingGuessRef.current = false;
+    gameGradedThisTurnRef.current = false;
+    userSpokeThisTurnRef.current = false;
     commitGame(null);
     setShowHint(false);
     setPhraseCard(topic.starterCard);
     setHint(topic.starterHint);
-    if (activeEngine !== "preview") controllerRef.current?.sendText("[BAO_GAME_END] Game finished. Return to casual Mandarin chat; briefly ask what the learner wants to talk about.", { silent: true });
+    if (activeEngine === "preview") {
+      stopPreviewSpeech();
+      setSessionState("ready");
+    } else {
+      controllerRef.current?.sendText(
+        "[BAO_GAME_END] Game finished. Return to casual Mandarin chat; briefly ask what the learner wants to talk about.",
+        { silent: true },
+      );
+    }
   };
-  const revealGuess = () => {
+
+  const requestGameHint = () => {
     const current = gameRef.current;
     if (!current || current.status !== "guessing") return;
-    const next: GuessGame = { ...current, status: "revealed" };
+    const nextLevel = Math.min(2, current.hintLevel + 1) as 0 | 1 | 2;
+    commitGame({ ...current, hintLevel: nextLevel });
+    setShowHint(true);
+  };
+
+  const revealGuess = () => {
+    const current = gameRef.current;
+    if (!current || current.status !== "guessing" || !canControlGame) return;
+    const nextResults = [...current.results];
+    nextResults[current.index] = "revealed";
+    const next: GuessGame = {
+      ...current,
+      status: "revealed",
+      results: nextResults,
+    };
+    gameAwaitingGuessRef.current = false;
+    gameGradedThisTurnRef.current = true;
     commitGame(next);
     const q = next.questions[next.index];
     if (activeEngine === "preview") speakGamePreview("reveal", next);
-    else controllerRef.current?.sendText(`[BAO_GAME_REVEAL] Round ${q.id}. The learner chose to reveal. The answer is ${q.hanzi} (${q.pinyin}). Drop the mock attitude and use a gentle expression; briefly help the learner say the answer. No point awarded. Wait for Next.`, { silent: true });
+    else
+      controllerRef.current?.sendText(
+        `[BAO_GAME_REVEAL] Round ${q.id}. The learner chose to reveal. The answer is ${q.hanzi} (${q.pinyin}) meaning ${JSON.stringify(q.meaning)}. Drop the mock attitude, call set_expression("gentle"), and briefly help the learner say the answer. No point awarded. Wait for Next.`,
+        { silent: true },
+      );
   };
+
   const nextGuess = () => {
     const current = gameRef.current;
-    if (!current || current.status === "guessing") return;
+    if (!current || current.status === "guessing" || !canControlGame) return;
     if (current.index + 1 === current.questions.length) {
       const label = current.mode === "word" ? "Tebak kata" : "Tebak kalimat";
-      saveSession(`${label} bersama ${progress.pet.name}`, current.correct, current.questions.length);
-      setGameSummary(`${label} selesai! ${current.correct}/${current.questions.length} benar. Skor tersimpan di riwayat.`);
+      const bonusXp = current.correct * 10 + 10;
+      saveSession(
+        `${label} bersama ${progress.pet.name}`,
+        current.correct,
+        current.questions.length,
+      );
+      updateProgress((p) => ({
+        ...p,
+        xp: p.xp + bonusXp,
+        activities: {
+          ...p.activities,
+          [todayKey()]: (p.activities[todayKey()] ?? 0) + 1,
+        },
+      }));
+      setGameSummary(
+        `${label} selesai! ${current.correct}/${current.questions.length} benar (+${bonusXp} XP tersimpan di riwayat).`,
+      );
       leaveGame();
       return;
     }
-    const next: GuessGame = { ...current, index: current.index + 1, status: "guessing", attempts: 0, lastAnswer: "" };
+    const next: GuessGame = {
+      ...current,
+      index: current.index + 1,
+      status: "guessing",
+      attempts: 0,
+      hintLevel: 0,
+      lastAnswer: "",
+      lastMatchKind: null,
+      lastSimilarity: 0,
+    };
     commitGame(next);
     announceGame(next);
+  };
+
+  const submitTypedGuess = (rawText: string) => {
+    const clean = rawText.trim();
+    if (!clean || !canControlGame || holdingRef.current) return;
+    if (
+      /jangan.*(ledek|ejek|marah)|stop|berhenti|kalem|lembut|sakit hati/i.test(
+        clean,
+      )
+    ) {
+      softenedRef.current = true;
+    }
+    setErrorMsg(null);
+
+    const currentGame = gameRef.current;
+    if (
+      currentGame &&
+      currentGame.status !== "guessing" &&
+      /^(next|lanjut|berikutnya|soal berikutnya)$/i.test(clean)
+    ) {
+      nextGuess();
+      return;
+    }
+
+    turnCountRef.current += 1;
+    setTurnCount(turnCountRef.current);
+
+    if (activeEngine === "preview") {
+      appendCaption("user", clean, false);
+      if (previewGameAnswer(clean)) return;
+      const reply = generateSmartPreviewReply({
+        userText: clean,
+        petName: progress.pet.name,
+        personality: progress.pet.personality,
+        coachLang,
+        topicId,
+        turnIndex: turnCountRef.current,
+      });
+      void speakPreviewReply(reply);
+      return;
+    }
+
+    if (currentGame && currentGame.status === "guessing") {
+      gameAwaitingGuessRef.current = true;
+      gameGradedThisTurnRef.current = false;
+      appendCaption("user", clean, false);
+      checkCurrentGuess(currentGame.questions[currentGame.index].id, clean, "typed");
+      const updated = gameRef.current!;
+      const delivery = gamePerformance(
+        updated,
+        updated.status === "correct" ? "correct" : "wrong",
+        effectiveGameCharacter(),
+      );
+      controllerRef.current?.sendText(
+        gameResultInstruction(updated, clean, delivery),
+        { silent: true },
+      );
+      return;
+    }
+
+    controllerRef.current?.sendText(clean);
   };
 
   const startLiveCall = async () => {
@@ -604,14 +875,19 @@ export function LiveCompanion() {
           if (next === "speaking") setEmotion(pendingEmotionRef.current);
           setSessionState(next);
         },
-        onAudioLevel: (lvl: number) => { if (current()) setAudioLevel(lvl); },
+        onAudioLevel: (lvl: number) => {
+          if (current()) setAudioLevel(lvl);
+        },
         onPhraseCard: (card: LivePhraseCard) => {
-          if (!current()) return;
+          if (!current() || gameRef.current?.status === "guessing") return;
           setPhraseCard(card);
           // Keep the hint useful even when the model omits update_hint this turn.
           setHint(card);
         },
-        onHint: (nextHint: LiveHint) => { if (current()) setHint(nextHint); },
+        onHint: (nextHint: LiveHint) => {
+          if (!current() || gameRef.current?.status === "guessing") return;
+          setHint(nextHint);
+        },
         onCaption: (ev: {
           role: "assistant" | "user";
           text: string;
@@ -619,18 +895,56 @@ export function LiveCompanion() {
         }) => {
           if (!current()) return;
           if (ev.role === "user") {
-            userCaptionBufferRef.current = ev.isDelta ? userCaptionBufferRef.current + ev.text : ev.text;
-            if (/jangan.*(ledek|ejek|marah)|stop|berhenti|kalem|lembut|sakit hati/i.test(userCaptionBufferRef.current)) softenedRef.current = true;
+            userCaptionBufferRef.current = ev.isDelta
+              ? userCaptionBufferRef.current + ev.text
+              : ev.text;
+            if (
+              /jangan.*(ledek|ejek|marah)|stop|berhenti|kalem|lembut|sakit hati/i.test(
+                userCaptionBufferRef.current,
+              )
+            ) {
+              softenedRef.current = true;
+            }
           }
           appendCaption(ev.role, ev.text, ev.isDelta);
         },
-        onGuess: (roundId: string, answer: string) => current() ? checkCurrentGuess(roundId, answer) : { error: "Call ended" },
+        onGuess: (roundId: string, answer: string) =>
+          current()
+            ? checkCurrentGuess(roundId, answer, "tool")
+            : { error: "Call ended" },
+        onTurnComplete: () => {
+          if (!current()) return;
+          const activeGame = gameRef.current;
+          if (!activeGame) return;
+          if (activeGame.status === "guessing") {
+            if (!gameAwaitingGuessRef.current) {
+              // The [BAO_GAME] clue turn just finished; now accept the learner's guess!
+              gameAwaitingGuessRef.current = true;
+            } else if (
+              userSpokeThisTurnRef.current &&
+              !gameGradedThisTurnRef.current
+            ) {
+              // Fallback: if the model spoke without calling check_guess, grade the transcribed voice answer locally so the UI card never stalls!
+              const spoken = userCaptionBufferRef.current.trim();
+              if (spoken) {
+                const activeQ = activeGame.questions[activeGame.index];
+                if (activeQ) {
+                  checkCurrentGuess(activeQ.id, spoken, "fallback");
+                }
+              }
+            }
+          }
+          userSpokeThisTurnRef.current = false;
+        },
         onExpression: (next: BaoEmotion) => {
           if (!current()) return;
           pendingEmotionRef.current = next;
-          if (playbackStateRef.current === "speaking" || mutedRef.current) setEmotion(next);
+          if (playbackStateRef.current === "speaking" || mutedRef.current)
+            setEmotion(next);
         },
-        onError: (msg: string) => { if (current()) setErrorMsg(msg); },
+        onError: (msg: string) => {
+          if (current()) setErrorMsg(msg);
+        },
       };
 
       const controller =
@@ -740,6 +1054,12 @@ export function LiveCompanion() {
     if (holdingRef.current) return;
     holdingRef.current = true;
     holdStartedAtRef.current = Date.now();
+    userCaptionBufferRef.current = "";
+    gameGradedThisTurnRef.current = false;
+    userSpokeThisTurnRef.current = false;
+    if (gameRef.current?.status === "guessing") {
+      gameAwaitingGuessRef.current = true;
+    }
     setErrorMsg(null);
 
     if (activeEngine === "preview") {
@@ -837,6 +1157,9 @@ export function LiveCompanion() {
 
     turnCountRef.current += 1;
     setTurnCount(turnCountRef.current);
+    if (gameRef.current?.status === "guessing") {
+      userSpokeThisTurnRef.current = true;
+    }
     controllerRef.current?.stopTalking();
   }, [
     activeEngine,
@@ -879,31 +1202,9 @@ export function LiveCompanion() {
   const handleSendTyped = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const clean = typedInput.trim();
-    if (!clean || !inCall || sessionState === "connecting" || sessionState === "thinking" || sessionState === "error" || sessionState === "idle" || holdingRef.current) return;
-    if (/jangan.*(ledek|ejek|marah)|stop|berhenti|kalem|lembut|sakit hati/i.test(clean)) softenedRef.current = true;
-    setErrorMsg(null);
+    if (!clean || !canControlGame || sessionState === "thinking" || holdingRef.current) return;
     setTypedInput("");
-    turnCountRef.current += 1;
-    setTurnCount(turnCountRef.current);
-
-    if (activeEngine === "preview") {
-      appendCaption("user", clean, false);
-      if (previewGameAnswer(clean)) return;
-      const reply = generateSmartPreviewReply({
-        userText: clean,
-        petName: progress.pet.name,
-        personality: progress.pet.personality,
-        coachLang,
-        topicId,
-        turnIndex: turnCountRef.current,
-      });
-      void speakPreviewReply(reply);
-      return;
-    }
-
-    const currentGame = gameRef.current;
-    if (currentGame) checkCurrentGuess(currentGame.questions[currentGame.index].id, clean);
-    controllerRef.current?.sendText(clean);
+    submitTypedGuess(clean);
   };
 
   const toggleMute = () => {
@@ -1020,7 +1321,20 @@ export function LiveCompanion() {
           <div className={`bao-call-layout ${showNotebook ? "notebook-open" : ""}`}>
             <section className={`bao-call-stage palette-${progress.pet.color} state-${sessionState} energy-${character.energy} ${game ? "has-game" : ""}`}>
               <div className="bao-stage-top"><span className="bao-state" role="status"><i />{statusText}</span><button className="bao-notebook-toggle" type="button" aria-pressed={showNotebook} onClick={() => setShowNotebook(v => !v)}><BookOpen size={15} /><span>Catatan</span></button></div>
-              <LiveGuessPanel game={game} busy={sessionState !== "ready"} showHint={showHint} onStart={startGuessing} onReveal={revealGuess} onNext={nextGuess} onStop={leaveGame} />
+              <LiveGuessPanel
+                game={game}
+                disabled={!canControlGame}
+                canSubmit={canControlGame && !isThinking}
+                canPlayAudio={!muted && !isSpeaking && !isListening && !isThinking}
+                showHint={showHint}
+                onStart={startGuessing}
+                onSubmitGuess={submitTypedGuess}
+                onRequestHint={requestGameHint}
+                onReveal={revealGuess}
+                onNext={nextGuess}
+                onStop={leaveGame}
+                onSpeakAnswer={playPhrase}
+              />
               {gameSummary && !game && <p className="bao-game-summary" role="status">{gameSummary}</p>}
               {!game && phraseCard && <div className="bao-floating-phrase" key={phraseCard.hanzi}><div><small>COBA UCAPKAN</small><p lang="zh-CN" className="hanzi">{phraseCard.hanzi}</p>{!hidePinyin && <span className="bao-pinyin">{phraseCard.pinyin}</span>}<span className="bao-meaning">{phraseCard.meaning}</span></div><button type="button" className="bao-icon" aria-label="Dengarkan frasa" disabled={muted || isSpeaking || isListening || isThinking} onClick={() => playPhrase(phraseCard.hanzi)}><Volume2 size={18} /></button></div>}
               <div className="bao-live-mascot"><div className="bao-audio-halo" style={{ transform: `scale(${1 + audioLevel * .2})` }} /><LiveAvatar variant={character.liveAvatar} pet={progress.pet} emotion={isListening ? "gentle" : emotion} talking={isSpeaking} audioLevel={audioLevel} listening={isListening} thinking={isThinking} happy={isSpeaking && character.energy === 3} className="bao-avatar" /><span className="bao-emotion">{isListening ? "Telinga Bao: siaga" : expressionLabels[emotion]}</span></div>
@@ -1032,7 +1346,7 @@ export function LiveCompanion() {
                 {showKeyboard && <form className="bao-keyboard" onSubmit={handleSendTyped}><label className="bao-sr-only" htmlFor="bao-message">Balasan untuk Bao</label><input id="bao-message" autoFocus value={typedInput} onChange={e => setTypedInput(e.target.value)} placeholder="Ketik Mandarin atau Indonesia…" maxLength={240} disabled={sessionState === "connecting"} /><button type="submit" aria-label="Kirim balasan" disabled={!typedInput.trim() || isThinking || isListening || sessionState === "connecting" || sessionState === "error" || sessionState === "idle"}><Send size={19} /></button></form>}
                 <div className="bao-control-dock">
                   <button type="button" className={`bao-control ${showKeyboard ? "selected" : ""}`} aria-label="Mode ketik" aria-pressed={showKeyboard} onClick={() => setShowKeyboard(v => !v)}><Keyboard size={20} /><span>Ketik</span></button>
-                  <button type="button" className={`bao-control ${showHint ? "selected" : ""}`} aria-label="Ide jawaban" aria-pressed={showHint} onClick={() => setShowHint(v => !v)}><Lightbulb size={20} /><span>Ide</span></button>
+                  <button type="button" className={`bao-control ${showHint ? "selected" : ""}`} aria-label="Ide jawaban" aria-pressed={showHint} onClick={() => { if (game?.status === "guessing") { requestGameHint(); } else { setShowHint(v => !v); } }}><Lightbulb size={20} /><span>Ide</span></button>
                   <button type="button" className={`bao-mic ${isListening ? "recording" : ""}`} disabled={sessionState === "connecting" || sessionState === "error" || sessionState === "idle"} aria-label="Tahan untuk bicara" aria-pressed={isListening} onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); handleHoldStart(); }} onPointerUp={handleHoldEnd} onPointerCancel={handleHoldEnd} onLostPointerCapture={handleHoldEnd} onKeyDown={e => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); handleHoldStart(); } }} onKeyUp={e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); handleHoldEnd(); } }} onBlur={handleHoldEnd} onContextMenu={e => e.preventDefault()}>{isListening ? <Square size={25} fill="currentColor" /> : <Mic size={29} />}</button>
                   <button type="button" className={`bao-control ${muted ? "selected" : ""}`} aria-label={muted ? "Aktifkan suara Bao" : "Bisukan suara Bao"} aria-pressed={muted} onClick={toggleMute}>{muted ? <VolumeX size={20} /> : <Volume2 size={20} />}<span>Suara</span></button>
                   <button type="button" className="bao-control bao-hangup" aria-label="Akhiri panggilan" onClick={handleEndCall}><PhoneOff size={21} /><span>Akhiri</span></button>

@@ -31,12 +31,14 @@ export function gamePerformance(game: GuessGame, beat: GameBeat, character: BaoC
     return { text: lines[beat].replace(/\baku\b/g, character.address === "gue-lo" ? "gue" : "aku"), emotion: beat === "correct" ? "happy" : "gentle" };
   }
   const intros = ["Oke, yang ini jangan overthinking.", "Siap? Aku pasang muka percaya nih.", "Kita tes dikit. Jangan kabur dulu."];
-  const misses = ["Yakin? Kok beloknya jauh. Coba sekali lagi.", "Eits, belum itu. Pede boleh, tapi coba cek lagi.", "Aku tungguin, nih. Buka Ide kalau otaknya lagi buffering."];
+  const misses = ["Yakin? Kok beloknya jauh. Coba sekali lagi.", "Eits, belum itu. Pede boleh, tapi coba cek lagi.", "Aku tungguin, nih. Buka Petunjuk kalau otaknya lagi buffering."];
+  const closeMisses = ["Dikit lagi! Nyaris pas banget tuh, coba ucapin sekali lagi pelan-pelan.", "Eh, udah hampir bener! Cek satu-dua kata atau bunyinya, coba ulang.", "Wih nyaris! Tinggal dipoles dikit lagi, yuk coba lagi!"];
   const wins = ["Lah, bisa juga!", "Nah, gitu dong! Aku hampir ngedumel tadi.", "Oke, oke. Yang ini aku kasih tepuk tangan."];
   let text: string;
   let emotion: BaoEmotion;
+  const isClose = beat === "wrong" && game.lastMatchKind === "close";
   if (beat === "question") { text = `${fiery ? "Woi, fokus sebentar. Habis ini boleh santai." : intros[variation]} “${clue}” Mandarinnya apa?`; emotion = fiery ? "stern" : "teasing"; }
-  else if (beat === "wrong") { text = fiery ? "Aduh, melipir ke mana itu? Fokus ke petunjuknya, coba lagi." : misses[variation]; emotion = fiery ? "stern" : variation === 0 ? "surprised" : "teasing"; }
+  else if (beat === "wrong") { text = isClose ? closeMisses[variation] : fiery ? "Aduh, melipir ke mana itu? Fokus ke petunjuknya, coba lagi." : misses[variation]; emotion = isClose ? "surprised" : fiery ? "stern" : variation === 0 ? "surprised" : "teasing"; }
   else if (beat === "correct") { text = `${wins[variation]} ${q.hanzi}. Itu “${clue}”.`; emotion = variation === 0 ? "surprised" : "amused"; }
   else { text = `Oke, aku bantu. ${q.hanzi}. Artinya “${clue}”. Nggak apa-apa, kita ulang pelan-pelan.`; emotion = "gentle"; }
   if (character.address === "gue-lo") text = text.replace(/\bAku\b/g, "Gue").replace(/\baku\b/g, "gue").replace(/\bkamu\b/g, "lo");

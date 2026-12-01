@@ -31,6 +31,7 @@ export interface LiveSessionCallbacks {
   onHint: (hint: LiveHint) => void;
   onExpression?: (emotion: BaoEmotion) => void;
   onGuess?: (roundId: string, answer: string) => Record<string, unknown>;
+  onTurnComplete?: () => void;
   onCaption: (event: LiveCaptionEvent) => void;
   onError: (message: string) => void;
 }
@@ -145,8 +146,15 @@ function parseToolPayload(
 ) {
   if (!args) return;
   if (name === "check_guess") {
-    if (typeof args.roundId !== "string" || typeof args.answer !== "string" || args.answer.length > 500) return { error: "Invalid guess" };
-    return callbacks.onGuess?.(args.roundId, args.answer) ?? { error: "No active game" };
+    const answer = typeof args.answer === "string" ? args.answer : "";
+    const roundId =
+      typeof args.roundId === "string"
+        ? args.roundId
+        : typeof args.roundId === "number"
+          ? String(args.roundId)
+          : "";
+    if (!answer.trim() || answer.length > 500) return { error: "Invalid guess" };
+    return callbacks.onGuess?.(roundId, answer) ?? { error: "No active game" };
   }
   if (name === "set_expression" && BAO_EMOTIONS.includes(args.emotion as BaoEmotion)) {
     callbacks.onExpression?.(args.emotion as BaoEmotion);
@@ -579,6 +587,7 @@ export async function connectGeminiLiveSession(
       if (serverContent?.turnComplete) {
         newAssistantTurn = true;
         newUserTurn = true;
+        callbacks.onTurnComplete?.();
         if (activeSources.size === 0 && !isHolding) {
           callbacks.onAudioLevel(0);
           callbacks.onStateChange("ready");
@@ -961,8 +970,11 @@ export async function connectOpenAiRealtimeSession(
             });
           }
           sendEvent({ type: "response.create" });
-        } else if (!isAssistantSpeaking && !isHolding) {
-          callbacks.onStateChange("ready");
+        } else {
+          callbacks.onTurnComplete?.();
+          if (!isAssistantSpeaking && !isHolding) {
+            callbacks.onStateChange("ready");
+          }
         }
       } else if (type === "error") {
         const errObj = msg.error as { message?: string } | undefined;
