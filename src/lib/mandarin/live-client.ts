@@ -30,6 +30,7 @@ export interface LiveSessionCallbacks {
   onPhraseCard: (card: LivePhraseCard) => void;
   onHint: (hint: LiveHint) => void;
   onExpression?: (emotion: BaoEmotion) => void;
+  onGuess?: (roundId: string, answer: string) => Record<string, unknown>;
   onCaption: (event: LiveCaptionEvent) => void;
   onError: (message: string) => void;
 }
@@ -38,7 +39,7 @@ export interface RealtimeVoiceController {
   provider: "gemini" | "openai";
   startTalking: () => void;
   stopTalking: () => void;
-  sendText: (text: string) => void;
+  sendText: (text: string, options?: { silent?: boolean }) => void;
   setMuted: (muted: boolean) => void;
   disconnect: () => void;
 }
@@ -143,6 +144,10 @@ function parseToolPayload(
   callbacks: LiveSessionCallbacks,
 ) {
   if (!args) return;
+  if (name === "check_guess") {
+    if (typeof args.roundId !== "string" || typeof args.answer !== "string" || args.answer.length > 500) return { error: "Invalid guess" };
+    return callbacks.onGuess?.(args.roundId, args.answer) ?? { error: "No active game" };
+  }
   if (name === "set_expression" && BAO_EMOTIONS.includes(args.emotion as BaoEmotion)) {
     callbacks.onExpression?.(args.emotion as BaoEmotion);
   } else if (name === "show_phrase_card") {
@@ -210,6 +215,11 @@ export async function connectGeminiLiveSession(
   const playbackCtx = new AudioContext({ sampleRate: 24_000 });
   const playbackGain = playbackCtx.createGain();
   playbackGain.connect(playbackCtx.destination);
+  const playbackAnalyser = playbackCtx.createAnalyser();
+  playbackAnalyser.fftSize = 256;
+  playbackAnalyser.connect(playbackGain);
+  const playbackSamples = new Float32Array(playbackAnalyser.fftSize);
+  let playbackMeterRaf: number | null = null;
 
   let closed = false;
   let isHolding = false;
@@ -225,6 +235,8 @@ export async function connectGeminiLiveSession(
   let micSource: MediaStreamAudioSourceNode | null = null;
 
   const stopPlayback = () => {
+    if (playbackMeterRaf !== null) cancelAnimationFrame(playbackMeterRaf);
+    playbackMeterRaf = null;
     if (playbackIdleTimer) {
       clearTimeout(playbackIdleTimer);
       playbackIdleTimer = null;
@@ -241,12 +253,26 @@ export async function connectGeminiLiveSession(
     callbacks.onAudioLevel(0);
   };
 
+  const startPlaybackMeter = () => {
+    if (playbackMeterRaf !== null) return;
+    const tick = () => {
+      if (closed || !activeSources.size) { playbackMeterRaf = null; callbacks.onAudioLevel(0); return; }
+      if (!isHolding) {
+        playbackAnalyser.getFloatTimeDomainData(playbackSamples);
+        callbacks.onStateChange("speaking");
+        callbacks.onAudioLevel(computeRms(playbackSamples));
+      }
+      playbackMeterRaf = requestAnimationFrame(tick);
+    };
+    playbackMeterRaf = requestAnimationFrame(tick);
+  };
+
   const schedulePlaybackChunk = (base64Audio: string) => {
-    if (closed) return;
+    if (closed || isHolding) return;
     if (playbackCtx.state === "suspended") {
       void playbackCtx.resume();
     }
-    const { samples, rms } = base64ToFloat32Pcm(base64Audio);
+    const { samples } = base64ToFloat32Pcm(base64Audio);
     if (!samples.length) return;
 
     const audioBuffer = playbackCtx.createBuffer(1, samples.length, 24_000);
@@ -254,7 +280,7 @@ export async function connectGeminiLiveSession(
 
     const source = playbackCtx.createBufferSource();
     source.buffer = audioBuffer;
-    source.connect(playbackGain);
+    source.connect(playbackAnalyser);
 
     const now = playbackCtx.currentTime;
     if (nextPlayTime < now + 0.02) {
@@ -268,8 +294,8 @@ export async function connectGeminiLiveSession(
     source.start(nextPlayTime);
     nextPlayTime += audioBuffer.duration;
 
-    callbacks.onStateChange("speaking");
-    callbacks.onAudioLevel(Math.min(1, rms * 3.8));
+    // Measure audio at playback time, not when a future chunk arrives.
+    startPlaybackMeter();
 
     const remainingMs = Math.max(120, (nextPlayTime - playbackCtx.currentTime) * 1000 + 180);
     if (playbackIdleTimer) clearTimeout(playbackIdleTimer);
@@ -485,13 +511,11 @@ export async function connectGeminiLiveSession(
 
       if (toolCall?.functionCalls?.length) {
         const responses = toolCall.functionCalls.map((call) => {
-          if (call.name) {
-            parseToolPayload(call.name, call.args, callbacks);
-          }
+          const result = call.name ? parseToolPayload(call.name, call.args, callbacks) : undefined;
           return {
             id: call.id,
             name: call.name,
-            response: { ok: true },
+            response: result ?? { ok: true },
           };
         });
         if (socket.readyState === WebSocket.OPEN) {
@@ -621,13 +645,13 @@ export async function connectGeminiLiveSession(
       callbacks.onStateChange("thinking");
       ws.send(JSON.stringify({ realtimeInput: { activityEnd: {} } }));
     },
-    sendText: (text: string) => {
+    sendText: (text: string, options) => {
       const clean = text.trim();
       if (closed || !clean || !ws || ws.readyState !== WebSocket.OPEN) return;
       if (playbackCtx.state === "suspended") void playbackCtx.resume();
       stopPlayback();
       newAssistantTurn = true;
-      callbacks.onCaption({ role: "user", text: clean, isDelta: false });
+      if (!options?.silent) callbacks.onCaption({ role: "user", text: clean, isDelta: false });
       callbacks.onStateChange("thinking");
       ws.send(
         JSON.stringify({
@@ -817,6 +841,7 @@ export async function connectOpenAiRealtimeSession(
           },
           tools: [
             { type: "function", ...LIVE_TOOL_SCHEMAS.set_expression },
+            { type: "function", ...LIVE_TOOL_SCHEMAS.check_guess },
             {
               type: "function",
               ...LIVE_TOOL_SCHEMAS.show_phrase_card,
@@ -925,13 +950,13 @@ export async function connectOpenAiRealtimeSession(
             } catch {
               parsedArgs = {};
             }
-            parseToolPayload(call.name!, parsedArgs, callbacks);
+            const result = parseToolPayload(call.name!, parsedArgs, callbacks);
             sendEvent({
               type: "conversation.item.create",
               item: {
                 type: "function_call_output",
                 call_id: call.call_id,
-                output: JSON.stringify({ ok: true }),
+                output: JSON.stringify(result ?? { ok: true }),
               },
             });
           }
@@ -971,7 +996,7 @@ export async function connectOpenAiRealtimeSession(
         sendEvent({ type: "response.create" });
       }, 140);
     },
-    sendText: (text: string) => {
+    sendText: (text: string, options) => {
       const clean = text.trim();
       if (closed || !clean) return;
       if (isAssistantSpeaking) {
@@ -979,7 +1004,7 @@ export async function connectOpenAiRealtimeSession(
         sendEvent({ type: "output_audio_buffer.clear" });
         isAssistantSpeaking = false;
       }
-      callbacks.onCaption({ role: "user", text: clean, isDelta: false });
+      if (!options?.silent) callbacks.onCaption({ role: "user", text: clean, isDelta: false });
       callbacks.onStateChange("thinking");
       sendEvent({
         type: "conversation.item.create",

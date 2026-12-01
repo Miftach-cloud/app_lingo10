@@ -22,9 +22,12 @@ import {
   VolumeX,
 } from "lucide-react";
 import { units, vocabulary } from "@/content/mandarin";
+import { LiveGuessPanel } from "./live-guess-panel";
+import { checkGuess, createGuessGame, gameInstruction, type GuessGame, type GuessMode } from "@/lib/mandarin/live-game";
 import { LiveCharacterSettings } from "./live-character-settings";
 import { getBaoVibe, previewCharacterLine, type BaoEmotion } from "@/lib/mandarin/bao-character";
-import { PetAvatar } from "@/components/mandarin/pet-avatar";
+import { LiveAvatar } from "./live-avatar";
+import { gamePerformance, type GameBeat } from "@/lib/mandarin/game-performance";
 import {
   connectGeminiLiveSession,
   connectOpenAiRealtimeSession,
@@ -132,13 +135,32 @@ export function LiveCompanion() {
   const [turnCount, setTurnCount] = useState(0);
   const [typedInput, setTypedInput] = useState("");
   const [emotion, setEmotion] = useState<BaoEmotion>("happy");
+  const pendingEmotionRef = useRef<BaoEmotion>("happy");
+  const playbackStateRef = useRef<LiveSessionState>("idle");
+  const userCaptionBufferRef = useRef("");
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [showNotebook, setShowNotebook] = useState(false);
   const callGenerationRef = useRef(0);
   const connectionAbortRef = useRef<AbortController | null>(null);
   const softenedRef = useRef(false);
   const [sampleVisible, setSampleVisible] = useState(false);
+  const [game, setGame] = useState<GuessGame | null>(null);
+  const gameRef = useRef<GuessGame | null>(null);
+  const [gameSummary, setGameSummary] = useState<string | null>(null);
   const character = progress.pet.character;
+  const commitGame = useCallback((next: GuessGame | null) => { gameRef.current = next; setGame(next); }, []);
+  const checkCurrentGuess = useCallback((roundId: string, answer: string): Record<string, unknown> => {
+    const current = gameRef.current;
+    if (!current || current.questions[current.index]?.id !== roundId) return { error: "No matching active round. Do not grade or reveal answers." };
+    const next = current.lastAnswer === answer ? current : checkGuess(current, answer);
+    commitGame(next);
+    const revealed = next.status !== "guessing";
+    const delivery = gamePerformance(next, next.status === "correct" ? "correct" : next.status === "revealed" ? "reveal" : "wrong", softenedRef.current ? { ...character, teasing: 0, gameBanter: false } : character);
+    pendingEmotionRef.current = delivery.emotion;
+    return { suggestedExpression: delivery.emotion, deliveryHint: delivery.text, status: next.status, correct: next.status === "correct", score: next.correct,
+      ...(revealed ? { answer: next.questions[next.index].hanzi, pinyin: next.questions[next.index].pinyin } : {}),
+      instruction: revealed ? "Explain briefly. Wait for learner to press Next; do not invent another question." : "Not an exact match to the HSK example. Encourage retry. Do not reveal the answer or call show_phrase_card/update_hint." };
+  }, [character, commitGame]);
   const vibe = getBaoVibe(character.vibe);
   useEffect(() => {
     if (!inCall) return;
@@ -160,6 +182,7 @@ export function LiveCompanion() {
   const turnCountRef = useRef(0);
 
   const previewAudioRef = useRef<HTMLAudioElement | null>(null);
+  const previewPlaybackMeterRef = useRef<{ ctx: AudioContext; raf: number | null } | null>(null);
   const previewAudioUrlRef = useRef<string | null>(null);
   const previewAbortRef = useRef<AbortController | null>(null);
   const previewRecognitionRef = useRef<BrowserRecognition | null>(null);
@@ -209,7 +232,17 @@ export function LiveCompanion() {
     [],
   );
 
+  const stopPreviewPlaybackMeter = useCallback(() => {
+    const meter = previewPlaybackMeterRef.current;
+    if (meter) {
+      if (meter.raf !== null) cancelAnimationFrame(meter.raf);
+      void meter.ctx.close().catch(() => {});
+      previewPlaybackMeterRef.current = null;
+    }
+  }, []);
+
   const stopPreviewSpeech = useCallback(() => {
+    stopPreviewPlaybackMeter();
     if (previewAbortRef.current) {
       previewAbortRef.current.abort();
       previewAbortRef.current = null;
@@ -226,7 +259,7 @@ export function LiveCompanion() {
         // Ignore pause cleanup
       }
     }
-  }, []);
+  }, [stopPreviewPlaybackMeter]);
 
   const stopPreviewMicMeter = useCallback(() => {
     if (previewMeterRafRef.current !== null) {
@@ -311,8 +344,9 @@ export function LiveCompanion() {
     async (reply: PreviewReply) => {
       stopPreviewSpeech();
       const tone = previewCharacterLine(softenedRef.current ? { ...character, vibe: "friendly", teasing: 0 } : character, turnCountRef.current);
-      if (coachLang === "id") reply = { ...reply, text: `${tone.text} ${reply.text}` };
-      setEmotion(tone.emotion);
+      if (coachLang === "id" && !reply.performed) reply = { ...reply, text: `${tone.text} ${reply.text}` };
+      pendingEmotionRef.current = reply.emotion ?? tone.emotion;
+      setEmotion(pendingEmotionRef.current);
       setPhraseCard(reply.card);
       setHint(reply.hint);
       appendCaption("assistant", reply.text, false);
@@ -361,14 +395,37 @@ export function LiveCompanion() {
         audio.muted = mutedRef.current;
         audio.onplaying = () => {
           if (holdingRef.current) return;
+          setEmotion(pendingEmotionRef.current);
           setSessionState("speaking");
-          setAudioLevel(0.55);
+          if (previewPlaybackMeterRef.current) return;
+          let ctx: AudioContext | null = null;
+          try {
+            ctx = new AudioContext();
+            const analyser = ctx.createAnalyser();
+            analyser.fftSize = 256;
+            ctx.createMediaElementSource(audio).connect(analyser);
+            analyser.connect(ctx.destination);
+            const samples = new Float32Array(analyser.fftSize);
+            const meter = { ctx, raf: null as number | null };
+            previewPlaybackMeterRef.current = meter;
+            const tick = () => {
+              if (previewPlaybackMeterRef.current !== meter) return;
+              analyser.getFloatTimeDomainData(samples);
+              const rms = Math.sqrt(samples.reduce((sum, value) => sum + value * value, 0) / samples.length);
+              setAudioLevel(Math.min(1, rms * 3.5));
+              meter.raf = requestAnimationFrame(tick);
+            };
+            void ctx.resume().catch(() => {});
+            meter.raf = requestAnimationFrame(tick);
+          } catch { void ctx?.close().catch(() => {}); setAudioLevel(0.2); }
         };
         audio.onended = () => {
+          stopPreviewPlaybackMeter();
           setAudioLevel(0);
           if (!holdingRef.current) setSessionState("ready");
         };
         audio.onerror = () => {
+          stopPreviewPlaybackMeter();
           setAudioLevel(0);
           if (!holdingRef.current) setSessionState("ready");
           setErrorMsg(
@@ -405,11 +462,75 @@ export function LiveCompanion() {
       progress.pet.personality,
       progress.pitch,
       progress.rate,
+      stopPreviewPlaybackMeter,
       stopPreviewSpeech,
     ],
   );
 
+  const speakGamePreview = useCallback((beat: GameBeat, current: GuessGame) => {
+    const q = current.questions[current.index];
+    const card = current.status === "guessing" ? { hanzi: "", pinyin: "", meaning: q.meaning } : q;
+    const delivery = gamePerformance(current, beat, softenedRef.current ? { ...character, teasing: 0, gameBanter: false } : character);
+    void speakPreviewReply({ ...delivery, performed: true, card, hint: card });
+  }, [character, speakPreviewReply]);
+
+  const previewGameAnswer = useCallback((answer: string) => {
+    const current = gameRef.current;
+    if (!current) return false;
+    checkCurrentGuess(current.questions[current.index].id, answer);
+    const next = gameRef.current!;
+    speakGamePreview(next.status === "correct" ? "correct" : next.status === "revealed" ? "reveal" : "wrong", next);
+    return true;
+  }, [checkCurrentGuess, speakGamePreview]);
+
+  const announceGame = (next: GuessGame) => {
+    setShowHint(false);
+    if (activeEngine === "preview") speakGamePreview("question", next);
+    else controllerRef.current?.sendText(gameInstruction(next, character), { silent: true });
+  };
+  const startGuessing = (mode: GuessMode) => {
+    if (sessionState !== "ready") return;
+    const next = createGuessGame(mode, unitId);
+    if (!next.questions.length) { setErrorMsg("Belum ada soal untuk unit ini. Pilih unit lain saat memulai panggilan."); return; }
+    cardSpeech.stop();
+    setGameSummary(null);
+    commitGame(next);
+    announceGame(next);
+  };
+  const leaveGame = () => {
+    commitGame(null);
+    setShowHint(false);
+    setPhraseCard(topic.starterCard);
+    setHint(topic.starterHint);
+    if (activeEngine !== "preview") controllerRef.current?.sendText("[BAO_GAME_END] Game finished. Return to casual Mandarin chat; briefly ask what the learner wants to talk about.", { silent: true });
+  };
+  const revealGuess = () => {
+    const current = gameRef.current;
+    if (!current || current.status !== "guessing") return;
+    const next: GuessGame = { ...current, status: "revealed" };
+    commitGame(next);
+    const q = next.questions[next.index];
+    if (activeEngine === "preview") speakGamePreview("reveal", next);
+    else controllerRef.current?.sendText(`[BAO_GAME_REVEAL] Round ${q.id}. The learner chose to reveal. The answer is ${q.hanzi} (${q.pinyin}). Drop the mock attitude and use a gentle expression; briefly help the learner say the answer. No point awarded. Wait for Next.`, { silent: true });
+  };
+  const nextGuess = () => {
+    const current = gameRef.current;
+    if (!current || current.status === "guessing") return;
+    if (current.index + 1 === current.questions.length) {
+      const label = current.mode === "word" ? "Tebak kata" : "Tebak kalimat";
+      saveSession(`${label} bersama ${progress.pet.name}`, current.correct, current.questions.length);
+      setGameSummary(`${label} selesai! ${current.correct}/${current.questions.length} benar. Skor tersimpan di riwayat.`);
+      leaveGame();
+      return;
+    }
+    const next: GuessGame = { ...current, index: current.index + 1, status: "guessing", attempts: 0, lastAnswer: "" };
+    commitGame(next);
+    announceGame(next);
+  };
+
   const startLiveCall = async () => {
+    commitGame(null);
+    setGameSummary(null);
     if (connectionAbortRef.current) return;
     const generation = ++callGenerationRef.current;
     const abort = new AbortController();
@@ -417,6 +538,8 @@ export function LiveCompanion() {
     const current = () => generation === callGenerationRef.current && !abort.signal.aborted;
     setElapsedSeconds(0);
     softenedRef.current = false;
+    pendingEmotionRef.current = vibe.emotion;
+    playbackStateRef.current = "connecting";
     setEmotion(vibe.emotion);
     setErrorMsg(null);
     setCallEndedSummary(null);
@@ -475,16 +598,38 @@ export function LiveCompanion() {
       }
 
       const callbacks = {
-        onStateChange: (next: LiveSessionState) => { if (current()) setSessionState(next); },
+        onStateChange: (next: LiveSessionState) => {
+          if (!current()) return;
+          playbackStateRef.current = next;
+          if (next === "speaking") setEmotion(pendingEmotionRef.current);
+          setSessionState(next);
+        },
         onAudioLevel: (lvl: number) => { if (current()) setAudioLevel(lvl); },
-        onPhraseCard: (card: LivePhraseCard) => { if (current()) setPhraseCard(card); },
+        onPhraseCard: (card: LivePhraseCard) => {
+          if (!current()) return;
+          setPhraseCard(card);
+          // Keep the hint useful even when the model omits update_hint this turn.
+          setHint(card);
+        },
         onHint: (nextHint: LiveHint) => { if (current()) setHint(nextHint); },
         onCaption: (ev: {
           role: "assistant" | "user";
           text: string;
           isDelta: boolean;
-        }) => { if (current()) appendCaption(ev.role, ev.text, ev.isDelta); },
-        onExpression: (next: BaoEmotion) => { if (current()) setEmotion(next); },
+        }) => {
+          if (!current()) return;
+          if (ev.role === "user") {
+            userCaptionBufferRef.current = ev.isDelta ? userCaptionBufferRef.current + ev.text : ev.text;
+            if (/jangan.*(ledek|ejek|marah)|stop|berhenti|kalem|lembut|sakit hati/i.test(userCaptionBufferRef.current)) softenedRef.current = true;
+          }
+          appendCaption(ev.role, ev.text, ev.isDelta);
+        },
+        onGuess: (roundId: string, answer: string) => current() ? checkCurrentGuess(roundId, answer) : { error: "Call ended" },
+        onExpression: (next: BaoEmotion) => {
+          if (!current()) return;
+          pendingEmotionRef.current = next;
+          if (playbackStateRef.current === "speaking" || mutedRef.current) setEmotion(next);
+        },
         onError: (msg: string) => { if (current()) setErrorMsg(msg); },
       };
 
@@ -666,6 +811,7 @@ export function LiveCompanion() {
         turnCountRef.current += 1;
         setTurnCount(turnCountRef.current);
         appendCaption("user", spoken, false);
+        if (previewGameAnswer(spoken)) return;
 
         const reply = generateSmartPreviewReply({
           userText: spoken,
@@ -698,6 +844,7 @@ export function LiveCompanion() {
     coachLang,
     progress.pet.name,
     progress.pet.personality,
+    previewGameAnswer,
     speakPreviewReply,
     stopPreviewMicMeter,
     topicId,
@@ -741,6 +888,7 @@ export function LiveCompanion() {
 
     if (activeEngine === "preview") {
       appendCaption("user", clean, false);
+      if (previewGameAnswer(clean)) return;
       const reply = generateSmartPreviewReply({
         userText: clean,
         petName: progress.pet.name,
@@ -753,6 +901,8 @@ export function LiveCompanion() {
       return;
     }
 
+    const currentGame = gameRef.current;
+    if (currentGame) checkCurrentGuess(currentGame.questions[currentGame.index].id, clean);
     controllerRef.current?.sendText(clean);
   };
 
@@ -768,6 +918,7 @@ export function LiveCompanion() {
   };
 
   const handleEndCall = () => {
+    commitGame(null);
     const completedTurns = turnCountRef.current;
     cleanupCall();
     setInCall(false);
@@ -842,7 +993,7 @@ export function LiveCompanion() {
               <p className="bao-intro">Salah nada? Santai. {progress.pet.name} bakal bantu.<br />Mungkin sambil ngeledek dikit.</p>
               <div className={`bao-mascot-showcase energy-${character.energy}`}>
                 <span className="bao-doodle doodle-one">你好!</span><span className="bao-doodle doodle-two">✦</span>
-                <div className="bao-orbit" /><PetAvatar pet={progress.pet} emotion={sampleVisible ? vibe.emotion : "happy"} className="bao-avatar" />
+                <div className="bao-orbit" /><LiveAvatar variant={character.liveAvatar} pet={progress.pet} emotion={sampleVisible ? vibe.emotion : "happy"} className="bao-avatar" />
                 <span className="bao-name-tag">{progress.pet.name} <span>{vibe.emoji} {vibe.label}</span></span>
               </div>
               <button type="button" className="bao-sample" onClick={() => setSampleVisible(v => !v)} aria-expanded={sampleVisible}><Sparkles size={16} />{sampleVisible ? "Tutup contoh karakter" : "Intip gaya ngomongnya"}<ArrowUpRight size={16} /></button>
@@ -867,15 +1018,17 @@ export function LiveCompanion() {
         </> : <>
           <div className="bao-call-heading"><div><span className="bao-eyebrow">LAGI NONGKRONG BARENG</span><h1>{progress.pet.name}<span>{vibe.emoji} {vibe.label}</span></h1></div><div className="bao-session-topic"><span>{topic.emoji} {activeUnit?.title ?? topic.titleId}</span><small>{turnCount} / {TARGET_TURNS} giliran</small></div></div>
           <div className={`bao-call-layout ${showNotebook ? "notebook-open" : ""}`}>
-            <section className={`bao-call-stage palette-${progress.pet.color} state-${sessionState} energy-${character.energy}`}>
+            <section className={`bao-call-stage palette-${progress.pet.color} state-${sessionState} energy-${character.energy} ${game ? "has-game" : ""}`}>
               <div className="bao-stage-top"><span className="bao-state" role="status"><i />{statusText}</span><button className="bao-notebook-toggle" type="button" aria-pressed={showNotebook} onClick={() => setShowNotebook(v => !v)}><BookOpen size={15} /><span>Catatan</span></button></div>
-              {phraseCard && <div className="bao-floating-phrase" key={phraseCard.hanzi}><div><small>COBA UCAPKAN</small><p lang="zh-CN" className="hanzi">{phraseCard.hanzi}</p>{!hidePinyin && <span className="bao-pinyin">{phraseCard.pinyin}</span>}<span className="bao-meaning">{phraseCard.meaning}</span></div><button type="button" className="bao-icon" aria-label="Dengarkan frasa" disabled={muted || isSpeaking || isListening || isThinking} onClick={() => playPhrase(phraseCard.hanzi)}><Volume2 size={18} /></button></div>}
-              <div className="bao-live-mascot"><div className="bao-audio-halo" style={{ transform: `scale(${1 + audioLevel * .2})` }} /><PetAvatar pet={progress.pet} emotion={isListening ? "gentle" : emotion} talking={isSpeaking} happy={isSpeaking && character.energy === 3} className="bao-avatar" /><span className="bao-emotion">{isListening ? "Telinga Bao: siaga" : expressionLabels[emotion]}</span></div>
+              <LiveGuessPanel game={game} busy={sessionState !== "ready"} showHint={showHint} onStart={startGuessing} onReveal={revealGuess} onNext={nextGuess} onStop={leaveGame} />
+              {gameSummary && !game && <p className="bao-game-summary" role="status">{gameSummary}</p>}
+              {!game && phraseCard && <div className="bao-floating-phrase" key={phraseCard.hanzi}><div><small>COBA UCAPKAN</small><p lang="zh-CN" className="hanzi">{phraseCard.hanzi}</p>{!hidePinyin && <span className="bao-pinyin">{phraseCard.pinyin}</span>}<span className="bao-meaning">{phraseCard.meaning}</span></div><button type="button" className="bao-icon" aria-label="Dengarkan frasa" disabled={muted || isSpeaking || isListening || isThinking} onClick={() => playPhrase(phraseCard.hanzi)}><Volume2 size={18} /></button></div>}
+              <div className="bao-live-mascot"><div className="bao-audio-halo" style={{ transform: `scale(${1 + audioLevel * .2})` }} /><LiveAvatar variant={character.liveAvatar} pet={progress.pet} emotion={isListening ? "gentle" : emotion} talking={isSpeaking} audioLevel={audioLevel} listening={isListening} thinking={isThinking} happy={isSpeaking && character.energy === 3} className="bao-avatar" /><span className="bao-emotion">{isListening ? "Telinga Bao: siaga" : expressionLabels[emotion]}</span></div>
               <div className={`bao-wave ${isSpeaking || isListening ? "active" : ""}`} aria-hidden="true">{waveHeights.map((h, i) => <i key={i} style={{ height: h }} />)}</div>
               <div className="bao-captions" aria-live="polite" aria-atomic="true">{showCaptions ? <><p>{latestAssistantCaption || (sessionState === "connecting" ? "Sebentar ya, Bao lagi siap-siap…" : "Bao akan menyapa sebentar lagi.")}</p>{latestUserCaption && <span>Kamu: {latestUserCaption}</span>}</> : <p className="bao-caption-off">Subtitle disembunyikan. Fokus dengerin Bao.</p>}</div>
               <div className="bao-call-controls">
                 {(errorMsg || cardSpeech.error) && <p className="bao-error" role="alert">{errorMsg ?? cardSpeech.error}</p>}
-                {showHint && <div className="bao-hint" role="status"><Lightbulb size={18} /><div><small>BISA JAWAB BEGINI</small><p lang="zh-CN">{hint.hanzi}</p>{!hidePinyin && <span>{hint.pinyin}</span>}<span>{hint.meaning}</span></div><button type="button" aria-label="Tutup ide jawaban" onClick={() => setShowHint(false)}>×</button></div>}
+                {!game && showHint && <div className="bao-hint" role="status"><Lightbulb size={18} /><div><small>BISA JAWAB BEGINI</small><p lang="zh-CN">{hint.hanzi}</p>{!hidePinyin && <span>{hint.pinyin}</span>}<span>{hint.meaning}</span></div><button type="button" aria-label="Tutup ide jawaban" onClick={() => setShowHint(false)}>×</button></div>}
                 {showKeyboard && <form className="bao-keyboard" onSubmit={handleSendTyped}><label className="bao-sr-only" htmlFor="bao-message">Balasan untuk Bao</label><input id="bao-message" autoFocus value={typedInput} onChange={e => setTypedInput(e.target.value)} placeholder="Ketik Mandarin atau Indonesia…" maxLength={240} disabled={sessionState === "connecting"} /><button type="submit" aria-label="Kirim balasan" disabled={!typedInput.trim() || isThinking || isListening || sessionState === "connecting" || sessionState === "error" || sessionState === "idle"}><Send size={19} /></button></form>}
                 <div className="bao-control-dock">
                   <button type="button" className={`bao-control ${showKeyboard ? "selected" : ""}`} aria-label="Mode ketik" aria-pressed={showKeyboard} onClick={() => setShowKeyboard(v => !v)}><Keyboard size={20} /><span>Ketik</span></button>

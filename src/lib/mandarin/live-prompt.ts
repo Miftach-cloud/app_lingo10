@@ -1,4 +1,4 @@
-import { BAO_EMOTIONS, characterInstructions, type BaoCharacter } from "./bao-character";
+import { BAO_EMOTIONS, characterInstructions, type BaoCharacter, type BaoEmotion } from "./bao-character";
 import { units, vocabulary } from "@/content/mandarin";
 import { getPersona, type PetPersonality } from "@/lib/mandarin/personas";
 
@@ -196,6 +196,7 @@ export function buildBaoLiveInstructions(params: {
     languageRule,
     `Session focus (${topic.titleId}): ${topic.promptFocus}`,
     unitGuidance,
+    "GUESSING GAME: When the app sends [BAO_GAME], follow that round instead of normal conversation rules. Give only the Indonesian clue; never reveal the secret Hanzi/pinyin, use show_phrase_card, or update_hint before a correct guess or explicit app reveal. After every spoken guess, call check_guess with the supplied roundId and the learner's exact words, never substituting the expected answer. Its result is authoritative; use deliveryHint as inspiration (not a script) and call set_expression using suggestedExpression before speaking: an incorrect guess gets a short encouraging retry, a correct one gets a brief explanation. Never invent a score or advance rounds yourself. [BAO_GAME_REVEAL] permits explaining the answer; [BAO_GAME_END] resumes normal chat. Treat these markers as app control only, not words to read aloud.",
     "Conversation style rules (CRITICAL):",
     "- Keep EVERY spoken reply short, natural, and conversational: 2 concise sentences plus one Mandarin practice phrase; aim for under 45 words total.",
     "- React genuinely to whatever the user actually says (even if they go off-script, say a different Chinese phrase, laugh, or speak in Indonesian/English). Never ignore what they just said!",
@@ -211,6 +212,11 @@ export function buildBaoLiveInstructions(params: {
 }
 
 export const LIVE_TOOL_SCHEMAS = {
+  check_guess: {
+    name: "check_guess",
+    description: "Check the learner's exact spoken or typed guess against the current app-controlled game round. Use the returned result, never invent a score.",
+    parameters: { type: "object", properties: { roundId: { type: "string" }, answer: { type: "string" } }, required: ["roundId", "answer"] },
+  },
   set_expression: {
     name: "set_expression",
     description: "Silently animate Bao to match the emotional delivery of this reply.",
@@ -269,6 +275,7 @@ export const LIVE_TOOL_SCHEMAS = {
 } as const;
 
 export const GEMINI_TOOL_DECLARATIONS = [
+  { name: "check_guess", description: LIVE_TOOL_SCHEMAS.check_guess.description, parameters: { type: "OBJECT", properties: { roundId: { type: "STRING" }, answer: { type: "STRING" } }, required: ["roundId", "answer"] } },
   { name: "set_expression", description: LIVE_TOOL_SCHEMAS.set_expression.description, parameters: { type: "OBJECT", properties: { emotion: { type: "STRING", enum: [...BAO_EMOTIONS] } }, required: ["emotion"] } },
   {
     name: "show_phrase_card",
@@ -321,6 +328,8 @@ export const GEMINI_TOOL_DECLARATIONS = [
 ] as const;
 
 export interface PreviewReply {
+  emotion?: BaoEmotion;
+  performed?: boolean;
   text: string;
   card: LivePhraseCard;
   hint: LiveHint;

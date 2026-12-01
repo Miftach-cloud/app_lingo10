@@ -53,3 +53,32 @@
 @media(prefers-reduced-motion:reduce) { .bao-studio *, .bao-studio *::before,.bao-studio *::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
 
 @media(max-width:700px) { .bao-control>span { font-size:10px; }.bao-captions>p { font-size:14px; }.bao-caption-options button { font-size:10px; }.bao-mic-help { font-size:11px; }.bao-mic-help>span { font-size:10px; }.bao-state { font-size:10px; }.bao-pinyin { font-size:13px; }.bao-meaning { font-size:12px; } }
+
+/* In-call HSK guessing games. */
+.bao-avatar-switch { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-bottom:14px; }
+.bao-avatar-switch button { background:#fffefa; border:1px solid #e1e4d7; border-radius:13px; padding:13px; color:#506045; text-align:left; display:grid; grid-template-columns:25px 1fr; gap:4px 8px; }
+.bao-avatar-switch button[aria-pressed=true] { border-color:#94aa70; background:#edf2df; }
+.bao-avatar-switch button>span { grid-row:1/3; font-size:22px; align-self:center; color:#71835c; }.bao-avatar-switch strong { font-size:11px; font-weight:600; }.bao-avatar-switch small { font-size:9px; color:#859076; }
+.bao-game-banter-toggle { display:flex; align-items:flex-start; gap:10px; margin:0 0 19px; padding:10px 2px; cursor:pointer; }.bao-game-banter-toggle input { margin-top:3px; accent-color:#6a8650; width:17px; height:17px; flex-shrink:0; }.bao-game-banter-toggle strong { display:block; font-weight:600; font-size:12px; }.bao-game-banter-toggle small { display:block; font-size:10px; line-height:1.6; color:#859076; margin-top:4px; }
+.bao-woman-head { transform-origin:160px 253px; animation:bao-woman-breathe 5s ease-in-out infinite; }
+.bao-woman-eyes { transform-origin:160px 145px; animation:bao-woman-blink 5.8s infinite; }
+.bao-woman[data-speaking] .bao-woman-head { animation:bao-woman-chat 1.9s ease-in-out infinite; }
+.bao-woman[data-speaking][data-emotion=stern] .bao-woman-head { animation:bao-woman-scold 1.8s ease-in-out infinite; }
+.bao-woman[data-speaking][data-emotion=amused] .bao-woman-head { animation:bao-woman-laugh .7s ease-in-out infinite; }
+.bao-woman[data-listening] .bao-woman-head { transform:rotate(-4deg); animation:none; }
+.bao-woman[data-thinking] .bao-woman-pupils { transform:translateY(-3px); }.bao-woman-mouth ellipse { transition:ry 65ms linear; }
+@keyframes bao-woman-breathe { 50% { transform:translateY(-4px) rotate(1deg); } }
+@keyframes bao-woman-blink { 0%,43%,47%,100% { transform:scaleY(1); } 45% { transform:scaleY(.08); } }
+@keyframes bao-woman-chat { 0%,100% { transform:rotate(-1deg); } 45% { transform:translateY(-3px) rotate(2deg); } }
+@keyframes bao-woman-scold { 0%,100% { transform:rotate(-2deg); } 50% { transform:translateY(2px) rotate(3deg); } }
+@keyframes bao-woman-laugh { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-4px) rotate(-2deg); } }
+.bao-game-picker { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px; margin:15px 0 5px; }
+.bao-game-picker>span { font-size:10px; color:#7c886d; margin-right:3px; }
+.bao-game-picker button,.bao-game-actions button { background:#edf2df; color:#426036; border:1px solid #ccd9b7; border-radius:10px; padding:9px 12px; font-size:12px; }
+.bao-game-card { max-width:530px; margin:17px auto 0; border:1px solid #dce4cc; border-radius:18px; padding:16px 20px; background:#fffefa; text-align:center; }
+.bao-game-meta { display:flex; align-items:center; gap:10px; margin-bottom:15px; text-align:left; }.bao-game-meta strong { font-size:12px; flex:1; }.bao-game-meta>span { font-size:11px; color:#7a8968; }.bao-game-meta>button { border:0; background:none; font-size:22px; color:#7a8968; width:30px; height:30px; }
+.bao-game-card>small { font-size:9px; letter-spacing:1.5px; color:#8a9975; }.bao-game-card h2 { margin:8px 0; font-size:21px; line-height:1.45; font-weight:600; }.bao-game-card p { font-size:12px; color:#7b856f; line-height:1.6; margin:8px 0; }.bao-game-card .bao-game-hint { background:#f0f4e6; border-radius:10px; padding:10px; color:#5f7649; }.bao-game-feedback { color:#9b7047!important; overflow-wrap:anywhere; }.bao-game-answer { padding:12px; margin-top:10px; border-radius:12px; background:#edf3e3; }.bao-game-answer>strong { color:#49703b; font-size:12px; }.bao-game-answer>p { color:#2d4a30; font-size:26px; margin:7px 0; }.bao-game-answer>span { color:#6c8056; font-size:13px; }.bao-game-actions { margin-top:14px; }.bao-game-summary { padding:13px; background:#edf3e3; border-radius:12px; font-size:12px; text-align:center; color:#567744; }
+@media(max-width:700px) { .bao-game-card { padding:12px 14px; }.bao-game-card h2 { font-size:19px; }.bao-game-picker>span { width:100%; text-align:center; }.bao-game-meta { gap:5px; } }
+
+.has-game .bao-live-mascot { width:220px; height:195px; }.has-game .bao-live-mascot .bao-avatar { max-width:205px; }.has-game .bao-audio-halo { width:160px; height:160px; }
+@media(max-width:700px) { .has-game .bao-live-mascot { width:190px; height:175px; }.has-game .bao-live-mascot .bao-avatar { max-width:180px; }.has-game .bao-audio-halo { width:140px; height:140px; } }

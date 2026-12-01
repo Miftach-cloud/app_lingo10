@@ -200,6 +200,7 @@ export async function POST(request: Request) {
             },
             tools: [
               { type: "function", ...LIVE_TOOL_SCHEMAS.set_expression },
+              { type: "function", ...LIVE_TOOL_SCHEMAS.check_guess },
               {
                 type: "function",
                 ...LIVE_TOOL_SCHEMAS.show_phrase_card,

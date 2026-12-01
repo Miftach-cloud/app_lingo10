@@ -4,6 +4,11 @@ import { BAO_VIBES, type BaoCharacter } from "@/lib/mandarin/bao-character";
 
 export function LiveCharacterSettings({ value, onChange }: { value: BaoCharacter; onChange: (next: BaoCharacter) => void }) {
   return <div className="bao-character-settings">
+    <div className="bao-avatar-switch" role="group" aria-label="Tampilan teman ngobrol">
+      <button type="button" aria-pressed={value.liveAvatar === "woman"} onClick={() => onChange({ ...value, liveAvatar: "woman" })}><span>✦</span><strong>Karakter perempuan</strong><small>Wajah ekspresif</small></button>
+      <button type="button" aria-pressed={value.liveAvatar === "pet"} onClick={() => onChange({ ...value, liveAvatar: "pet" })}><span>🐾</span><strong>Pet pilihanmu</strong><small>Panda, kucing, atau naga</small></button>
+    </div>
+    <label className="bao-game-banter-toggle"><input type="checkbox" checked={value.gameBanter} onChange={e => onChange({ ...value, gameBanter: e.target.checked })} /><span><strong>Celetukan saat tebak-tebakan</strong><small>Spontan, jahil, kadang sewot gemas. Level ledekan tetap bisa diatur.</small></span></label>
     <div className="bao-vibe-grid" aria-label="Gaya ngobrol Bao">
       {BAO_VIBES.map(vibe => <button type="button" key={vibe.id} className={`bao-vibe ${value.vibe === vibe.id ? "selected" : ""}`} aria-pressed={value.vibe === vibe.id} onClick={() => onChange({ ...value, vibe: vibe.id })}>
         <span className="bao-vibe-emoji">{vibe.emoji}</span><span><strong>{vibe.label}</strong><small>{vibe.description}</small></span>

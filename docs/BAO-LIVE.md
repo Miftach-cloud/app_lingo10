@@ -6,7 +6,19 @@ Live Call lives at `/live`. The room has a focused character stage, live caption
 
 The five live styles are Bestie, Meme lord, Ngeledek, Galak sayang, and Racikan lo. Expand **Racik kepribadian** to choose energy, teasing intensity (including off), aku–kamu / gue–lo, a 600-character description, and a catchphrase. Settings persist under the existing progress record as `pet.character`; older records receive defaults without resetting reviews or XP. Changes apply on the next call.
 
+Live rooms now default to an original female illustrated head. **Karakter perempuan / Pet pilihanmu** changes the room avatar without overwriting the existing pet appearance. The female head inherits the pet's accent color and accessories. Six expressions change the eyes, brows and mouth; listening and thinking have separate poses. Semantic expression cues are staged for spoken playback. The mouth follows measured audio energy (not phoneme-level lip sync); Gemini now measures playback audio rather than the arrival of buffered chunks. Decorative head motion respects reduced-motion preferences.
+
 Live instructions override the base pet's social tone while retaining its voice preset. The silent `set_expression` tool drives happy, amused, teasing, stern, surprised, and gentle faces. Teasing is playful; requests to stop or soften are part of the live conversation instructions. These are model instructions, so exact phrasing and performance can vary.
+
+## Guessing games
+
+During a connected call, select **Tebak kata** or **Tebak kalimat**. Each round draws up to five unique vocabulary words or example sentences from the existing HSK data, respecting the selected unit. Bao gives the Indonesian meaning and asks for Mandarin. The answer card and ordinary phrase hints are hidden during the question; **Ide** gives a limited pronunciation clue. **Buka jawaban** reveals the answer without awarding a point.
+
+Hanzi and pinyin (tone marks, tone numbers, or unmarked) are accepted. Answers are matched to the dataset example after whitespace/punctuation normalization; alternative translations are not automatically accepted. Typed answers are checked directly; live spoken answers use the `check_guess` tool, whose app-computed result is returned to Bao. Round IDs reject stale checks and completed questions cannot award points twice. Next advances explicitly. Completing the round saves its score in history. Ending a call or leaving a game discards an unfinished round.
+
+Local demo supports the same games and scoring with example feedback. Native AI can respond in the chosen character. Control prompts stay out of the visible transcript.
+
+**Celetukan saat tebak-tebakan** enables short, original conversational banter: a challenge, a reaction to an incorrect guess, a playful celebration, then gentler help when revealing. It respects teasing intensity zero and requests to stop. Demo text and expression cues share the same authored performance beat; live AI gets delivery guidance and expression cues with the authoritative grading result. No mandatory repetitive praise or generic prefix is added to each demo game reply. The Instagram reel supplied for this revision could not be fetched; the performance is an original interpretation of the requested style, not a transcription or exact recreation.
 
 ## Voice connection
 
@@ -19,7 +31,7 @@ Live instructions override the base pet's social tone while retaining its voice 
 
 Run `node scripts/test-bao-live.cjs`, `npm run lint`, and `npm run build`.
 
-The regression runner checks legacy progress migration, style bounds and prompt propagation, late microphone permission cancellation for both providers, Gemini audio initialization failure cleanup, and OpenAI signaling failure cleanup. Browser QA uses an isolated profile and synthetic microphone tracks; it does not validate physical microphone quality or human listening quality. Real Gemini audio/transcripts and tool events were received, including a custom teasing response that changed to `gentle` when asked to stop.
+The regression runner checks legacy progress migration, style bounds and prompt propagation, late microphone permission cancellation for both providers, Gemini audio initialization failure cleanup, and OpenAI signaling failure cleanup. Browser QA uses an isolated profile and synthetic microphone tracks; it does not validate physical microphone quality or human listening quality. A synthesized `你好，我叫小明。` sample passed through push-to-talk and received a matching transcript and spoken response. Real Gemini audio/transcripts and tool events were received, including a custom teasing response that changed to `gentle` when asked to stop.
 
 Reference video: `Ref/Tenmin Contoh.mp4` (visual layout reviewed locally). Original Bao SVG retained and extended; no Tenmin artwork copied. HSK content files were not edited by this change.
 
