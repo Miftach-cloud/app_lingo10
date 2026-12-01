@@ -1,0 +1,38 @@
+[
+  {
+    "Path": "D:\\CODE\\My Project\\app_lingo10\\src\\content\\mandarin\\characters.json",
+    "Hash": "ADC7F08B1D2766F1191980F73C13DCCF5F1080C85954A943BF92F574CD99DAAA"
+  },
+  {
+    "Path": "D:\\CODE\\My Project\\app_lingo10\\src\\content\\mandarin\\dialogues.json",
+    "Hash": "FBAB8381115733B7586475EF872445F0355D89B8F7F92AB9252150B6FF566C05"
+  },
+  {
+    "Path": "D:\\CODE\\My Project\\app_lingo10\\src\\content\\mandarin\\drills.json",
+    "Hash": "E923BCF00B36CBA7476C873E371E4421D841DAAC5102DD72636B5B8D12D97E02"
+  },
+  {
+    "Path": "D:\\CODE\\My Project\\app_lingo10\\src\\content\\mandarin\\grammar.json",
+    "Hash": "E245FC06B997F697962665A1CFBAC9882D03FD3143C3E4E8ED97E4171C0E7290"
+  },
+  {
+    "Path": "D:\\CODE\\My Project\\app_lingo10\\src\\content\\mandarin\\metadata.json",
+    "Hash": "51A543825E3F2CDB0A09F32CD1FC376988E091CD8878AA21D5FBC481B1A3C69A"
+  },
+  {
+    "Path": "D:\\CODE\\My Project\\app_lingo10\\src\\content\\mandarin\\pronunciation.json",
+    "Hash": "710378BB01B861FBDA61046828988B4F64EFB25994587931733126A6576CC9AC"
+  },
+  {
+    "Path": "D:\\CODE\\My Project\\app_lingo10\\src\\content\\mandarin\\units.json",
+    "Hash": "81ABD6DD7DFDDFF64EB457DA4D4AE1CD69D7365C06FEFB6797AFAA47DACC00FB"
+  },
+  {
+    "Path": "D:\\CODE\\My Project\\app_lingo10\\src\\content\\mandarin\\vocabulary.json",
+    "Hash": "99F3C919972AAFE70501FAFF9392966E016A896216AB8FE30E1C9E5AB9D3764C"
+  },
+  {
+    "Path": "D:\\CODE\\My Project\\app_lingo10\\public\\data\\hsk1-3.0-indonesia.json",
+    "Hash": "424CC57C44A1873D41BC0C4148E9B065BACEA5BBBB1C24118727CD63C732F3D3"
+  }
+]

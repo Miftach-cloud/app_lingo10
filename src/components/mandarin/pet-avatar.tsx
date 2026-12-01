@@ -1,5 +1,6 @@
 "use client";
 
+import type { BaoEmotion } from "@/lib/mandarin/bao-character";
 import { useId } from "react";
 import type { PetPersonality } from "@/lib/mandarin/personas";
 
@@ -32,10 +33,11 @@ const palettes = {
   sky: { light: "#e6f6ff", base: "#a8d8f1", dark: "#5189ae", accent: "#356784", glow: "#d8edfa" },
 };
 
-export function PetAvatar({ pet, talking = false, happy = false, className }: {
+export function PetAvatar({ pet, talking = false, happy = false, emotion, className }: {
   pet: PetAppearance;
   talking?: boolean;
   happy?: boolean;
+  emotion?: BaoEmotion;
   className?: string;
 }) {
   const id = useId().replace(/:/g, "");
@@ -46,7 +48,7 @@ export function PetAvatar({ pet, talking = false, happy = false, className }: {
   const personality = pet.personality ?? "cheerful";
 
   return (
-    <svg viewBox="0 0 320 320" role="img" aria-label={`${pet.name}, ${panda ? "panda" : cat ? "kucing" : "naga"}${talking ? " sedang berbicara" : " teman belajarmu"}`} className={`lingo-pet ${className ?? ""}`} data-talking={talking || undefined} data-happy={happy || undefined} style={{ width: "100%", height: "auto", overflow: "visible" }}>
+    <svg viewBox="0 0 320 320" role="img" aria-label={`${pet.name}, ${panda ? "panda" : cat ? "kucing" : "naga"}${talking ? " sedang berbicara" : " teman belajarmu"}`} className={`lingo-pet ${className ?? ""}`} data-emotion={emotion} data-talking={talking || undefined} data-happy={happy || undefined} style={{ width: "100%", height: "auto", overflow: "visible" }}>
       <defs>
         <radialGradient id={`${id}-body`} cx="34%" cy="20%" r="80%"><stop offset="0" stopColor={c.light} /><stop offset=".66" stopColor={c.base} /><stop offset="1" stopColor={c.dark} /></radialGradient>
         <radialGradient id={`${id}-face`} cx="35%" cy="23%" r="80%"><stop offset="0" stopColor="#ffffff" /><stop offset=".65" stopColor="#fffefa" /><stop offset="1" stopColor="#eaece0" /></radialGradient>
@@ -89,13 +91,13 @@ export function PetAvatar({ pet, talking = false, happy = false, className }: {
         {dragon && <><ellipse cx="160" cy="91" rx="8" ry="12" fill={c.light} opacity=".8" /><path d="m139 75-2-10m45 10 2-10" stroke={c.dark} strokeWidth="5" strokeLinecap="round" /></>}
 
         {/* Eyes vary gently by personality */}
-        {personality === "funny" ? (
+        {(emotion === "teasing" || emotion === "amused" || (!emotion && personality === "funny")) ? (
           <g className="pet-eyes">
             <path d="M114 142Q123 131 132 142" fill="none" stroke="#193a32" strokeWidth="4.5" strokeLinecap="round" />
             <ellipse cx="197" cy="141" rx="7" ry="10" fill="#193a32" />
             <circle cx="199" cy="137" r="2.6" fill="white" />
           </g>
-        ) : personality === "calm" ? (
+        ) : (emotion === "gentle" || (!emotion && personality === "calm")) ? (
           <g className="pet-eyes">
             <path d="M115 142Q123 148 131 142" fill="none" stroke="#193a32" strokeWidth="4" strokeLinecap="round" />
             <path d="M189 142Q197 148 205 142" fill="none" stroke="#193a32" strokeWidth="4" strokeLinecap="round" />
@@ -115,6 +117,9 @@ export function PetAvatar({ pet, talking = false, happy = false, className }: {
           </g>
         )}
 
+        {emotion === "surprised" && <g fill="none" stroke="#294b40" strokeWidth="4" strokeLinecap="round"><path d="M114 119Q123 110 132 119" /><path d="M188 119Q197 110 206 119" /></g>}
+        {emotion === "stern" && <g transform="translate(248 80)" stroke="#df685d" strokeWidth="4" strokeLinecap="round" fill="none"><path d="M-12-12q12 0 12 12M12-12Q0-12 0 0M-12 12Q0 12 0 0M12 12Q12 0 0 0" /></g>}
+        {emotion === "amused" && <g fill="#dfa531"><path d="m56 110 4-10 4 10 10 4-10 4-4 10-4-10-10-4Z" /><path d="m258 142 3-8 3 8 8 3-8 3-3 8-3-8-8-3Z" /></g>}
         {/* Personality eyebrow / glasses / food accents */}
         {personality === "professional" && (
           <g fill="none" stroke="#244639" strokeWidth="3.2">
@@ -123,7 +128,7 @@ export function PetAvatar({ pet, talking = false, happy = false, className }: {
             <path d="M140 141h40" />
           </g>
         )}
-        {personality === "strict" && (
+        {(emotion === "stern" || (!emotion && personality === "strict")) && (
           <g stroke="#1f4136" strokeWidth="4" strokeLinecap="round">
             <path d="M112 124 134 129" />
             <path d="M208 124 186 129" />
@@ -146,7 +151,7 @@ export function PetAvatar({ pet, talking = false, happy = false, className }: {
         <ellipse cx="101" cy="162" rx="13" ry="7" fill="#f6b2a9" opacity={personality === "hungry" || personality === "funny" ? ".88" : ".7"} />
         <ellipse cx="219" cy="162" rx="13" ry="7" fill="#f6b2a9" opacity={personality === "hungry" || personality === "funny" ? ".88" : ".7"} />
         <path d="M153 154Q160 151 167 154Q169 158 160 162Q151 158 153 154" fill="#294b40" />
-        <path className="pet-mouth-smile" d={personality === "hungry" ? "M148 166Q160 183 172 166" : "M149 167Q160 179 171 167"} fill="none" stroke="#294b40" strokeWidth="3.5" strokeLinecap="round" />
+        <path className="pet-mouth-smile" d={emotion === "stern" ? "M149 174Q160 166 171 174" : emotion === "teasing" ? "M149 172Q166 179 175 162" : personality === "hungry" ? "M148 166Q160 183 172 166" : "M149 167Q160 179 171 167"} fill="none" stroke="#294b40" strokeWidth="3.5" strokeLinecap="round" />
         {personality === "hungry" && (
           <path className="pet-mouth-smile" d="M167 173Q171 182 165 184Q162 180 165 174Z" fill="#9fd9f4" opacity=".85" />
         )}

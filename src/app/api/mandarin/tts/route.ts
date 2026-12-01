@@ -8,7 +8,7 @@ import {
 } from "@/lib/mandarin/personas";
 
 const TtsRequestSchema = z.object({
-  text: z.string().trim().min(1, "Teks tidak boleh kosong.").max(300, "Maksimal 300 karakter."),
+  text: z.string().trim().min(1, "Teks tidak boleh kosong.").max(900, "Maksimal 900 karakter."),
   voice: z.string().max(120).optional().default(""),
   rate: z.number().min(0.5).max(1.3).optional().default(0.85),
   pitch: z.number().min(-12).max(16).optional().default(0),

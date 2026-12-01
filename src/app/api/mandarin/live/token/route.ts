@@ -8,7 +8,10 @@ import {
   LIVE_TOOL_SCHEMAS,
 } from "@/lib/mandarin/live-prompt";
 
+import { BaoCharacterSchema, DEFAULT_CHARACTER } from "@/lib/mandarin/bao-character";
+
 const TokenRequestSchema = z.object({
+  character: BaoCharacterSchema.default(DEFAULT_CHARACTER),
   petName: z.string().trim().min(1).max(24).default("Bao"),
   personality: z
     .enum(["cheerful", "funny", "professional", "hungry", "calm", "strict", "custom"])
@@ -17,6 +20,7 @@ const TokenRequestSchema = z.object({
   customStyle: z.string().max(160).optional().default(""),
   coachLang: z.enum(["id", "en"]).default("id"),
   topicId: z.enum(["onboarding", "daily", "food", "travel"]).default("onboarding"),
+  unitId: z.string().max(40).optional().default(""),
   preferredProvider: z.enum(["auto", "gemini", "openai"]).optional().default("auto"),
 });
 
@@ -59,7 +63,7 @@ function resolveRealtimeKeys() {
     activeProvider,
     geminiModel:
       process.env.GEMINI_LIVE_MODEL?.trim() ||
-      "gemini-2.5-flash-native-audio-preview-12-2025",
+      "gemini-3.1-flash-live-preview",
     openaiModel: process.env.OPENAI_REALTIME_MODEL?.trim() || "gpt-realtime",
   };
 }
@@ -78,7 +82,7 @@ export async function POST(request: Request) {
   try {
     rawBody = await request.json();
   } catch {
-    rawBody = {};
+    return NextResponse.json({ error: "Format permintaan tidak valid." }, { status: 400 });
   }
 
   const parsed = TokenRequestSchema.safeParse(rawBody);
@@ -101,11 +105,13 @@ export async function POST(request: Request) {
 
   const instructions = buildBaoLiveInstructions({
     petName: params.petName,
+    character: params.character,
     personality: params.personality,
     customLabel: params.customLabel,
     customStyle: params.customStyle,
     coachLang: params.coachLang,
     topicId: params.topicId,
+    unitId: params.unitId || undefined,
   });
 
   if (targetProvider === "preview") {
@@ -193,6 +199,7 @@ export async function POST(request: Request) {
               output: { voice },
             },
             tools: [
+              { type: "function", ...LIVE_TOOL_SCHEMAS.set_expression },
               {
                 type: "function",
                 ...LIVE_TOOL_SCHEMAS.show_phrase_card,

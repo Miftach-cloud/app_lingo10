@@ -7,6 +7,8 @@ import {
   type LivePhraseCard,
 } from "@/lib/mandarin/live-prompt";
 
+import { BAO_EMOTIONS, type BaoEmotion } from "./bao-character";
+
 export type LiveSessionState =
   | "idle"
   | "connecting"
@@ -27,6 +29,7 @@ export interface LiveSessionCallbacks {
   onAudioLevel: (level: number) => void;
   onPhraseCard: (card: LivePhraseCard) => void;
   onHint: (hint: LiveHint) => void;
+  onExpression?: (emotion: BaoEmotion) => void;
   onCaption: (event: LiveCaptionEvent) => void;
   onError: (message: string) => void;
 }
@@ -140,7 +143,9 @@ function parseToolPayload(
   callbacks: LiveSessionCallbacks,
 ) {
   if (!args) return;
-  if (name === "show_phrase_card") {
+  if (name === "set_expression" && BAO_EMOTIONS.includes(args.emotion as BaoEmotion)) {
+    callbacks.onExpression?.(args.emotion as BaoEmotion);
+  } else if (name === "show_phrase_card") {
     const hanzi = typeof args.hanzi === "string" ? args.hanzi.trim() : "";
     const pinyin = typeof args.pinyin === "string" ? args.pinyin.trim() : "";
     const meaning = typeof args.meaning === "string" ? args.meaning.trim() : "";
@@ -186,7 +191,9 @@ registerProcessor("lingo-pcm-capture", LingoPcmCaptureProcessor);
 export async function connectGeminiLiveSession(
   config: GeminiTokenPayload,
   callbacks: LiveSessionCallbacks,
+  signal?: AbortSignal,
 ): Promise<RealtimeVoiceController> {
+  signal?.throwIfAborted();
   callbacks.onStateChange("connecting");
 
   const stream = await navigator.mediaDevices.getUserMedia({
@@ -198,6 +205,7 @@ export async function connectGeminiLiveSession(
     },
   });
 
+  if (signal?.aborted) { stream.getTracks().forEach(t => t.stop()); signal.throwIfAborted(); }
   const captureCtx = new AudioContext();
   const playbackCtx = new AudioContext({ sampleRate: 24_000 });
   const playbackGain = playbackCtx.createGain();
@@ -291,38 +299,10 @@ export async function connectGeminiLiveSession(
     );
   };
 
-  // Setup mic capture node (prefer AudioWorklet, fall back gracefully)
-  micSource = captureCtx.createMediaStreamSource(stream);
-  if (captureCtx.audioWorklet) {
-    const workletBlob = new Blob([PCM_WORKLET_CODE], {
-      type: "application/javascript",
-    });
-    const workletUrl = URL.createObjectURL(workletBlob);
-    try {
-      await captureCtx.audioWorklet.addModule(workletUrl);
-      workletNode = new AudioWorkletNode(captureCtx, "lingo-pcm-capture");
-      workletNode.port.onmessage = (event: MessageEvent<Float32Array>) => {
-        if (event.data) handleMicSamples(event.data);
-      };
-      micSource.connect(workletNode);
-    } finally {
-      URL.revokeObjectURL(workletUrl);
-    }
-  } else {
-    fallbackProcessor = captureCtx.createScriptProcessor(2048, 1, 1);
-    fallbackProcessor.onaudioprocess = (event) => {
-      handleMicSamples(event.inputBuffer.getChannelData(0));
-    };
-    const silentGain = captureCtx.createGain();
-    silentGain.gain.value = 0;
-    micSource.connect(fallbackProcessor);
-    fallbackProcessor.connect(silentGain);
-    silentGain.connect(captureCtx.destination);
-  }
-
   const cleanup = () => {
     if (closed) return;
     closed = true;
+    signal?.removeEventListener("abort", cleanup);
     isHolding = false;
     stopPlayback();
 
@@ -355,6 +335,41 @@ export async function connectGeminiLiveSession(
     void playbackCtx.close().catch(() => {});
   };
 
+  signal?.addEventListener("abort", cleanup, { once: true });
+  if (signal?.aborted) { cleanup(); signal.throwIfAborted(); }
+  try {
+  // Setup mic capture node (prefer AudioWorklet, fall back gracefully)
+  micSource = captureCtx.createMediaStreamSource(stream);
+  if (captureCtx.audioWorklet) {
+    const workletBlob = new Blob([PCM_WORKLET_CODE], {
+      type: "application/javascript",
+    });
+    const workletUrl = URL.createObjectURL(workletBlob);
+    try {
+      await captureCtx.audioWorklet.addModule(workletUrl);
+      signal?.throwIfAborted();
+      workletNode = new AudioWorkletNode(captureCtx, "lingo-pcm-capture");
+      workletNode.port.onmessage = (event: MessageEvent<Float32Array>) => {
+        if (event.data) handleMicSamples(event.data);
+      };
+      micSource.connect(workletNode);
+    } finally {
+      URL.revokeObjectURL(workletUrl);
+    }
+  } else {
+    fallbackProcessor = captureCtx.createScriptProcessor(2048, 1, 1);
+    fallbackProcessor.onaudioprocess = (event) => {
+      handleMicSamples(event.inputBuffer.getChannelData(0));
+    };
+    const silentGain = captureCtx.createGain();
+    silentGain.gain.value = 0;
+    micSource.connect(fallbackProcessor);
+    fallbackProcessor.connect(silentGain);
+    silentGain.connect(captureCtx.destination);
+  }
+
+  } catch (error) { cleanup(); throw error; }
+
   await new Promise<void>((resolve, reject) => {
     let settled = false;
     const url = `${config.wsUrl}?access_token=${encodeURIComponent(config.token)}`;
@@ -380,9 +395,7 @@ export async function connectGeminiLiveSession(
             model: modelPath,
             generationConfig: {
               responseModalities: ["AUDIO"],
-              thinkingConfig: {
-                thinkingBudget: 0,
-              },
+              // Use the model default; thinkingBudget is not supported by newer Live models.
               speechConfig: {
                 voiceConfig: {
                   prebuiltVoiceConfig: {
@@ -446,7 +459,7 @@ export async function connectGeminiLiveSession(
                   role: "user",
                   parts: [
                     {
-                      text: "Start our live voice session now with a short warm greeting, call show_phrase_card for the first Mandarin phrase, and invite me to hold the orb and try saying it!",
+                      text: "Start our live voice session now with a short greeting fully in your configured LIVE CHARACTER style, call show_phrase_card for the first Mandarin phrase, and invite me to hold the microphone button and try saying it!",
                     },
                   ],
                 },
@@ -635,7 +648,9 @@ export async function connectGeminiLiveSession(
 export async function connectOpenAiRealtimeSession(
   config: OpenAiTokenPayload,
   callbacks: LiveSessionCallbacks,
+  signal?: AbortSignal,
 ): Promise<RealtimeVoiceController> {
+  signal?.throwIfAborted();
   callbacks.onStateChange("connecting");
 
   const stream = await navigator.mediaDevices.getUserMedia({
@@ -647,6 +662,7 @@ export async function connectOpenAiRealtimeSession(
     },
   });
 
+  if (signal?.aborted) { stream.getTracks().forEach(t => t.stop()); signal.throwIfAborted(); }
   const micTrack = stream.getAudioTracks()[0];
   if (micTrack) {
     // Muted until user holds the Speak orb (Push-to-Talk)
@@ -709,6 +725,7 @@ export async function connectOpenAiRealtimeSession(
   const cleanup = () => {
     if (closed) return;
     closed = true;
+    signal?.removeEventListener("abort", cleanup);
     isHolding = false;
     isAssistantSpeaking = false;
     stopMeter();
@@ -741,6 +758,9 @@ export async function connectOpenAiRealtimeSession(
     dc.send(JSON.stringify(payload));
   };
 
+  signal?.addEventListener("abort", cleanup, { once: true });
+  if (signal?.aborted) { cleanup(); signal.throwIfAborted(); }
+  try {
   const offer = await pc.createOffer();
   await pc.setLocalDescription(offer);
 
@@ -751,6 +771,7 @@ export async function connectOpenAiRealtimeSession(
       "Content-Type": "application/sdp",
     },
     body: offer.sdp,
+    signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(15_000)]) : AbortSignal.timeout(15_000),
   });
 
   if (!sdpResponse.ok) {
@@ -762,14 +783,22 @@ export async function connectOpenAiRealtimeSession(
 
   const answerSdp = await sdpResponse.text();
   await pc.setRemoteDescription({ type: "answer", sdp: answerSdp });
+  } catch (error) { cleanup(); throw error; }
 
   await new Promise<void>((resolve, reject) => {
+    let connected = false;
+    const onAbort = () => { clearTimeout(timeout); reject(signal?.reason ?? new DOMException("Cancelled", "AbortError")); };
     const timeout = setTimeout(() => {
+      signal?.removeEventListener("abort", onAbort);
       cleanup();
       reject(new Error("DataChannel OpenAI Realtime kehabisan waktu."));
     }, 15_000);
 
+    signal?.addEventListener("abort", onAbort, { once: true });
+    if (signal?.aborted) { onAbort(); return; }
     dc.onopen = () => {
+      connected = true;
+      signal?.removeEventListener("abort", onAbort);
       clearTimeout(timeout);
       // Configure manual Push-to-Talk (turn_detection: null) + tools + transcription
       sendEvent({
@@ -787,6 +816,7 @@ export async function connectOpenAiRealtimeSession(
             },
           },
           tools: [
+            { type: "function", ...LIVE_TOOL_SCHEMAS.set_expression },
             {
               type: "function",
               ...LIVE_TOOL_SCHEMAS.show_phrase_card,
@@ -805,17 +835,28 @@ export async function connectOpenAiRealtimeSession(
         type: "response.create",
         response: {
           instructions:
-            "Start our live voice session now with a short warm greeting, call show_phrase_card for the first Mandarin phrase, and invite the learner to hold the orb and try saying it!",
+            "Start our live voice session now with a short greeting fully in your configured LIVE CHARACTER style, call show_phrase_card for the first Mandarin phrase, and invite the learner to hold the microphone button and try saying it!",
         },
       });
       resolve();
     };
 
+    dc.onclose = () => {
+      if (closed) return;
+      clearTimeout(timeout);
+      signal?.removeEventListener("abort", onAbort);
+      cleanup();
+      if (!connected) reject(new Error("Koneksi suara terputus sebelum siap."));
+      else { callbacks.onError("Panggilan terputus. Akhiri lalu mulai lagi, ya."); callbacks.onStateChange("error"); }
+    };
     dc.onerror = () => {
       clearTimeout(timeout);
+      signal?.removeEventListener("abort", onAbort);
+      if (!connected) { cleanup(); reject(new Error("Koneksi data OpenAI Realtime gagal.")); return; }
       if (!closed) {
         callbacks.onError("Koneksi data OpenAI Realtime bermasalah.");
         callbacks.onStateChange("error");
+        cleanup();
       }
     };
 
@@ -911,6 +952,7 @@ export async function connectOpenAiRealtimeSession(
       if (closed) return;
       if (isAssistantSpeaking) {
         sendEvent({ type: "response.cancel" });
+        sendEvent({ type: "output_audio_buffer.clear" });
         isAssistantSpeaking = false;
       }
       sendEvent({ type: "input_audio_buffer.clear" });
@@ -923,7 +965,7 @@ export async function connectOpenAiRealtimeSession(
       isHolding = false;
       callbacks.onStateChange("thinking");
       setTimeout(() => {
-        if (closed) return;
+        if (closed || isHolding) return;
         if (micTrack) micTrack.enabled = false;
         sendEvent({ type: "input_audio_buffer.commit" });
         sendEvent({ type: "response.create" });
@@ -932,6 +974,11 @@ export async function connectOpenAiRealtimeSession(
     sendText: (text: string) => {
       const clean = text.trim();
       if (closed || !clean) return;
+      if (isAssistantSpeaking) {
+        sendEvent({ type: "response.cancel" });
+        sendEvent({ type: "output_audio_buffer.clear" });
+        isAssistantSpeaking = false;
+      }
       callbacks.onCaption({ role: "user", text: clean, isDelta: false });
       callbacks.onStateChange("thinking");
       sendEvent({

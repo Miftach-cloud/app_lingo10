@@ -5,19 +5,25 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
+  BookOpen,
   Captions,
   CheckCircle2,
   Keyboard,
   Lightbulb,
-  Monitor,
-  PanelRight,
+  Mic,
+  PhoneOff,
   Send,
   Settings2,
+  ArrowUpRight,
+  RotateCcw,
   Sparkles,
+  Square,
   Volume2,
   VolumeX,
-  X,
 } from "lucide-react";
+import { units, vocabulary } from "@/content/mandarin";
+import { LiveCharacterSettings } from "./live-character-settings";
+import { getBaoVibe, previewCharacterLine, type BaoEmotion } from "@/lib/mandarin/bao-character";
 import { PetAvatar } from "@/components/mandarin/pet-avatar";
 import {
   connectGeminiLiveSession,
@@ -39,7 +45,6 @@ import {
   type PreviewReply,
 } from "@/lib/mandarin/live-prompt";
 import {
-  getPersona,
   resolveBilingualLiveVoice,
 } from "@/lib/mandarin/personas";
 import {
@@ -101,6 +106,7 @@ export function LiveCompanion() {
   >("auto");
   const [coachLang, setCoachLang] = useState<CoachLanguage>("id");
   const [topicId, setTopicId] = useState<LiveTopicId>("onboarding");
+  const [unitId, setUnitId] = useState<string>("");
 
   const [inCall, setInCall] = useState(false);
   const [activeEngine, setActiveEngine] = useState<
@@ -116,10 +122,8 @@ export function LiveCompanion() {
   );
   const [hint, setHint] = useState<LiveHint>(topic.starterHint);
 
-  const [showCard, setShowCard] = useState(true);
   const [showHint, setShowHint] = useState(false);
   const [showCaptions, setShowCaptions] = useState(true);
-  const [showDrawer, setShowDrawer] = useState(false);
   const [showKeyboard, setShowKeyboard] = useState(false);
   const [muted, setMuted] = useState(false);
   const [hidePinyin, setHidePinyin] = useState(false);
@@ -127,6 +131,21 @@ export function LiveCompanion() {
   const [transcript, setTranscript] = useState<TranscriptItem[]>([]);
   const [turnCount, setTurnCount] = useState(0);
   const [typedInput, setTypedInput] = useState("");
+  const [emotion, setEmotion] = useState<BaoEmotion>("happy");
+  const [elapsedSeconds, setElapsedSeconds] = useState(0);
+  const [showNotebook, setShowNotebook] = useState(false);
+  const callGenerationRef = useRef(0);
+  const connectionAbortRef = useRef<AbortController | null>(null);
+  const softenedRef = useRef(false);
+  const [sampleVisible, setSampleVisible] = useState(false);
+  const character = progress.pet.character;
+  const vibe = getBaoVibe(character.vibe);
+  useEffect(() => {
+    if (!inCall) return;
+    const started = Date.now();
+    const timer = setInterval(() => setElapsedSeconds(Math.floor((Date.now() - started) / 1000)), 1000);
+    return () => clearInterval(timer);
+  }, [inCall]);
   const [callEndedSummary, setCallEndedSummary] = useState<{
     turns: number;
     xpEarned: number;
@@ -140,7 +159,6 @@ export function LiveCompanion() {
   const mutedRef = useRef(false);
   const turnCountRef = useRef(0);
 
-  // Preview-mode speech recognition + mic meter + reusable audio player
   const previewAudioRef = useRef<HTMLAudioElement | null>(null);
   const previewAudioUrlRef = useRef<string | null>(null);
   const previewAbortRef = useRef<AbortController | null>(null);
@@ -153,12 +171,6 @@ export function LiveCompanion() {
   const previewReleaseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(
     null,
   );
-
-  const persona = getPersona(progress.pet.personality);
-  const personaLabel =
-    progress.pet.personality === "custom" && progress.pet.customLabel.trim()
-      ? progress.pet.customLabel.trim()
-      : persona.label;
 
   useEffect(() => {
     let active = true;
@@ -184,7 +196,7 @@ export function LiveCompanion() {
           const updated = [...prev];
           updated[updated.length - 1] = {
             ...last,
-            text: `${last.text}${clean}`,
+            text: `${last.text}${/[.!?。！？]$/.test(last.text) && /^[A-Za-z]/.test(clean) ? " " : ""}${clean}`,
           };
           return updated;
         }
@@ -250,13 +262,16 @@ export function LiveCompanion() {
         previewRecognitionRef.current.onend = null;
         previewRecognitionRef.current.abort();
       } catch {
-        // Ignore recognition abort errors
+        // Ignore abort errors
       }
       previewRecognitionRef.current = null;
     }
   }, []);
 
   const cleanupCall = useCallback(() => {
+    callGenerationRef.current += 1;
+    connectionAbortRef.current?.abort();
+    connectionAbortRef.current = null;
     holdingRef.current = false;
     stopPreviewSpeech();
     stopPreviewRecognition();
@@ -281,6 +296,9 @@ export function LiveCompanion() {
 
   useEffect(() => {
     return () => {
+      callGenerationRef.current += 1;
+      connectionAbortRef.current?.abort();
+      if (previewAudioUrlRef.current) URL.revokeObjectURL(previewAudioUrlRef.current);
       stopPreviewSpeech();
       stopPreviewRecognition();
       stopPreviewMicMeter();
@@ -292,9 +310,11 @@ export function LiveCompanion() {
   const speakPreviewReply = useCallback(
     async (reply: PreviewReply) => {
       stopPreviewSpeech();
+      const tone = previewCharacterLine(softenedRef.current ? { ...character, vibe: "friendly", teasing: 0 } : character, turnCountRef.current);
+      if (coachLang === "id") reply = { ...reply, text: `${tone.text} ${reply.text}` };
+      setEmotion(tone.emotion);
       setPhraseCard(reply.card);
       setHint(reply.hint);
-      setShowCard(true);
       appendCaption("assistant", reply.text, false);
 
       if (mutedRef.current) {
@@ -314,7 +334,7 @@ export function LiveCompanion() {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            text: reply.text.slice(0, 295),
+            text: reply.text,
             voice: bilingualVoice,
             rate: Math.max(0.85, progress.rate),
             pitch: progress.pitch,
@@ -342,7 +362,7 @@ export function LiveCompanion() {
         audio.onplaying = () => {
           if (holdingRef.current) return;
           setSessionState("speaking");
-          setAudioLevel(0.45);
+          setAudioLevel(0.55);
         };
         audio.onended = () => {
           setAudioLevel(0);
@@ -359,12 +379,12 @@ export function LiveCompanion() {
 
         await audio.play();
       } catch (err) {
-        if (err instanceof DOMException && err.name === "AbortError") return;
+        if (controller.signal.aborted || (err instanceof DOMException && err.name === "AbortError")) return;
         setAudioLevel(0);
         setSessionState("ready");
         if (err instanceof DOMException && err.name === "NotAllowedError") {
           setErrorMsg(
-            "Browser memblokir autoplay audio. Klik ikon speaker pada kartu atau izinkan suara di situs ini.",
+            "Browser memblokir autoplay audio. Klik tombol Putar Pelafalan di kartu kanan untuk mengaktifkan suara.",
           );
         } else {
           setErrorMsg(
@@ -379,6 +399,8 @@ export function LiveCompanion() {
     },
     [
       appendCaption,
+      character,
+      coachLang,
       progress.pet.customStyle,
       progress.pet.personality,
       progress.pitch,
@@ -388,29 +410,41 @@ export function LiveCompanion() {
   );
 
   const startLiveCall = async () => {
+    if (connectionAbortRef.current) return;
+    const generation = ++callGenerationRef.current;
+    const abort = new AbortController();
+    connectionAbortRef.current = abort;
+    const current = () => generation === callGenerationRef.current && !abort.signal.aborted;
+    setElapsedSeconds(0);
+    softenedRef.current = false;
+    setEmotion(vibe.emotion);
     setErrorMsg(null);
     setCallEndedSummary(null);
     setTranscript([]);
     setTurnCount(0);
     turnCountRef.current = 0;
-    setPhraseCard(topic.starterCard);
-    setHint(topic.starterHint);
-    setShowCard(true);
-    setShowHint(false);
+    if (!unitId) {
+      setPhraseCard(topic.starterCard);
+      setHint(topic.starterHint);
+    }
+    setActiveEngine(capability.activeProvider);
     setInCall(true);
     setSessionState("connecting");
 
     try {
       const response = await fetch("/api/mandarin/live/token", {
+        signal: abort.signal,
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           petName: progress.pet.name,
+          character,
           personality: progress.pet.personality,
           customLabel: progress.pet.customLabel,
           customStyle: progress.pet.customStyle,
           coachLang,
           topicId,
+          unitId,
           preferredProvider,
         }),
       });
@@ -421,9 +455,10 @@ export function LiveCompanion() {
         | { provider: "preview"; message?: string }
         | { error: string };
 
+      if (!current()) return;
       if (!response.ok || "error" in data) {
         throw new Error(
-          "error" in data ? data.error : "Gagal memulai sesi Live Call.",
+          "error" in data ? data.error : "Gagal memulai sesi Ruang Suara.",
         );
       }
 
@@ -440,33 +475,33 @@ export function LiveCompanion() {
       }
 
       const callbacks = {
-        onStateChange: (next: LiveSessionState) => setSessionState(next),
-        onAudioLevel: (lvl: number) => setAudioLevel(lvl),
-        onPhraseCard: (card: LivePhraseCard) => {
-          setPhraseCard(card);
-          setShowCard(true);
-        },
-        onHint: (nextHint: LiveHint) => setHint(nextHint),
+        onStateChange: (next: LiveSessionState) => { if (current()) setSessionState(next); },
+        onAudioLevel: (lvl: number) => { if (current()) setAudioLevel(lvl); },
+        onPhraseCard: (card: LivePhraseCard) => { if (current()) setPhraseCard(card); },
+        onHint: (nextHint: LiveHint) => { if (current()) setHint(nextHint); },
         onCaption: (ev: {
           role: "assistant" | "user";
           text: string;
           isDelta: boolean;
-        }) => appendCaption(ev.role, ev.text, ev.isDelta),
-        onError: (msg: string) => setErrorMsg(msg),
+        }) => { if (current()) appendCaption(ev.role, ev.text, ev.isDelta); },
+        onExpression: (next: BaoEmotion) => { if (current()) setEmotion(next); },
+        onError: (msg: string) => { if (current()) setErrorMsg(msg); },
       };
 
       const controller =
         data.provider === "gemini"
-          ? await connectGeminiLiveSession(data, callbacks)
-          : await connectOpenAiRealtimeSession(data, callbacks);
+          ? await connectGeminiLiveSession(data, callbacks, abort.signal)
+          : await connectOpenAiRealtimeSession(data, callbacks, abort.signal);
 
+      if (!current()) { controller.disconnect(); return; }
       controller.setMuted(mutedRef.current);
       controllerRef.current = controller;
       setActiveEngine(data.provider);
     } catch (error) {
+      if (!current()) return;
       cleanupCall();
       const rawMessage =
-        error instanceof Error ? error.message : "Gagal memulai Live Call.";
+        error instanceof Error ? error.message : "Gagal memulai sesi suara.";
       const friendly =
         error instanceof Error && error.name === "NotAllowedError"
           ? "Izin mikrofon ditolak browser. Aktifkan mikrofon untuk berbicara langsung dengan Bao."
@@ -480,7 +515,6 @@ export function LiveCompanion() {
     previewRecognizedTextRef.current = "";
     previewRecognitionErrorRef.current = null;
 
-    // 1. Start live mic volume meter so the orb ring reacts to user's real voice
     if (navigator.mediaDevices?.getUserMedia) {
       try {
         const stream = await navigator.mediaDevices.getUserMedia({
@@ -518,7 +552,7 @@ export function LiveCompanion() {
       }
     }
 
-    // 2. Start browser SpeechRecognition to capture what the user actually said
+    if (!holdingRef.current) return;
     const win = window as BrowserRecognitionWindow;
     const RecognitionCtor =
       win.SpeechRecognition || win.webkitSpeechRecognition;
@@ -530,7 +564,6 @@ export function LiveCompanion() {
 
     try {
       const rec = new RecognitionCtor();
-      // Use Mandarin recognition if practicing Chinese phrases, or coach language
       rec.lang = "zh-CN";
       rec.continuous = true;
       rec.interimResults = true;
@@ -558,7 +591,7 @@ export function LiveCompanion() {
   }, []);
 
   const handleHoldStart = useCallback(() => {
-    if (!inCall || sessionState === "connecting") return;
+    if (!inCall || sessionState === "connecting" || sessionState === "error" || sessionState === "idle") return;
     if (holdingRef.current) return;
     holdingRef.current = true;
     holdStartedAtRef.current = Date.now();
@@ -601,10 +634,10 @@ export function LiveCompanion() {
         }
       }
 
-      // Give SpeechRecognition ~450ms to flush the final spoken words
       previewReleaseTimerRef.current = setTimeout(() => {
         previewRecognitionRef.current = null;
         const spoken = previewRecognizedTextRef.current.trim();
+        if (/jangan.*(ledek|ejek|marah)|stop|berhenti|kalem|lembut|sakit hati/i.test(spoken)) softenedRef.current = true;
         const recErr = previewRecognitionErrorRef.current;
 
         if (!spoken) {
@@ -612,7 +645,7 @@ export function LiveCompanion() {
           setShowKeyboard(true);
           if (recErr === "not-allowed") {
             setErrorMsg(
-              "Izin mikrofon ditolak browser. Aktifkan mikrofon, atau balas lewat kotak 'Ketik saja' di bawah.",
+              "Izin mikrofon ditolak browser. Aktifkan mikrofon, atau balas lewat Mode Ketik di bawah.",
             );
           } else if (
             recErr === "network" ||
@@ -620,11 +653,11 @@ export function LiveCompanion() {
             recErr === "unsupported"
           ) {
             setErrorMsg(
-              "Browser ini (mis. Brave) memblokir layanan SpeechRecognition lokal tanpa API key. Gunakan kotak ketik di bawah sekarang, atau isi GEMINI_API_KEY di .env.local agar audio mikrofon langsung masuk ke Gemini Live!",
+              "Pengenalan suara belum tersedia di browser ini. Kamu tetap bisa ngobrol lewat tombol keyboard.",
             );
           } else {
             setErrorMsg(
-              "Suara belum tertangkap jelas. Tahan orb sedikit lebih lama saat berbicara, atau langsung ketik balasanmu di bawah.",
+              "Suara belum tertangkap jelas. Tahan tombol lebih lama sambil berbicara, atau pakai Mode Ketik.",
             );
           }
           return;
@@ -650,7 +683,9 @@ export function LiveCompanion() {
     const heldMs = Date.now() - holdStartedAtRef.current;
     if (heldMs < 220) {
       controllerRef.current?.stopTalking();
-      setErrorMsg("Tahan tombol orb lebih lama sambil berbicara, baru lepaskan saat selesai.");
+      setErrorMsg(
+        "Tahan tombol lebih lama sambil berbicara, baru lepaskan saat selesai.",
+      );
       return;
     }
 
@@ -674,7 +709,7 @@ export function LiveCompanion() {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.code !== "Space" || event.repeat) return;
       const tag = (event.target as HTMLElement | null)?.tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "BUTTON") return;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "BUTTON" || tag === "SELECT" || (event.target as HTMLElement)?.isContentEditable) return;
       event.preventDefault();
       handleHoldStart();
     };
@@ -686,16 +721,19 @@ export function LiveCompanion() {
     };
     window.addEventListener("keydown", onKeyDown);
     window.addEventListener("keyup", onKeyUp);
+    window.addEventListener("blur", handleHoldEnd);
     return () => {
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("keyup", onKeyUp);
+      window.removeEventListener("blur", handleHoldEnd);
     };
   }, [handleHoldEnd, handleHoldStart, inCall, showKeyboard]);
 
   const handleSendTyped = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const clean = typedInput.trim();
-    if (!clean || !inCall) return;
+    if (!clean || !inCall || sessionState === "connecting" || sessionState === "thinking" || sessionState === "error" || sessionState === "idle" || holdingRef.current) return;
+    if (/jangan.*(ledek|ejek|marah)|stop|berhenti|kalem|lembut|sakit hati/i.test(clean)) softenedRef.current = true;
     setErrorMsg(null);
     setTypedInput("");
     turnCountRef.current += 1;
@@ -726,16 +764,13 @@ export function LiveCompanion() {
     if (previewAudioRef.current) {
       previewAudioRef.current.muted = next;
     }
-    if (next) {
-      cardSpeech.stop();
-    }
+    if (next) cardSpeech.stop();
   };
 
   const handleEndCall = () => {
     const completedTurns = turnCountRef.current;
     cleanupCall();
     setInCall(false);
-    setShowDrawer(false);
     setShowKeyboard(false);
 
     if (completedTurns > 0) {
@@ -749,7 +784,7 @@ export function LiveCompanion() {
         },
       }));
       saveSession(
-        `Live Call: ${topic.titleId}`,
+        `Ruang Suara: ${topic.titleId}`,
         Math.min(completedTurns, TARGET_TURNS),
         TARGET_TURNS,
       );
@@ -768,629 +803,96 @@ export function LiveCompanion() {
     .reverse()
     .find((item) => item.role === "user")?.text;
 
-  const progressRatio = Math.min(1, turnCount / TARGET_TURNS);
-  const ringCircumference = 2 * Math.PI * 11;
-  const ringDashOffset = ringCircumference * (1 - progressRatio);
-
-  const isOrbView =
-    sessionState === "ready" ||
-    sessionState === "listening" ||
-    sessionState === "thinking";
   const isListening = sessionState === "listening";
   const isThinking = sessionState === "thinking";
   const isSpeaking = sessionState === "speaking";
 
+  const waveHeights = [0.55, 0.9, 1.0, 0.8, 0.5].map((weight) => {
+    if (isSpeaking || isListening) {
+      const activeAmp = Math.max(0.25, audioLevel);
+      return Math.round(7 + activeAmp * weight * 18);
+    }
+    return 7;
+  });
+
+  const activeUnit = unitId ? units.find((u) => u.id === unitId) : undefined;
+
+  const statusText = sessionState === "error" || sessionState === "idle" ? "Koneksi berhenti. Mulai ulang, yuk." : sessionState === "connecting" ? "Lagi menghubungkan…" : isListening ? "Dengerin lo dulu…" : isThinking ? "Hmm, sebentar…" : isSpeaking ? `${progress.pet.name} lagi ngomong` : "Giliran lo. Santai aja.";
+  const duration = `${String(Math.floor(elapsedSeconds / 60)).padStart(2, "0")}:${String(elapsedSeconds % 60).padStart(2, "0")}`;
+  const expressionLabels: Record<BaoEmotion, string> = { happy: "Senang ketemu lo", amused: "Mode ngakak", teasing: "Senyum mencurigakan", stern: "Galak tapi sayang", surprised: "Eh, serius?", gentle: "Pelan-pelan aja" };
+  const playPhrase = (text: string) => {
+    if (muted || isSpeaking || isListening || isThinking) return;
+    void cardSpeech.speak(text, speechOptionsFromProgress(progress));
+  };
+
   return (
-    <div className={`live-stage live-theme-${progress.pet.color}`}>
-      {/* Minimalist Top Bar (Tenmin-inspired) */}
-      <header className="live-topbar">
-        <div className="live-brand-group">
-          {!inCall ? (
-            <Link
-              href="/"
-              className="live-back-btn"
-              aria-label="Kembali ke beranda"
-            >
-              <ArrowLeft size={18} />
-            </Link>
-          ) : null}
-          <span className="live-wordmark">Lingo10</span>
-          <span
-            className={`live-mode-chip ${
-              inCall && activeEngine !== "preview"
-                ? "live-real"
-                : capability.configured
-                  ? "live-real"
-                  : ""
-            }`}
-          >
-            <span className="live-dot" />
-            {inCall
-              ? activeEngine === "gemini"
-                ? "Gemini Live"
-                : activeEngine === "openai"
-                  ? "OpenAI Realtime"
-                  : "Mode Pratinjau"
-              : capability.activeProvider === "gemini"
-                ? "Gemini Live Siap"
-                : capability.activeProvider === "openai"
-                  ? "OpenAI Realtime Siap"
-                  : "Pratinjau Interaktif"}
-          </span>
-        </div>
-
-        <div className="live-top-actions">
-          <button
-            type="button"
-            className="live-lang-toggle"
-            disabled={inCall}
-            title="Bahasa pengantar Bao saat live call"
-            onClick={() => setCoachLang((l) => (l === "id" ? "en" : "id"))}
-          >
-            {coachLang === "id" ? "ID + 中文" : "EN + 中文"}
-          </button>
-
-          {/* Circular Progress Ring (matches top-right of Tenmin) */}
-          <div
-            className="live-progress-ring"
-            title={`${turnCount}/${TARGET_TURNS} giliran obrolan`}
-            aria-label={`Progres sesi ${turnCount} dari ${TARGET_TURNS} giliran`}
-          >
-            <svg viewBox="0 0 28 28" width="28" height="28">
-              <circle
-                cx="14"
-                cy="14"
-                r="11"
-                fill="none"
-                stroke="#e4e7ef"
-                strokeWidth="2.5"
-              />
-              <circle
-                cx="14"
-                cy="14"
-                r="11"
-                fill="none"
-                stroke="#6366f1"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeDasharray={ringCircumference}
-                strokeDashoffset={ringDashOffset}
-                transform="rotate(-90 14 14)"
-              />
-            </svg>
-          </div>
-
-          <button
-            type="button"
-            className="live-top-icon"
-            aria-label="Buka transkrip dan pengaturan live"
-            onClick={() => setShowDrawer(true)}
-          >
-            <PanelRight size={19} />
-          </button>
-        </div>
+    <div className={`bao-studio ${inCall ? "in-call" : "in-lobby"}`}>
+      <header className="bao-header">
+        <Link href="/conversation" className="bao-back" aria-label="Kembali ke percakapan" onClick={() => cleanupCall()}><ArrowLeft size={18} /></Link>
+        <Link href="/" className="bao-brand" onClick={() => cleanupCall()}>lingo<span>10</span><small>BAO LIVE</small></Link>
+        <div className="bao-header-status"><i className={inCall ? "on" : ""} />{inCall ? <><span>{activeEngine === "preview" ? "Demo" : "Live"}</span><time>{duration}</time></> : "Mandarin, tapi seru."}</div>
       </header>
-
-      {/* Main Centered Canvas */}
-      <main className="live-canvas">
-        {!inCall ? (
-          <div className="live-lobby">
-            {callEndedSummary && (
-              <div className="live-summary-toast" role="status">
-                <CheckCircle2 size={18} />
-                <span>
-                  Sesi <strong>{callEndedSummary.topicTitle}</strong> selesai ·{" "}
-                  {callEndedSummary.turns} giliran (+{callEndedSummary.xpEarned}{" "}
-                  XP tersimpan!)
-                </span>
+      <main className="bao-main">
+        {!inCall ? <>
+          {callEndedSummary && <div className="bao-summary" role="status"><CheckCircle2 size={22} /><div><strong>Satu obrolan, selangkah lebih pede.</strong><p>{callEndedSummary.turns} giliran · {callEndedSummary.topicTitle} · +{callEndedSummary.xpEarned} XP tersimpan</p></div><button type="button" aria-label="Tutup ringkasan" onClick={() => setCallEndedSummary(null)}>×</button></div>}
+          <div className="bao-lobby">
+            <section className={`bao-welcome palette-${progress.pet.color}`}>
+              <div className="bao-eyebrow"><span /> YOUR MANDARIN BESTIE</div>
+              <h1>Ngobrol dikit.<br /><em>Jago pelan-pelan.</em></h1>
+              <p className="bao-intro">Salah nada? Santai. {progress.pet.name} bakal bantu.<br />Mungkin sambil ngeledek dikit.</p>
+              <div className={`bao-mascot-showcase energy-${character.energy}`}>
+                <span className="bao-doodle doodle-one">你好!</span><span className="bao-doodle doodle-two">✦</span>
+                <div className="bao-orbit" /><PetAvatar pet={progress.pet} emotion={sampleVisible ? vibe.emotion : "happy"} className="bao-avatar" />
+                <span className="bao-name-tag">{progress.pet.name} <span>{vibe.emoji} {vibe.label}</span></span>
               </div>
-            )}
-
-            <div className="live-lobby-pet">
-              <div className="live-aura" />
-              <PetAvatar pet={progress.pet} happy className="live-pet-svg" />
-            </div>
-
-            <div className="live-lobby-copy">
-              <span className="pill green">
-                {persona.emoji} {progress.pet.name} · {personaLabel}
-              </span>
-              <h1>Ngobrol suara real-time bareng {progress.pet.name}.</h1>
-              <p>
-                Tahan tombol orb untuk berbicara, dengarkan balasan suara cewek
-                20-an bilingual, dan lihat kartu frasa Mandarin muncul otomatis
-                saat belajar.
-              </p>
-            </div>
-
-            {/* Topic Picker */}
-            <div className="live-topic-grid">
-              {LIVE_TOPICS.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-pressed={topicId === item.id}
-                  className={`live-topic-card ${topicId === item.id ? "selected" : ""}`}
-                  onClick={() => {
-                    setTopicId(item.id);
-                    setPhraseCard(item.starterCard);
-                    setHint(item.starterHint);
-                  }}
-                >
-                  <span className="live-topic-emoji">{item.emoji}</span>
-                  <div>
-                    <strong>{item.titleId}</strong>
-                    <small>{item.subtitleId}</small>
-                  </div>
-                </button>
-              ))}
-            </div>
-
-            {capability.availableProviders.length === 2 && (
-              <div className="live-provider-switch">
-                <span>Mesin Realtime:</span>
-                {(["auto", "gemini", "openai"] as const).map((prov) => (
-                  <button
-                    key={prov}
-                    type="button"
-                    className={`filter-chip ${preferredProvider === prov ? "selected" : ""}`}
-                    onClick={() => setPreferredProvider(prov)}
-                  >
-                    {prov === "auto"
-                      ? "Otomatis"
-                      : prov === "gemini"
-                        ? "Gemini Live"
-                        : "OpenAI Realtime"}
-                  </button>
-                ))}
-              </div>
-            )}
-
-            {errorMsg && (
-              <p className="notice warning" role="alert">
-                {errorMsg}
-              </p>
-            )}
-
-            <div className="live-lobby-actions">
-              <button
-                type="button"
-                className="live-start-btn"
-                onClick={startLiveCall}
-              >
-                <Sparkles size={18} />
-                {capability.configured
-                  ? `Mulai Live Call (${capability.activeProvider === "openai" ? "OpenAI" : "Gemini"})`
-                  : "Coba Live Call (Mode Pratinjau)"}
-              </button>
-              <Link href="/pet" className="btn secondary">
-                <Settings2 size={16} />
-                Ganti Karakter Bao
-              </Link>
-            </div>
-
-            {!capability.configured && (
-              <button
-                type="button"
-                className="live-setup-banner"
-                onClick={() => setShowDrawer(true)}
-              >
-                💡 Ingin Bao membalas bebas real-time seperti Tenmin asli (dan
-                langsung dengar suara mikrofon di Brave/Chrome/HP)? Klik di sini
-                untuk pasang <code>GEMINI_API_KEY</code> (gratis) atau{" "}
-                <code>OPENAI_API_KEY</code>.
-              </button>
-            )}
+              <button type="button" className="bao-sample" onClick={() => setSampleVisible(v => !v)} aria-expanded={sampleVisible}><Sparkles size={16} />{sampleVisible ? "Tutup contoh karakter" : "Intip gaya ngomongnya"}<ArrowUpRight size={16} /></button>
+              {sampleVisible && <div className="bao-sample-quote" role="status"><small>CONTOH GAYA · BUKAN RESPONS LIVE</small><p>“{vibe.sample}”</p></div>}
+              {errorMsg && <p className="bao-error" role="alert">{errorMsg}</p>}
+              <button type="button" className="bao-start" onClick={startLiveCall}><Mic size={21} /><span>{capability.configured ? `Telepon ${progress.pet.name}` : `Coba ngobrol dengan ${progress.pet.name}`}</span><ArrowUpRight size={20} /></button>
+              <p className="bao-start-note">{capability.configured ? "Suara langsung · tahan untuk bicara · boleh menyela" : "Demo respons lokal · belum terhubung ke AI live"}</p>
+              <Link href="/pet" className="bao-appearance"><Settings2 size={14} />Ganti tampilan & nama {progress.pet.name}</Link>
+            </section>
+            <section className="bao-setup" aria-label="Siapkan panggilan">
+              <div className="bao-setup-heading"><span className="bao-step">01</span><div><h2>Hari ini, Bao jadi siapa?</h2><p>Teman yang cocok sama mood lo.</p></div></div>
+              <LiveCharacterSettings value={character} onChange={next => { updateProgress(p => ({ ...p, pet: { ...p.pet, character: next } })); setSampleVisible(true); }} />
+              <div className="bao-setup-heading"><span className="bao-step">02</span><div><h2>Mau ngobrolin apa?</h2><p>Mulai ringan. Nanti biarin obrolannya jalan.</p></div></div>
+              <div className="bao-topics">{LIVE_TOPICS.map(item => <button type="button" key={item.id} aria-pressed={topicId === item.id} className={topicId === item.id ? "selected" : ""} onClick={() => { setTopicId(item.id); if (!unitId) { setPhraseCard(item.starterCard); setHint(item.starterHint); } }}><span>{item.emoji}</span>{item.titleId}</button>)}</div>
+              <div className="bao-select-row"><label htmlFor="bao-unit">Fokus latihan<select id="bao-unit" value={unitId} onChange={e => { const id = e.target.value; setUnitId(id); const word = vocabulary.find(v => v.unitId === id); setPhraseCard(word ? { hanzi: word.hanzi, pinyin: word.pinyin, meaning: word.meaning } : topic.starterCard); setHint(word ? { ...word.example } : topic.starterHint); }}><option value="">Obrolan bebas</option>{units.map((u, i) => <option key={u.id} value={u.id}>Unit {i + 1} · {u.title}</option>)}</select></label>
+                <label htmlFor="bao-language">Bahasa pengantar<select id="bao-language" value={coachLang} onChange={e => setCoachLang(e.target.value as CoachLanguage)}><option value="id">Indonesia + 中文</option><option value="en">English + 中文</option></select></label></div>
+              {capability.availableProviders.length === 2 && <label className="bao-provider" htmlFor="bao-provider">Layanan suara<select id="bao-provider" value={preferredProvider} onChange={e => setPreferredProvider(e.target.value as "auto" | "gemini" | "openai")}><option value="auto">Otomatis</option><option value="gemini">Gemini Live</option><option value="openai">OpenAI Realtime</option></select></label>}
+              <div className="bao-tip"><Lightbulb size={18} /><p>Target kecil: <strong>{TARGET_TURNS} giliran ngobrol.</strong> Ada pinyin dan ide jawaban kalau kehabisan kata.</p></div>
+              {!capability.configured && <p className="bao-demo-note">Mode demo memakai balasan contoh. Deskripsi karakter bebas dan intonasi dinamis bekerja saat layanan AI live terhubung.</p>}
+            </section>
           </div>
-        ) : (
-          <div className="live-call-stage">
-            {/* Floating Flashcard above the Orb (matches Tenmin 00:04) */}
-            <div
-              className={`live-card-slot ${showCard && phraseCard ? "visible" : ""}`}
-            >
-              {showCard && phraseCard && (
-                <div className="live-phrase-card">
-                  <p lang="zh-CN" className="live-card-hanzi hanzi">
-                    {phraseCard.hanzi}
-                  </p>
-                  {!hidePinyin && phraseCard.pinyin && (
-                    <p className="live-card-pinyin">{phraseCard.pinyin}</p>
-                  )}
-                  <p className="live-card-meaning">{phraseCard.meaning}</p>
-
-                  <div className="live-card-buttons">
-                    <button
-                      type="button"
-                      className="live-card-pill"
-                      aria-label={`Putar ulang ${phraseCard.hanzi}`}
-                      title="Dengarkan pelafalan Mandarin"
-                      onClick={() =>
-                        void cardSpeech.speak(
-                          phraseCard.hanzi,
-                          speechOptionsFromProgress(progress),
-                        )
-                      }
-                    >
-                      <Volume2 size={18} />
-                    </button>
-                    <button
-                      type="button"
-                      className={`live-card-pill ${muted ? "active" : ""}`}
-                      aria-label={
-                        muted ? "Aktifkan suara Bao" : "Bisukan suara Bao"
-                      }
-                      title={
-                        muted ? "Suara Bao dibisukan" : "Bisukan suara Bao"
-                      }
-                      onClick={toggleMute}
-                    >
-                      {muted ? (
-                        <VolumeX size={18} />
-                      ) : (
-                        <Volume2 size={18} style={{ opacity: 0.45 }} />
-                      )}
-                    </button>
-                    <button
-                      type="button"
-                      className={`live-card-pill ${hidePinyin ? "active" : ""}`}
-                      title="Sembunyikan/tampilkan pinyin"
-                      onClick={() => setHidePinyin((v) => !v)}
-                    >
-                      {hidePinyin ? "Pinyin Off" : "Pinyin"}
-                    </button>
-                  </div>
+        </> : <>
+          <div className="bao-call-heading"><div><span className="bao-eyebrow">LAGI NONGKRONG BARENG</span><h1>{progress.pet.name}<span>{vibe.emoji} {vibe.label}</span></h1></div><div className="bao-session-topic"><span>{topic.emoji} {activeUnit?.title ?? topic.titleId}</span><small>{turnCount} / {TARGET_TURNS} giliran</small></div></div>
+          <div className={`bao-call-layout ${showNotebook ? "notebook-open" : ""}`}>
+            <section className={`bao-call-stage palette-${progress.pet.color} state-${sessionState} energy-${character.energy}`}>
+              <div className="bao-stage-top"><span className="bao-state" role="status"><i />{statusText}</span><button className="bao-notebook-toggle" type="button" aria-pressed={showNotebook} onClick={() => setShowNotebook(v => !v)}><BookOpen size={15} /><span>Catatan</span></button></div>
+              {phraseCard && <div className="bao-floating-phrase" key={phraseCard.hanzi}><div><small>COBA UCAPKAN</small><p lang="zh-CN" className="hanzi">{phraseCard.hanzi}</p>{!hidePinyin && <span className="bao-pinyin">{phraseCard.pinyin}</span>}<span className="bao-meaning">{phraseCard.meaning}</span></div><button type="button" className="bao-icon" aria-label="Dengarkan frasa" disabled={muted || isSpeaking || isListening || isThinking} onClick={() => playPhrase(phraseCard.hanzi)}><Volume2 size={18} /></button></div>}
+              <div className="bao-live-mascot"><div className="bao-audio-halo" style={{ transform: `scale(${1 + audioLevel * .2})` }} /><PetAvatar pet={progress.pet} emotion={isListening ? "gentle" : emotion} talking={isSpeaking} happy={isSpeaking && character.energy === 3} className="bao-avatar" /><span className="bao-emotion">{isListening ? "Telinga Bao: siaga" : expressionLabels[emotion]}</span></div>
+              <div className={`bao-wave ${isSpeaking || isListening ? "active" : ""}`} aria-hidden="true">{waveHeights.map((h, i) => <i key={i} style={{ height: h }} />)}</div>
+              <div className="bao-captions" aria-live="polite" aria-atomic="true">{showCaptions ? <><p>{latestAssistantCaption || (sessionState === "connecting" ? "Sebentar ya, Bao lagi siap-siap…" : "Bao akan menyapa sebentar lagi.")}</p>{latestUserCaption && <span>Kamu: {latestUserCaption}</span>}</> : <p className="bao-caption-off">Subtitle disembunyikan. Fokus dengerin Bao.</p>}</div>
+              <div className="bao-call-controls">
+                {(errorMsg || cardSpeech.error) && <p className="bao-error" role="alert">{errorMsg ?? cardSpeech.error}</p>}
+                {showHint && <div className="bao-hint" role="status"><Lightbulb size={18} /><div><small>BISA JAWAB BEGINI</small><p lang="zh-CN">{hint.hanzi}</p>{!hidePinyin && <span>{hint.pinyin}</span>}<span>{hint.meaning}</span></div><button type="button" aria-label="Tutup ide jawaban" onClick={() => setShowHint(false)}>×</button></div>}
+                {showKeyboard && <form className="bao-keyboard" onSubmit={handleSendTyped}><label className="bao-sr-only" htmlFor="bao-message">Balasan untuk Bao</label><input id="bao-message" autoFocus value={typedInput} onChange={e => setTypedInput(e.target.value)} placeholder="Ketik Mandarin atau Indonesia…" maxLength={240} disabled={sessionState === "connecting"} /><button type="submit" aria-label="Kirim balasan" disabled={!typedInput.trim() || isThinking || isListening || sessionState === "connecting" || sessionState === "error" || sessionState === "idle"}><Send size={19} /></button></form>}
+                <div className="bao-control-dock">
+                  <button type="button" className={`bao-control ${showKeyboard ? "selected" : ""}`} aria-label="Mode ketik" aria-pressed={showKeyboard} onClick={() => setShowKeyboard(v => !v)}><Keyboard size={20} /><span>Ketik</span></button>
+                  <button type="button" className={`bao-control ${showHint ? "selected" : ""}`} aria-label="Ide jawaban" aria-pressed={showHint} onClick={() => setShowHint(v => !v)}><Lightbulb size={20} /><span>Ide</span></button>
+                  <button type="button" className={`bao-mic ${isListening ? "recording" : ""}`} disabled={sessionState === "connecting" || sessionState === "error" || sessionState === "idle"} aria-label="Tahan untuk bicara" aria-pressed={isListening} onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); handleHoldStart(); }} onPointerUp={handleHoldEnd} onPointerCancel={handleHoldEnd} onLostPointerCapture={handleHoldEnd} onKeyDown={e => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); handleHoldStart(); } }} onKeyUp={e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); handleHoldEnd(); } }} onBlur={handleHoldEnd} onContextMenu={e => e.preventDefault()}>{isListening ? <Square size={25} fill="currentColor" /> : <Mic size={29} />}</button>
+                  <button type="button" className={`bao-control ${muted ? "selected" : ""}`} aria-label={muted ? "Aktifkan suara Bao" : "Bisukan suara Bao"} aria-pressed={muted} onClick={toggleMute}>{muted ? <VolumeX size={20} /> : <Volume2 size={20} />}<span>Suara</span></button>
+                  <button type="button" className="bao-control bao-hangup" aria-label="Akhiri panggilan" onClick={handleEndCall}><PhoneOff size={21} /><span>Akhiri</span></button>
                 </div>
-              )}
-            </div>
-
-            {/* Center Stage: Morphing Bao <-> Hold-to-Speak Orb */}
-            <div className="live-center-stage">
-              {isOrbView ? (
-                <div className="live-orb-wrapper">
-                  {/* First-turn curved hint arrow matching Tenmin 00:01-00:03 */}
-                  {sessionState === "ready" && turnCount === 0 && (
-                    <div className="live-hold-hint" aria-hidden="true">
-                      <span>Tahan untuk Bicara</span>
-                      <svg
-                        width="44"
-                        height="34"
-                        viewBox="0 0 44 34"
-                        fill="none"
-                      >
-                        <path
-                          d="M4 6C20 4 32 12 36 28"
-                          stroke="#2b2f3a"
-                          strokeWidth="1.8"
-                          strokeLinecap="round"
-                        />
-                        <path
-                          d="M30 23L36.5 29.5L40 21"
-                          stroke="#2b2f3a"
-                          strokeWidth="1.8"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </div>
-                  )}
-
-                  <button
-                    type="button"
-                    className={`live-orb-button ${isListening ? "listening" : ""} ${
-                      isThinking ? "thinking" : ""
-                    }`}
-                    aria-label="Tahan untuk berbicara dengan Bao"
-                    onPointerDown={(e) => {
-                      e.currentTarget.setPointerCapture(e.pointerId);
-                      handleHoldStart();
-                    }}
-                    onPointerUp={handleHoldEnd}
-                    onPointerCancel={handleHoldEnd}
-                    onContextMenu={(e) => e.preventDefault()}
-                  >
-                    {/* Animated Rotating Progress Ring while Holding (Tenmin 00:03-00:05) */}
-                    {isListening && (
-                      <svg
-                        className="live-orb-ring"
-                        viewBox="0 0 180 180"
-                        style={{
-                          transform: `scale(${1 + audioLevel * 0.08})`,
-                        }}
-                      >
-                        <circle
-                          cx="90"
-                          cy="90"
-                          r="82"
-                          fill="none"
-                          stroke="url(#lingoOrbRingGrad)"
-                          strokeWidth="9"
-                          strokeLinecap="round"
-                          strokeDasharray="340 175"
-                        />
-                        <defs>
-                          <linearGradient
-                            id="lingoOrbRingGrad"
-                            x1="0"
-                            y1="0"
-                            x2="1"
-                            y2="1"
-                          >
-                            <stop offset="0%" stopColor="#6366f1" />
-                            <stop offset="100%" stopColor="#a5b4fc" />
-                          </linearGradient>
-                        </defs>
-                      </svg>
-                    )}
-
-                    <span
-                      className="live-orb-sphere"
-                      style={{
-                        transform: isListening
-                          ? `scale(${0.92 + audioLevel * 0.09})`
-                          : undefined,
-                      }}
-                    >
-                      {/* Cute squinting thinking eyes matching Tenmin 00:07 */}
-                      {isThinking && (
-                        <span className="live-thinking-eyes" aria-hidden="true">
-                          <i />
-                          <i />
-                        </span>
-                      )}
-                    </span>
-                  </button>
-
-                  <p className="live-state-caption" role="status">
-                    {isListening
-                      ? "Mendengarkan… lepaskan saat selesai"
-                      : isThinking
-                        ? `${progress.pet.name} sedang merespons…`
-                        : "Tahan orb (atau Spasi) untuk berbicara"}
-                  </p>
-                </div>
-              ) : (
-                <div className="live-bao-speaking">
-                  <div
-                    className="live-speaking-aura"
-                    style={{
-                      transform: `scale(${1 + audioLevel * 0.32})`,
-                      opacity: isSpeaking ? 0.55 + audioLevel * 0.4 : 0.3,
-                    }}
-                  />
-                  <button
-                    type="button"
-                    className="live-bao-tap"
-                    aria-label="Tahan untuk menyela dan berbicara"
-                    onPointerDown={(e) => {
-                      e.currentTarget.setPointerCapture(e.pointerId);
-                      handleHoldStart();
-                    }}
-                    onPointerUp={handleHoldEnd}
-                    onPointerCancel={handleHoldEnd}
-                    onContextMenu={(e) => e.preventDefault()}
-                  >
-                    <PetAvatar
-                      pet={progress.pet}
-                      talking={isSpeaking}
-                      happy={isSpeaking}
-                      className="live-pet-svg"
-                    />
-                  </button>
-                  <p className="live-state-caption" role="status">
-                    {sessionState === "connecting"
-                      ? `Menghubungkan ke ${progress.pet.name}…`
-                      : `${progress.pet.name} sedang berbicara… (tahan Bao untuk menyela)`}
-                  </p>
-                </div>
-              )}
-            </div>
-
-            {/* Optional Hint Popover (💡 button) */}
-            {showHint && (
-              <div className="live-hint-popover" role="status">
-                <div className="row between">
-                  <span className="pill green">💡 IDE JAWABAN MANDARIN</span>
-                  <button
-                    type="button"
-                    className="icon-button"
-                    aria-label="Dengarkan contoh hint"
-                    onClick={() =>
-                      void cardSpeech.speak(
-                        hint.hanzi,
-                        speechOptionsFromProgress(progress),
-                      )
-                    }
-                  >
-                    <Volume2 size={16} />
-                  </button>
-                </div>
-                <p lang="zh-CN" className="hanzi live-hint-hanzi">
-                  {hint.hanzi}
-                </p>
-                <p className="pinyin">{hint.pinyin}</p>
-                <p className="live-hint-meaning">{hint.meaning}</p>
-                {hint.note && <small>{hint.note}</small>}
+                <p className="bao-mic-help">{isListening ? "Lepaskan untuk kirim" : sessionState === "connecting" ? "Menyiapkan panggilan…" : "Tahan mikrofon untuk bicara"}<span>{isSpeaking ? "Boleh menyela, kok." : "atau tahan Spasi"}</span></p>
+                <div className="bao-caption-options"><button type="button" aria-pressed={showCaptions} onClick={() => setShowCaptions(v => !v)}><Captions size={14} />Subtitle {showCaptions ? "aktif" : "mati"}</button><span>·</span><button type="button" aria-pressed={!hidePinyin} onClick={() => setHidePinyin(v => !v)}>Pinyin {hidePinyin ? "mati" : "aktif"}</button>{activeEngine === "preview" && <span className="bao-demo-label">DEMO LOKAL</span>}</div>
               </div>
-            )}
-
-            {/* Live Bilingual Subtitles (CC button) */}
-            {showCaptions && (latestAssistantCaption || latestUserCaption) && (
-              <div className="live-caption-pill" role="status">
-                {latestAssistantCaption && (
-                  <p>
-                    <strong>{progress.pet.name}:</strong>{" "}
-                    {latestAssistantCaption}
-                  </p>
-                )}
-                {latestUserCaption && (
-                  <p className="live-caption-user">
-                    <strong>Kamu:</strong> {latestUserCaption}
-                  </p>
-                )}
-              </div>
-            )}
-
-            {(errorMsg || cardSpeech.error) && (
-              <p className="notice warning live-inline-error" role="alert">
-                {errorMsg ?? cardSpeech.error}
-              </p>
-            )}
-
-            {/* Quiet-Room / Fallback Keyboard Bar */}
-            {showKeyboard && (
-              <form className="live-keyboard-bar" onSubmit={handleSendTyped}>
-                <input
-                  value={typedInput}
-                  onChange={(e) => setTypedInput(e.target.value)}
-                  placeholder="Ketik balasan (contoh: 你好, 我叫 Agus, aku lapar)…"
-                  maxLength={240}
-                />
-                <button
-                  type="submit"
-                  className="live-send-btn"
-                  disabled={!typedInput.trim()}
-                  aria-label="Kirim pesan"
-                >
-                  <Send size={16} />
-                </button>
-              </form>
-            )}
-
-            {/* Bottom Floating 4-Button Pill Dock (matches Tenmin 00:00-01:17!) */}
-            <div className="live-dock-wrap">
-              <div
-                className="live-dock"
-                role="toolbar"
-                aria-label="Kontrol live call"
-              >
-                <button
-                  type="button"
-                  className={`live-dock-btn ${showCard ? "active" : ""}`}
-                  aria-pressed={showCard}
-                  aria-label="Tampilkan atau sembunyikan kartu frasa"
-                  title="Kartu Frasa"
-                  onClick={() => setShowCard((v) => !v)}
-                >
-                  <Monitor size={20} />
-                </button>
-                <button
-                  type="button"
-                  className={`live-dock-btn ${showHint ? "hint-active" : ""}`}
-                  aria-pressed={showHint}
-                  aria-label="Tampilkan ide jawaban"
-                  title="Ide Jawaban (Hint)"
-                  onClick={() => setShowHint((v) => !v)}
-                >
-                  <Lightbulb size={20} />
-                </button>
-                <button
-                  type="button"
-                  className={`live-dock-btn ${showCaptions ? "active" : ""}`}
-                  aria-pressed={showCaptions}
-                  aria-label="Tampilkan atau sembunyikan subtitle"
-                  title="Subtitle (CC)"
-                  onClick={() => setShowCaptions((v) => !v)}
-                >
-                  <Captions size={20} />
-                </button>
-                <button
-                  type="button"
-                  className="live-dock-btn end-call"
-                  aria-label="Akhiri sesi live call"
-                  title="Akhiri Sesi"
-                  onClick={handleEndCall}
-                >
-                  <X size={21} />
-                </button>
-              </div>
-
-              <button
-                type="button"
-                className="live-kbd-toggle"
-                onClick={() => setShowKeyboard((v) => !v)}
-              >
-                <Keyboard size={14} />
-                {showKeyboard ? "Tutup ketik" : "Ketik saja"}
-              </button>
-            </div>
+            </section>
+            {showNotebook && <aside className="bao-notebook"><div className="bao-notebook-heading"><h2>Catatan obrolan</h2><button type="button" aria-label="Tutup catatan" onClick={() => setShowNotebook(false)}>×</button></div><p className="bao-notebook-note">Catatan hanya untuk sesi ini. XP tersimpan setelah panggilan selesai.</p><div className="bao-transcript">{transcript.length === 0 ? <p>Obrolan kalian muncul di sini.</p> : transcript.map(item => <div key={item.id} className={`bao-message ${item.role}`}><small>{item.role === "assistant" ? progress.pet.name : "Kamu"}</small><p>{item.text}</p></div>)}</div><button type="button" className="bao-notebook-action" onClick={() => { setShowHint(true); setShowNotebook(false); }}><RotateCcw size={15} />Lihat ide jawaban</button></aside>}
           </div>
-        )}
+        </>}
       </main>
-
-      {/* Slide-Over Transcript & Realtime Setup Drawer */}
-      {showDrawer && (
-        <>
-          <button
-            type="button"
-            className="live-drawer-backdrop"
-            aria-label="Tutup panel"
-            onClick={() => setShowDrawer(false)}
-          />
-          <aside className="live-drawer" aria-label="Transkrip dan pengaturan">
-            <div className="row between">
-              <h2>Transkrip & Mesin Live</h2>
-              <button
-                type="button"
-                className="icon-button"
-                aria-label="Tutup panel"
-                onClick={() => setShowDrawer(false)}
-              >
-                <X size={19} />
-              </button>
-            </div>
-
-            <div className="live-drawer-card">
-              <strong>
-                Status:{" "}
-                {capability.configured
-                  ? capability.activeProvider === "gemini"
-                    ? "Gemini Live API Aktif"
-                    : "OpenAI Realtime API Aktif"
-                  : "Mode Pratinjau (Belum ada API Key Realtime)"}
-              </strong>
-              <p>
-                Untuk obrolan real-time penuh (suara natural, ketawa, dan
-                langsung menerima mikrofon di semua browser termasuk Brave), isi
-                salah satu di <code>.env.local</code> lalu restart{" "}
-                <code>npm run dev</code>:
-              </p>
-              <pre className="live-env-snippet">
-{`# Opsi 1 (Gratis tier developer — direkomendasikan)
-GEMINI_API_KEY=AIza...
-
-# Opsi 2 (Suara paling mirip Tenmin — WebRTC)
-OPENAI_API_KEY=sk-...`}
-              </pre>
-            </div>
-
-            <div className="live-drawer-log">
-              <h3>Riwayat Obrolan Sesi Ini</h3>
-              {transcript.length === 0 ? (
-                <p className="subtle">
-                  Mulai live call untuk melihat transkrip obrolan kamu dan{" "}
-                  {progress.pet.name} di sini.
-                </p>
-              ) : (
-                <div className="live-log-list">
-                  {transcript.map((item) => (
-                    <div
-                      key={item.id}
-                      className={`live-log-item ${item.role}`}
-                    >
-                      <span>
-                        {item.role === "assistant"
-                          ? progress.pet.name
-                          : "Kamu"}
-                      </span>
-                      <p>{item.text}</p>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          </aside>
-        </>
-      )}
+      {!inCall && <footer className="bao-footer"><span>中文 · Sedikit setiap hari, lebih pede setiap kali.</span><span>HSK 1 · Lingo10</span></footer>}
     </div>
   );
 }

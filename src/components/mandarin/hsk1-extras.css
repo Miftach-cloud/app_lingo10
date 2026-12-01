@@ -1,0 +1,281 @@
+/* HSK 1 Hanzi Studio & Exam Drill Styles */
+.hanzi-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.hanzi-stage-card,
+.hanzi-detail-card {
+  background: #ffffff;
+  border: 1px solid var(--line, #e7ece8);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hanzi-grid-frame {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin: 4px auto;
+  border-radius: 16px;
+  border: 1.5px solid #d5e5da;
+  background: #fbfdfb;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.hanzi-mizige {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hanzi-writer-host {
+  position: relative;
+  z-index: 2;
+  width: 220px;
+  height: 220px;
+}
+
+.hanzi-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.hanzi-meta-grid > div {
+  background: #f6faf7;
+  border: 1px solid #e4ede6;
+  border-radius: 11px;
+  padding: 11px 10px;
+  text-align: center;
+}
+
+.hanzi-meta-grid span {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #7c8d81;
+}
+
+.hanzi-meta-grid strong {
+  display: block;
+  font-size: 20px;
+  color: #214034;
+  margin: 4px 0 2px;
+}
+
+.hanzi-meta-grid small {
+  display: block;
+  font-size: 11px;
+  color: #748578;
+}
+
+.hanzi-related h3 {
+  font-size: 13px;
+  font-weight: 800;
+  color: #50695b;
+  margin-bottom: 10px;
+}
+
+.hanzi-related-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 210px;
+  overflow-y: auto;
+}
+
+.hanzi-related-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f8fbf8;
+  border: 1px solid #e8efe9;
+}
+
+.hanzi-related-item strong {
+  font-size: 18px;
+  color: #27483a;
+}
+
+.hanzi-related-item small {
+  display: block;
+  font-size: 12px;
+  color: #6f8075;
+  margin-top: 2px;
+}
+
+.hanzi-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 9px;
+}
+
+.hanzi-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 10px 6px 8px;
+  border-radius: 12px;
+  border: 1px solid #e2eae3;
+  background: #ffffff;
+  transition: border-color 0.16s, background 0.16s, transform 0.14s;
+}
+
+.hanzi-tile:hover {
+  border-color: #9dc2ab;
+  transform: translateY(-1px);
+}
+
+.hanzi-tile.known {
+  background: #f5fbf7;
+  border-color: #cfe3d5;
+}
+
+.hanzi-tile.selected {
+  background: #e7f4ec;
+  border-color: #2d795b;
+  box-shadow: 0 0 0 1px #2d795b;
+}
+
+.hanzi-tile strong {
+  font-size: 26px;
+  color: #20352d;
+  line-height: 1.25;
+}
+
+.hanzi-tile .pinyin {
+  font-size: 11px;
+  color: #5a8474;
+}
+
+.hanzi-tile small {
+  font-size: 9px;
+  color: #8b9a90;
+}
+
+/* HSK 1 Exam Drills */
+.drill-sentence {
+  font-size: 30px;
+  color: #203b2f;
+  margin: 12px 0 6px;
+  line-height: 1.45;
+}
+
+.sentence-dropzone {
+  min-height: 74px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1.5px dashed #b9d2c1;
+  background: #f6fbf7;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.sentence-token-bank {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.word-token {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 11px;
+  border: 1.5px solid #d7e5db;
+  background: #ffffff;
+  color: #213e31;
+  font-size: 20px;
+  font-weight: 600;
+  box-shadow: 0 2px 0 #dce7df;
+}
+
+.word-token.picked {
+  background: #e6f4eb;
+  border-color: #6da383;
+}
+
+.word-token.used {
+  opacity: 0.35;
+}
+
+.comprehension-card {
+  background: #f7fbf8;
+  border: 1px solid #dce8df;
+  border-radius: 14px;
+  padding: 18px 16px;
+  margin: 10px auto 4px;
+  max-width: 560px;
+}
+
+.word-pos-tag {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  background: #eef2f8;
+  color: #4f6382;
+}
+
+.live-unit-select-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  background: #ffffff;
+  border: 1px solid #e6e9f2;
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.live-unit-select-wrap label {
+  font-size: 11px;
+  font-weight: 800;
+  color: #5b657c;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.live-unit-select-wrap select {
+  width: 100%;
+  border: 1px solid #dde2ef;
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 13px;
+  color: #1f2430;
+  background: #fafbfe;
+}
+
+@media (max-width: 760px) {
+  .hanzi-workbench {
+    grid-template-columns: 1fr;
+  }
+  .drill-sentence {
+    font-size: 24px;
+  }
+}

@@ -1,0 +1,3701 @@
+[
+  {
+    "char": "士",
+    "codepoint": "58eb",
+    "pinyin": "shì",
+    "meaning": "cendekia; sapaan terhormat",
+    "radical": "士",
+    "radicalName": "cendekia",
+    "strokeCount": 3,
+    "decomposition": "？",
+    "unitId": "salam",
+    "wordIds": [
+      "hsk3-1-155"
+    ]
+  },
+  {
+    "char": "气",
+    "codepoint": "6c14",
+    "pinyin": "qì",
+    "meaning": "udara; uap; suasana",
+    "radical": "气",
+    "radicalName": "komponen dasar",
+    "strokeCount": 4,
+    "decomposition": "⿱亻？",
+    "unitId": "salam",
+    "wordIds": [
+      "hsk3-1-014",
+      "hsk3-1-208"
+    ]
+  },
+  {
+    "char": "生",
+    "codepoint": "751f",
+    "pinyin": "shēng",
+    "meaning": "lahir; hidup; murid",
+    "radical": "生",
+    "radicalName": "komponen dasar",
+    "strokeCount": 5,
+    "decomposition": "⿻一土",
+    "unitId": "salam",
+    "wordIds": [
+      "hsk3-1-028",
+      "hsk3-1-183",
+      "hsk3-1-231",
+      "hsk3-1-238",
+      "hsk3-1-248",
+      "hsk3-1-260",
+      "hsk3-1-293"
+    ]
+  },
+  {
+    "char": "先",
+    "codepoint": "5148",
+    "pinyin": "xiān",
+    "meaning": "lebih dulu; depan",
+    "radical": "儿",
+    "radicalName": "kaki / anak",
+    "strokeCount": 6,
+    "decomposition": "⿱⿰？土儿",
+    "unitId": "salam",
+    "wordIds": [
+      "hsk3-1-231"
+    ]
+  },
+  {
+    "char": "关",
+    "codepoint": "5173",
+    "pinyin": "guān",
+    "meaning": "menutup; hubungan",
+    "radical": "丷",
+    "radicalName": "komponen dasar",
+    "strokeCount": 6,
+    "decomposition": "⿱丷天",
+    "unitId": "salam",
+    "wordIds": [
+      "hsk3-1-120"
+    ]
+  },
+  {
+    "char": "兴",
+    "codepoint": "5174",
+    "pinyin": "xìng",
+    "meaning": "gembira; semangat",
+    "radical": "八",
+    "radicalName": "delapan / membagi",
+    "strokeCount": 6,
+    "decomposition": "⿳⺍一八",
+    "unitId": "salam",
+    "wordIds": [
+      "hsk3-1-057"
+    ]
+  },
+  {
+    "char": "好",
+    "codepoint": "597d",
+    "pinyin": "hǎo",
+    "meaning": "baik; bagus",
+    "radical": "女",
+    "radicalName": "perempuan",
+    "strokeCount": 6,
+    "decomposition": "⿰女子",
+    "unitId": "salam",
+    "wordIds": [
+      "hsk3-1-071",
+      "hsk3-1-072",
+      "hsk3-1-073",
+      "hsk3-1-074",
+      "hsk3-1-075",
+      "hsk3-1-147"
+    ]
+  },
+  {
+    "char": "没",
+    "codepoint": "6ca1",
+    "pinyin": "méi",
+    "meaning": "tidak ada; belum",
+    "radical": "氵",
+    "radicalName": "air",
+    "strokeCount": 7,
+    "decomposition": "⿰氵殳",
+    "unitId": "salam",
+    "wordIds": [
+      "hsk3-1-120",
+      "hsk3-1-121",
+      "hsk3-1-122"
+    ]
+  },
+  {
+    "char": "系",
+    "codepoint": "7cfb",
+    "pinyin": "xì",
+    "meaning": "hubungan; sistem",
+    "radical": "糸",
+    "radicalName": "benang sutra",
+    "strokeCount": 7,
+    "decomposition": "⿱丿糸",
+    "unitId": "salam",
+    "wordIds": [
+      "hsk3-1-120"
+    ]
+  },
+  {
+    "char": "客",
+    "codepoint": "5ba2",
+    "pinyin": "kè",
+    "meaning": "tamu; pelanggan",
+    "radical": "宀",
+    "radicalName": "atap rumah",
+    "strokeCount": 9,
+    "decomposition": "⿱宀各",
+    "unitId": "salam",
+    "wordIds": [
+      "hsk3-1-014"
+    ]
+  },
+  {
+    "char": "请",
+    "codepoint": "8bf7",
+    "pinyin": "qǐng",
+    "meaning": "silakan; tolong",
+    "radical": "讠",
+    "radicalName": "bicara / kata",
+    "strokeCount": 10,
+    "decomposition": "⿰讠青",
+    "unitId": "salam",
+    "wordIds": [
+      "hsk3-1-165",
+      "hsk3-1-166"
+    ]
+  },
+  {
+    "char": "起",
+    "codepoint": "8d77",
+    "pinyin": "qǐ",
+    "meaning": "bangkit; mulai; bangun",
+    "radical": "走",
+    "radicalName": "berjalan",
+    "strokeCount": 10,
+    "decomposition": "⿺走己",
+    "unitId": "salam",
+    "wordIds": [
+      "hsk3-1-045",
+      "hsk3-1-161"
+    ]
+  },
+  {
+    "char": "高",
+    "codepoint": "9ad8",
+    "pinyin": "gāo",
+    "meaning": "tinggi",
+    "radical": "高",
+    "radicalName": "tinggi",
+    "strokeCount": 10,
+    "decomposition": "⿳亠口冋",
+    "unitId": "salam",
+    "wordIds": [
+      "hsk3-1-057"
+    ]
+  },
+  {
+    "char": "您",
+    "codepoint": "60a8",
+    "pinyin": "nín",
+    "meaning": "Anda; sapaan hormat",
+    "radical": "心",
+    "radicalName": "hati",
+    "strokeCount": 11,
+    "decomposition": "⿱你心",
+    "unitId": "salam",
+    "wordIds": [
+      "hsk3-1-150"
+    ]
+  },
+  {
+    "char": "喂",
+    "codepoint": "5582",
+    "pinyin": "wèi",
+    "meaning": "halo saat menelepon",
+    "radical": "口",
+    "radicalName": "mulut",
+    "strokeCount": 12,
+    "decomposition": "⿰口畏",
+    "unitId": "salam",
+    "wordIds": [
+      "hsk3-1-218"
+    ]
+  },
+  {
+    "char": "谢",
+    "codepoint": "8c22",
+    "pinyin": "xiè",
+    "meaning": "berterima kasih",
+    "radical": "讠",
+    "radicalName": "bicara / kata",
+    "strokeCount": 12,
+    "decomposition": "⿰讠射",
+    "unitId": "salam",
+    "wordIds": [
+      "hsk3-1-241"
+    ]
+  },
+  {
+    "char": "人",
+    "codepoint": "4eba",
+    "pinyin": "rén",
+    "meaning": "orang",
+    "radical": "人",
+    "radicalName": "orang",
+    "strokeCount": 2,
+    "decomposition": "？",
+    "unitId": "orang",
+    "wordIds": [
+      "hsk3-1-087",
+      "hsk3-1-170"
+    ]
+  },
+  {
+    "char": "么",
+    "codepoint": "4e48",
+    "pinyin": "me",
+    "meaning": "akhiran kata tanya",
+    "radical": "丿",
+    "radicalName": "goresan miring kiri",
+    "strokeCount": 3,
+    "decomposition": "⿱丿厶",
+    "unitId": "orang",
+    "wordIds": [
+      "hsk3-1-182",
+      "hsk3-1-276",
+      "hsk3-1-277"
+    ]
+  },
+  {
+    "char": "女",
+    "codepoint": "5973",
+    "pinyin": "nǚ",
+    "meaning": "perempuan",
+    "radical": "女",
+    "radicalName": "perempuan",
+    "strokeCount": 3,
+    "decomposition": "？",
+    "unitId": "orang",
+    "wordIds": [
+      "hsk3-1-152",
+      "hsk3-1-153",
+      "hsk3-1-154",
+      "hsk3-1-155"
+    ]
+  },
+  {
+    "char": "什",
+    "codepoint": "4ec0",
+    "pinyin": "shén",
+    "meaning": "apa (dalam 什么)",
+    "radical": "亻",
+    "radicalName": "orang",
+    "strokeCount": 4,
+    "decomposition": "⿰亻十",
+    "unitId": "orang",
+    "wordIds": [
+      "hsk3-1-182"
+    ]
+  },
+  {
+    "char": "友",
+    "codepoint": "53cb",
+    "pinyin": "yǒu",
+    "meaning": "sahabat; teman",
+    "radical": "又",
+    "radicalName": "tangan kanan / lagi",
+    "strokeCount": 4,
+    "decomposition": "⿸？又",
+    "unitId": "orang",
+    "wordIds": [
+      "hsk3-1-143",
+      "hsk3-1-154",
+      "hsk3-1-156",
+      "hsk3-1-235"
+    ]
+  },
+  {
+    "char": "见",
+    "codepoint": "89c1",
+    "pinyin": "jiàn",
+    "meaning": "bertemu; melihat",
+    "radical": "见",
+    "radicalName": "melihat",
+    "strokeCount": 4,
+    "decomposition": "⿵冂儿",
+    "unitId": "orang",
+    "wordIds": [
+      "hsk3-1-088",
+      "hsk3-1-101",
+      "hsk3-1-210",
+      "hsk3-1-271"
+    ]
+  },
+  {
+    "char": "认",
+    "codepoint": "8ba4",
+    "pinyin": "rèn",
+    "meaning": "mengenal; mengakui",
+    "radical": "讠",
+    "radicalName": "bicara / kata",
+    "strokeCount": 4,
+    "decomposition": "⿰讠人",
+    "unitId": "orang",
+    "wordIds": [
+      "hsk3-1-171"
+    ]
+  },
+  {
+    "char": "他",
+    "codepoint": "4ed6",
+    "pinyin": "tā",
+    "meaning": "dia laki-laki",
+    "radical": "亻",
+    "radicalName": "orang",
+    "strokeCount": 5,
+    "decomposition": "⿰亻也",
+    "unitId": "orang",
+    "wordIds": [
+      "hsk3-1-200",
+      "hsk3-1-201"
+    ]
+  },
+  {
+    "char": "叫",
+    "codepoint": "53eb",
+    "pinyin": "jiào",
+    "meaning": "bernama; memanggil",
+    "radical": "口",
+    "radicalName": "mulut",
+    "strokeCount": 5,
+    "decomposition": "⿰口丩",
+    "unitId": "orang",
+    "wordIds": [
+      "hsk3-1-091"
+    ]
+  },
+  {
+    "char": "它",
+    "codepoint": "5b83",
+    "pinyin": "tā",
+    "meaning": "dia atau itu untuk benda dan hewan",
+    "radical": "宀",
+    "radicalName": "atap rumah",
+    "strokeCount": 5,
+    "decomposition": "⿱宀匕",
+    "unitId": "orang",
+    "wordIds": [
+      "hsk3-1-202",
+      "hsk3-1-203"
+    ]
+  },
+  {
+    "char": "名",
+    "codepoint": "540d",
+    "pinyin": "míng",
+    "meaning": "nama; terkenal",
+    "radical": "口",
+    "radicalName": "mulut",
+    "strokeCount": 6,
+    "decomposition": "⿸夕口",
+    "unitId": "orang",
+    "wordIds": [
+      "hsk3-1-128"
+    ]
+  },
+  {
+    "char": "她",
+    "codepoint": "5979",
+    "pinyin": "tā",
+    "meaning": "dia perempuan",
+    "radical": "女",
+    "radicalName": "perempuan",
+    "strokeCount": 6,
+    "decomposition": "⿰女也",
+    "unitId": "orang",
+    "wordIds": [
+      "hsk3-1-204",
+      "hsk3-1-205"
+    ]
+  },
+  {
+    "char": "你",
+    "codepoint": "4f60",
+    "pinyin": "nǐ",
+    "meaning": "kamu",
+    "radical": "亻",
+    "radicalName": "orang",
+    "strokeCount": 7,
+    "decomposition": "⿰亻尔",
+    "unitId": "orang",
+    "wordIds": [
+      "hsk3-1-146",
+      "hsk3-1-147",
+      "hsk3-1-148"
+    ]
+  },
+  {
+    "char": "我",
+    "codepoint": "6211",
+    "pinyin": "wǒ",
+    "meaning": "saya; aku",
+    "radical": "戈",
+    "radicalName": "tombak",
+    "strokeCount": 7,
+    "decomposition": "⿰扌戈",
+    "unitId": "orang",
+    "wordIds": [
+      "hsk3-1-221",
+      "hsk3-1-222"
+    ]
+  },
+  {
+    "char": "男",
+    "codepoint": "7537",
+    "pinyin": "nán",
+    "meaning": "laki-laki",
+    "radical": "田",
+    "radicalName": "sawah / ladang",
+    "strokeCount": 7,
+    "decomposition": "⿱田力",
+    "unitId": "orang",
+    "wordIds": [
+      "hsk3-1-142",
+      "hsk3-1-143"
+    ]
+  },
+  {
+    "char": "识",
+    "codepoint": "8bc6",
+    "pinyin": "shí",
+    "meaning": "tahu; mengenal",
+    "radical": "讠",
+    "radicalName": "bicara / kata",
+    "strokeCount": 7,
+    "decomposition": "⿰讠只",
+    "unitId": "orang",
+    "wordIds": [
+      "hsk3-1-171"
+    ]
+  },
+  {
+    "char": "国",
+    "codepoint": "56fd",
+    "pinyin": "guó",
+    "meaning": "negara",
+    "radical": "囗",
+    "radicalName": "pagar / kotak",
+    "strokeCount": 8,
+    "decomposition": "⿴囗玉",
+    "unitId": "orang",
+    "wordIds": [
+      "hsk3-1-066",
+      "hsk3-1-289"
+    ]
+  },
+  {
+    "char": "朋",
+    "codepoint": "670b",
+    "pinyin": "péng",
+    "meaning": "teman; kawan",
+    "radical": "月",
+    "radicalName": "bulan / daging",
+    "strokeCount": 8,
+    "decomposition": "⿰月月",
+    "unitId": "orang",
+    "wordIds": [
+      "hsk3-1-143",
+      "hsk3-1-154",
+      "hsk3-1-156",
+      "hsk3-1-235"
+    ]
+  },
+  {
+    "char": "哪",
+    "codepoint": "54ea",
+    "pinyin": "nǎ",
+    "meaning": "yang mana",
+    "radical": "口",
+    "radicalName": "mulut",
+    "strokeCount": 9,
+    "decomposition": "⿰口那",
+    "unitId": "orang",
+    "wordIds": [
+      "hsk3-1-131",
+      "hsk3-1-132",
+      "hsk3-1-133",
+      "hsk3-1-134",
+      "hsk3-1-135"
+    ]
+  },
+  {
+    "char": "谁",
+    "codepoint": "8c01",
+    "pinyin": "shéi",
+    "meaning": "siapa",
+    "radical": "讠",
+    "radicalName": "bicara / kata",
+    "strokeCount": 10,
+    "decomposition": "⿰讠隹",
+    "unitId": "orang",
+    "wordIds": [
+      "hsk3-1-181"
+    ]
+  },
+  {
+    "char": "儿",
+    "codepoint": "513f",
+    "pinyin": "ér",
+    "meaning": "anak; akhiran retrofleks -r",
+    "radical": "儿",
+    "radicalName": "kaki / anak",
+    "strokeCount": 2,
+    "decomposition": "⿰丿乚",
+    "unitId": "keluarga",
+    "wordIds": [
+      "hsk3-1-048",
+      "hsk3-1-075",
+      "hsk3-1-127",
+      "hsk3-1-134",
+      "hsk3-1-140",
+      "hsk3-1-153",
+      "hsk3-1-256",
+      "hsk3-1-265",
+      "hsk3-1-283"
+    ]
+  },
+  {
+    "char": "口",
+    "codepoint": "53e3",
+    "pinyin": "kǒu",
+    "meaning": "mulut; penggolong anggota keluarga",
+    "radical": "口",
+    "radicalName": "mulut",
+    "strokeCount": 3,
+    "decomposition": "⿱冂一",
+    "unitId": "keluarga",
+    "wordIds": [
+      "hsk3-1-104"
+    ]
+  },
+  {
+    "char": "子",
+    "codepoint": "5b50",
+    "pinyin": "zi",
+    "meaning": "anak; akhiran kata benda",
+    "radical": "子",
+    "radicalName": "anak",
+    "strokeCount": 3,
+    "decomposition": "⿻了一",
+    "unitId": "keluarga",
+    "wordIds": [
+      "hsk3-1-008",
+      "hsk3-1-009",
+      "hsk3-1-048",
+      "hsk3-1-068",
+      "hsk3-1-090",
+      "hsk3-1-262",
+      "hsk3-1-295"
+    ]
+  },
+  {
+    "char": "妈",
+    "codepoint": "5988",
+    "pinyin": "mā",
+    "meaning": "ibu; mama",
+    "radical": "女",
+    "radicalName": "perempuan",
+    "strokeCount": 6,
+    "decomposition": "⿰女马",
+    "unitId": "keluarga",
+    "wordIds": [
+      "hsk3-1-114"
+    ]
+  },
+  {
+    "char": "弟",
+    "codepoint": "5f1f",
+    "pinyin": "dì",
+    "meaning": "adik laki-laki",
+    "radical": "弓",
+    "radicalName": "busur",
+    "strokeCount": 7,
+    "decomposition": "⿱丷⿻弓？",
+    "unitId": "keluarga",
+    "wordIds": [
+      "hsk3-1-031"
+    ]
+  },
+  {
+    "char": "妹",
+    "codepoint": "59b9",
+    "pinyin": "mèi",
+    "meaning": "adik perempuan",
+    "radical": "女",
+    "radicalName": "perempuan",
+    "strokeCount": 8,
+    "decomposition": "⿰女未",
+    "unitId": "keluarga",
+    "wordIds": [
+      "hsk3-1-123"
+    ]
+  },
+  {
+    "char": "姐",
+    "codepoint": "59d0",
+    "pinyin": "jiě",
+    "meaning": "kakak perempuan",
+    "radical": "女",
+    "radicalName": "perempuan",
+    "strokeCount": 8,
+    "decomposition": "⿰女且",
+    "unitId": "keluarga",
+    "wordIds": [
+      "hsk3-1-092"
+    ]
+  },
+  {
+    "char": "爸",
+    "codepoint": "7238",
+    "pinyin": "bà",
+    "meaning": "ayah; papa",
+    "radical": "父",
+    "radicalName": "ayah",
+    "strokeCount": 8,
+    "decomposition": "⿱父巴",
+    "unitId": "keluarga",
+    "wordIds": [
+      "hsk3-1-003"
+    ]
+  },
+  {
+    "char": "狗",
+    "codepoint": "72d7",
+    "pinyin": "gǒu",
+    "meaning": "anjing",
+    "radical": "犭",
+    "radicalName": "hewan / anjing",
+    "strokeCount": 8,
+    "decomposition": "⿰犭句",
+    "unitId": "keluarga",
+    "wordIds": [
+      "hsk3-1-064"
+    ]
+  },
+  {
+    "char": "孩",
+    "codepoint": "5b69",
+    "pinyin": "hái",
+    "meaning": "anak kecil",
+    "radical": "子",
+    "radicalName": "anak",
+    "strokeCount": 9,
+    "decomposition": "⿰子亥",
+    "unitId": "keluarga",
+    "wordIds": [
+      "hsk3-1-068"
+    ]
+  },
+  {
+    "char": "哥",
+    "codepoint": "54e5",
+    "pinyin": "gē",
+    "meaning": "kakak laki-laki",
+    "radical": "口",
+    "radicalName": "mulut",
+    "strokeCount": 10,
+    "decomposition": "⿱可可",
+    "unitId": "keluarga",
+    "wordIds": [
+      "hsk3-1-058"
+    ]
+  },
+  {
+    "char": "家",
+    "codepoint": "5bb6",
+    "pinyin": "jiā",
+    "meaning": "rumah; keluarga",
+    "radical": "宀",
+    "radicalName": "atap rumah",
+    "strokeCount": 10,
+    "decomposition": "⿱宀豕",
+    "unitId": "keluarga",
+    "wordIds": [
+      "hsk3-1-026",
+      "hsk3-1-086",
+      "hsk3-1-087"
+    ]
+  },
+  {
+    "char": "爱",
+    "codepoint": "7231",
+    "pinyin": "ài",
+    "meaning": "mencintai; menyayangi",
+    "radical": "爫",
+    "radicalName": "komponen dasar",
+    "strokeCount": 10,
+    "decomposition": "⿱⿱爫冖友",
+    "unitId": "keluarga",
+    "wordIds": [
+      "hsk3-1-001"
+    ]
+  },
+  {
+    "char": "猫",
+    "codepoint": "732b",
+    "pinyin": "māo",
+    "meaning": "kucing",
+    "radical": "犭",
+    "radicalName": "hewan / anjing",
+    "strokeCount": 11,
+    "decomposition": "⿰犭苗",
+    "unitId": "keluarga",
+    "wordIds": [
+      "hsk3-1-119"
+    ]
+  },
+  {
+    "char": "一",
+    "codepoint": "4e00",
+    "pinyin": "yī",
+    "meaning": "satu",
+    "radical": "一",
+    "radicalName": "satu / garis datar",
+    "strokeCount": 1,
+    "decomposition": "？",
+    "unitId": "angka",
+    "wordIds": [
+      "hsk3-1-254",
+      "hsk3-1-255",
+      "hsk3-1-256",
+      "hsk3-1-257",
+      "hsk3-1-258"
+    ]
+  },
+  {
+    "char": "七",
+    "codepoint": "4e03",
+    "pinyin": "qī",
+    "meaning": "tujuh",
+    "radical": "一",
+    "radicalName": "satu / garis datar",
+    "strokeCount": 2,
+    "decomposition": "⿻一乚",
+    "unitId": "angka",
+    "wordIds": [
+      "hsk3-1-160"
+    ]
+  },
+  {
+    "char": "九",
+    "codepoint": "4e5d",
+    "pinyin": "jiǔ",
+    "meaning": "sembilan",
+    "radical": "乙",
+    "radicalName": "bengkok / kedua",
+    "strokeCount": 2,
+    "decomposition": "⿻丿乙",
+    "unitId": "angka",
+    "wordIds": [
+      "hsk3-1-095"
+    ]
+  },
+  {
+    "char": "二",
+    "codepoint": "4e8c",
+    "pinyin": "èr",
+    "meaning": "dua",
+    "radical": "二",
+    "radicalName": "dua",
+    "strokeCount": 2,
+    "decomposition": "⿱一一",
+    "unitId": "angka",
+    "wordIds": [
+      "hsk3-1-049"
+    ]
+  },
+  {
+    "char": "八",
+    "codepoint": "516b",
+    "pinyin": "bā",
+    "meaning": "delapan",
+    "radical": "八",
+    "radicalName": "delapan / membagi",
+    "strokeCount": 2,
+    "decomposition": "？",
+    "unitId": "angka",
+    "wordIds": [
+      "hsk3-1-002"
+    ]
+  },
+  {
+    "char": "几",
+    "codepoint": "51e0",
+    "pinyin": "jǐ",
+    "meaning": "berapa (jumlah kecil)",
+    "radical": "几",
+    "radicalName": "meja kecil",
+    "strokeCount": 2,
+    "decomposition": "⿰丿乙",
+    "unitId": "angka",
+    "wordIds": [
+      "hsk3-1-085"
+    ]
+  },
+  {
+    "char": "十",
+    "codepoint": "5341",
+    "pinyin": "shí",
+    "meaning": "sepuluh",
+    "radical": "十",
+    "radicalName": "sepuluh",
+    "strokeCount": 2,
+    "decomposition": "⿻一丨",
+    "unitId": "angka",
+    "wordIds": [
+      "hsk3-1-184"
+    ]
+  },
+  {
+    "char": "三",
+    "codepoint": "4e09",
+    "pinyin": "sān",
+    "meaning": "tiga",
+    "radical": "一",
+    "radicalName": "satu / garis datar",
+    "strokeCount": 3,
+    "decomposition": "⿱一二",
+    "unitId": "angka",
+    "wordIds": [
+      "hsk3-1-173"
+    ]
+  },
+  {
+    "char": "个",
+    "codepoint": "4e2a",
+    "pinyin": "gè",
+    "meaning": "kata penggolong umum",
+    "radical": "丨",
+    "radicalName": "garis tegak",
+    "strokeCount": 3,
+    "decomposition": "⿱人丨",
+    "unitId": "angka",
+    "wordIds": [
+      "hsk3-1-060",
+      "hsk3-1-132",
+      "hsk3-1-138",
+      "hsk3-1-281"
+    ]
+  },
+  {
+    "char": "千",
+    "codepoint": "5343",
+    "pinyin": "qiān",
+    "meaning": "seribu",
+    "radical": "十",
+    "radicalName": "sepuluh",
+    "strokeCount": 3,
+    "decomposition": "⿱丿十",
+    "unitId": "angka",
+    "wordIds": [
+      "hsk3-1-162"
+    ]
+  },
+  {
+    "char": "五",
+    "codepoint": "4e94",
+    "pinyin": "wǔ",
+    "meaning": "lima",
+    "radical": "二",
+    "radicalName": "dua",
+    "strokeCount": 4,
+    "decomposition": "⿴二？",
+    "unitId": "angka",
+    "wordIds": [
+      "hsk3-1-223"
+    ]
+  },
+  {
+    "char": "六",
+    "codepoint": "516d",
+    "pinyin": "liù",
+    "meaning": "enam",
+    "radical": "八",
+    "radicalName": "delapan / membagi",
+    "strokeCount": 4,
+    "decomposition": "⿱亠八",
+    "unitId": "angka",
+    "wordIds": [
+      "hsk3-1-113"
+    ]
+  },
+  {
+    "char": "半",
+    "codepoint": "534a",
+    "pinyin": "bàn",
+    "meaning": "setengah",
+    "radical": "十",
+    "radicalName": "sepuluh",
+    "strokeCount": 5,
+    "decomposition": "⿻丷牛",
+    "unitId": "angka",
+    "wordIds": [
+      "hsk3-1-007",
+      "hsk3-1-255"
+    ]
+  },
+  {
+    "char": "只",
+    "codepoint": "53ea",
+    "pinyin": "zhī",
+    "meaning": "kata penggolong hewan tertentu",
+    "radical": "口",
+    "radicalName": "mulut",
+    "strokeCount": 5,
+    "decomposition": "⿱口八",
+    "unitId": "angka",
+    "wordIds": [
+      "hsk3-1-287"
+    ]
+  },
+  {
+    "char": "四",
+    "codepoint": "56db",
+    "pinyin": "sì",
+    "meaning": "empat",
+    "radical": "囗",
+    "radicalName": "pagar / kotak",
+    "strokeCount": 5,
+    "decomposition": "⿴囗儿",
+    "unitId": "angka",
+    "wordIds": [
+      "hsk3-1-198"
+    ]
+  },
+  {
+    "char": "本",
+    "codepoint": "672c",
+    "pinyin": "běn",
+    "meaning": "kata penggolong buku",
+    "radical": "木",
+    "radicalName": "pohon / kayu",
+    "strokeCount": 5,
+    "decomposition": "⿻木一",
+    "unitId": "angka",
+    "wordIds": [
+      "hsk3-1-010"
+    ]
+  },
+  {
+    "char": "岁",
+    "codepoint": "5c81",
+    "pinyin": "suì",
+    "meaning": "tahun umur",
+    "radical": "山",
+    "radicalName": "gunung",
+    "strokeCount": 6,
+    "decomposition": "⿱山夕",
+    "unitId": "angka",
+    "wordIds": [
+      "hsk3-1-199"
+    ]
+  },
+  {
+    "char": "百",
+    "codepoint": "767e",
+    "pinyin": "bǎi",
+    "meaning": "seratus",
+    "radical": "白",
+    "radicalName": "putih",
+    "strokeCount": 6,
+    "decomposition": "⿱一白",
+    "unitId": "angka",
+    "wordIds": [
+      "hsk3-1-006"
+    ]
+  },
+  {
+    "char": "两",
+    "codepoint": "4e24",
+    "pinyin": "liǎng",
+    "meaning": "dua sebelum penggolong",
+    "radical": "一",
+    "radicalName": "satu / garis datar",
+    "strokeCount": 7,
+    "decomposition": "⿱一⿻冂从",
+    "unitId": "angka",
+    "wordIds": [
+      "hsk3-1-111"
+    ]
+  },
+  {
+    "char": "第",
+    "codepoint": "7b2c",
+    "pinyin": "dì",
+    "meaning": "penanda urutan ke-",
+    "radical": "⺮",
+    "radicalName": "komponen dasar",
+    "strokeCount": 11,
+    "decomposition": "⿱⺮弟",
+    "unitId": "angka",
+    "wordIds": [
+      "hsk3-1-032"
+    ]
+  },
+  {
+    "char": "零",
+    "codepoint": "96f6",
+    "pinyin": "líng",
+    "meaning": "nol",
+    "radical": "雨",
+    "radicalName": "hujan",
+    "strokeCount": 13,
+    "decomposition": "⿱雨令",
+    "unitId": "angka",
+    "wordIds": [
+      "hsk3-1-112"
+    ]
+  },
+  {
+    "char": "中",
+    "codepoint": "4e2d",
+    "pinyin": "zhōng",
+    "meaning": "tengah; Tiongkok",
+    "radical": "丨",
+    "radicalName": "garis tegak",
+    "strokeCount": 4,
+    "decomposition": "⿻口丨",
+    "unitId": "waktu",
+    "wordIds": [
+      "hsk3-1-289",
+      "hsk3-1-290",
+      "hsk3-1-291",
+      "hsk3-1-292",
+      "hsk3-1-293"
+    ]
+  },
+  {
+    "char": "分",
+    "codepoint": "5206",
+    "pinyin": "fēn",
+    "meaning": "menit; poin; satuan uang fen",
+    "radical": "刀",
+    "radicalName": "pisau",
+    "strokeCount": 4,
+    "decomposition": "⿱八刀",
+    "unitId": "waktu",
+    "wordIds": [
+      "hsk3-1-055",
+      "hsk3-1-056"
+    ]
+  },
+  {
+    "char": "午",
+    "codepoint": "5348",
+    "pinyin": "wǔ",
+    "meaning": "tengah hari; siang",
+    "radical": "十",
+    "radicalName": "sepuluh",
+    "strokeCount": 4,
+    "decomposition": "⿻丿干",
+    "unitId": "waktu",
+    "wordIds": [
+      "hsk3-1-178",
+      "hsk3-1-224",
+      "hsk3-1-229",
+      "hsk3-1-291"
+    ]
+  },
+  {
+    "char": "白",
+    "codepoint": "767d",
+    "pinyin": "bái",
+    "meaning": "putih; terang; siang",
+    "radical": "白",
+    "radicalName": "putih",
+    "strokeCount": 5,
+    "decomposition": "⿻？日",
+    "unitId": "waktu",
+    "wordIds": [
+      "hsk3-1-005"
+    ]
+  },
+  {
+    "char": "早",
+    "codepoint": "65e9",
+    "pinyin": "zǎo",
+    "meaning": "pagi; awal",
+    "radical": "日",
+    "radicalName": "matahari / hari",
+    "strokeCount": 6,
+    "decomposition": "⿱日十",
+    "unitId": "waktu",
+    "wordIds": [
+      "hsk3-1-273",
+      "hsk3-1-274",
+      "hsk3-1-275"
+    ]
+  },
+  {
+    "char": "时",
+    "codepoint": "65f6",
+    "pinyin": "shí",
+    "meaning": "waktu; jam; musim",
+    "radical": "日",
+    "radicalName": "matahari / hari",
+    "strokeCount": 7,
+    "decomposition": "⿰日寸",
+    "unitId": "waktu",
+    "wordIds": [
+      "hsk3-1-185",
+      "hsk3-1-186",
+      "hsk3-1-236"
+    ]
+  },
+  {
+    "char": "间",
+    "codepoint": "95f4",
+    "pinyin": "jiān",
+    "meaning": "ruang; di antara; waktu",
+    "radical": "门",
+    "radicalName": "gerbang / pintu",
+    "strokeCount": 7,
+    "decomposition": "⿵门日",
+    "unitId": "waktu",
+    "wordIds": [
+      "hsk3-1-052",
+      "hsk3-1-186"
+    ]
+  },
+  {
+    "char": "现",
+    "codepoint": "73b0",
+    "pinyin": "xiàn",
+    "meaning": "muncul; sekarang",
+    "radical": "王",
+    "radicalName": "raja / giok",
+    "strokeCount": 8,
+    "decomposition": "⿰王见",
+    "unitId": "waktu",
+    "wordIds": [
+      "hsk3-1-232"
+    ]
+  },
+  {
+    "char": "点",
+    "codepoint": "70b9",
+    "pinyin": "diǎn",
+    "meaning": "pukul; titik",
+    "radical": "灬",
+    "radicalName": "api",
+    "strokeCount": 9,
+    "decomposition": "⿱占灬",
+    "unitId": "waktu",
+    "wordIds": [
+      "hsk3-1-033",
+      "hsk3-1-256",
+      "hsk3-1-265"
+    ]
+  },
+  {
+    "char": "钟",
+    "codepoint": "949f",
+    "pinyin": "zhōng",
+    "meaning": "jam; lonceng; menit",
+    "radical": "钅",
+    "radicalName": "logam / emas",
+    "strokeCount": 9,
+    "decomposition": "⿰钅中",
+    "unitId": "waktu",
+    "wordIds": [
+      "hsk3-1-056"
+    ]
+  },
+  {
+    "char": "候",
+    "codepoint": "5019",
+    "pinyin": "hòu",
+    "meaning": "menunggu; saat",
+    "radical": "亻",
+    "radicalName": "orang",
+    "strokeCount": 10,
+    "decomposition": "⿰亻矦",
+    "unitId": "waktu",
+    "wordIds": [
+      "hsk3-1-185"
+    ]
+  },
+  {
+    "char": "晚",
+    "codepoint": "665a",
+    "pinyin": "wǎn",
+    "meaning": "malam; terlambat",
+    "radical": "日",
+    "radicalName": "matahari / hari",
+    "strokeCount": 11,
+    "decomposition": "⿰日免",
+    "unitId": "waktu",
+    "wordIds": [
+      "hsk3-1-215",
+      "hsk3-1-216",
+      "hsk3-1-217"
+    ]
+  },
+  {
+    "char": "今",
+    "codepoint": "4eca",
+    "pinyin": "jīn",
+    "meaning": "sekarang; hari ini",
+    "radical": "人",
+    "radicalName": "orang",
+    "strokeCount": 4,
+    "decomposition": "⿱人？",
+    "unitId": "hari",
+    "wordIds": [
+      "hsk3-1-093",
+      "hsk3-1-094"
+    ]
+  },
+  {
+    "char": "天",
+    "codepoint": "5929",
+    "pinyin": "tiān",
+    "meaning": "hari; langit",
+    "radical": "大",
+    "radicalName": "besar",
+    "strokeCount": 4,
+    "decomposition": "⿱一大",
+    "unitId": "hari",
+    "wordIds": [
+      "hsk3-1-005",
+      "hsk3-1-094",
+      "hsk3-1-130",
+      "hsk3-1-207",
+      "hsk3-1-208",
+      "hsk3-1-245",
+      "hsk3-1-297"
+    ]
+  },
+  {
+    "char": "日",
+    "codepoint": "65e5",
+    "pinyin": "rì",
+    "meaning": "hari; tanggal dalam bentuk formal",
+    "radical": "日",
+    "radicalName": "matahari / hari",
+    "strokeCount": 4,
+    "decomposition": "⿴口一",
+    "unitId": "hari",
+    "wordIds": [
+      "hsk3-1-172",
+      "hsk3-1-244"
+    ]
+  },
+  {
+    "char": "月",
+    "codepoint": "6708",
+    "pinyin": "yuè",
+    "meaning": "bulan",
+    "radical": "月",
+    "radicalName": "bulan / daging",
+    "strokeCount": 4,
+    "decomposition": "⿵冂二",
+    "unitId": "hari",
+    "wordIds": [
+      "hsk3-1-269"
+    ]
+  },
+  {
+    "char": "号",
+    "codepoint": "53f7",
+    "pinyin": "hào",
+    "meaning": "tanggal; nomor",
+    "radical": "口",
+    "radicalName": "mulut",
+    "strokeCount": 5,
+    "decomposition": "⿱口丂",
+    "unitId": "hari",
+    "wordIds": [
+      "hsk3-1-076"
+    ]
+  },
+  {
+    "char": "年",
+    "codepoint": "5e74",
+    "pinyin": "nián",
+    "meaning": "tahun",
+    "radical": "干",
+    "radicalName": "kering / perisai",
+    "strokeCount": 6,
+    "decomposition": "⿻干？",
+    "unitId": "hari",
+    "wordIds": [
+      "hsk3-1-093",
+      "hsk3-1-129",
+      "hsk3-1-149",
+      "hsk3-1-168"
+    ]
+  },
+  {
+    "char": "明",
+    "codepoint": "660e",
+    "pinyin": "míng",
+    "meaning": "terang; jelas; esok",
+    "radical": "日",
+    "radicalName": "matahari / hari",
+    "strokeCount": 8,
+    "decomposition": "⿰日月",
+    "unitId": "hari",
+    "wordIds": [
+      "hsk3-1-129",
+      "hsk3-1-130"
+    ]
+  },
+  {
+    "char": "雨",
+    "codepoint": "96e8",
+    "pinyin": "yǔ",
+    "meaning": "hujan",
+    "radical": "雨",
+    "radicalName": "hujan",
+    "strokeCount": 8,
+    "decomposition": "⿻帀？",
+    "unitId": "hari",
+    "wordIds": [
+      "hsk3-1-230",
+      "hsk3-1-267"
+    ]
+  },
+  {
+    "char": "星",
+    "codepoint": "661f",
+    "pinyin": "xīng",
+    "meaning": "bintang",
+    "radical": "日",
+    "radicalName": "matahari / hari",
+    "strokeCount": 9,
+    "decomposition": "⿱日生",
+    "unitId": "hari",
+    "wordIds": [
+      "hsk3-1-243",
+      "hsk3-1-244",
+      "hsk3-1-245"
+    ]
+  },
+  {
+    "char": "昨",
+    "codepoint": "6628",
+    "pinyin": "zuó",
+    "meaning": "kemarin",
+    "radical": "日",
+    "radicalName": "matahari / hari",
+    "strokeCount": 9,
+    "decomposition": "⿰日乍",
+    "unitId": "hari",
+    "wordIds": [
+      "hsk3-1-297"
+    ]
+  },
+  {
+    "char": "雪",
+    "codepoint": "96ea",
+    "pinyin": "xuě",
+    "meaning": "salju",
+    "radical": "雨",
+    "radicalName": "hujan",
+    "strokeCount": 11,
+    "decomposition": "⿱雨彐",
+    "unitId": "hari",
+    "wordIds": [
+      "hsk3-1-251"
+    ]
+  },
+  {
+    "char": "期",
+    "codepoint": "671f",
+    "pinyin": "qī",
+    "meaning": "periode; waktu; pekan",
+    "radical": "月",
+    "radicalName": "bulan / daging",
+    "strokeCount": 12,
+    "decomposition": "⿰其月",
+    "unitId": "hari",
+    "wordIds": [
+      "hsk3-1-243",
+      "hsk3-1-244",
+      "hsk3-1-245"
+    ]
+  },
+  {
+    "char": "习",
+    "codepoint": "4e60",
+    "pinyin": "xí",
+    "meaning": "berlatih; belajar",
+    "radical": "冫",
+    "radicalName": "es",
+    "strokeCount": 3,
+    "decomposition": "⿹？冫",
+    "unitId": "belajar",
+    "wordIds": [
+      "hsk3-1-249"
+    ]
+  },
+  {
+    "char": "书",
+    "codepoint": "4e66",
+    "pinyin": "shū",
+    "meaning": "buku",
+    "radical": "丨",
+    "radicalName": "garis tegak",
+    "strokeCount": 4,
+    "decomposition": "⿻？丨",
+    "unitId": "belajar",
+    "wordIds": [
+      "hsk3-1-043",
+      "hsk3-1-190",
+      "hsk3-1-191"
+    ]
+  },
+  {
+    "char": "文",
+    "codepoint": "6587",
+    "pinyin": "wén",
+    "meaning": "tulisan; budaya; bahasa",
+    "radical": "文",
+    "radicalName": "tulisan",
+    "strokeCount": 4,
+    "decomposition": "⿱亠乂",
+    "unitId": "belajar",
+    "wordIds": [
+      "hsk3-1-290"
+    ]
+  },
+  {
+    "char": "写",
+    "codepoint": "5199",
+    "pinyin": "xiě",
+    "meaning": "menulis",
+    "radical": "冖",
+    "radicalName": "penutup",
+    "strokeCount": 5,
+    "decomposition": "⿱冖与",
+    "unitId": "belajar",
+    "wordIds": [
+      "hsk3-1-240"
+    ]
+  },
+  {
+    "char": "汉",
+    "codepoint": "6c49",
+    "pinyin": "hàn",
+    "meaning": "suku Han; Mandarin",
+    "radical": "氵",
+    "radicalName": "air",
+    "strokeCount": 5,
+    "decomposition": "⿰氵又",
+    "unitId": "belajar",
+    "wordIds": [
+      "hsk3-1-069",
+      "hsk3-1-070"
+    ]
+  },
+  {
+    "char": "同",
+    "codepoint": "540c",
+    "pinyin": "tóng",
+    "meaning": "sama; bersama",
+    "radical": "口",
+    "radicalName": "mulut",
+    "strokeCount": 6,
+    "decomposition": "⿵凡口",
+    "unitId": "belajar",
+    "wordIds": [
+      "hsk3-1-211"
+    ]
+  },
+  {
+    "char": "字",
+    "codepoint": "5b57",
+    "pinyin": "zì",
+    "meaning": "karakter; huruf",
+    "radical": "子",
+    "radicalName": "anak",
+    "strokeCount": 6,
+    "decomposition": "⿱宀子",
+    "unitId": "belajar",
+    "wordIds": [
+      "hsk3-1-070",
+      "hsk3-1-128",
+      "hsk3-1-296"
+    ]
+  },
+  {
+    "char": "师",
+    "codepoint": "5e08",
+    "pinyin": "shī",
+    "meaning": "guru; ahli",
+    "radical": "巾",
+    "radicalName": "kain / handuk",
+    "strokeCount": 6,
+    "decomposition": "⿰刂帀",
+    "unitId": "belajar",
+    "wordIds": [
+      "hsk3-1-107"
+    ]
+  },
+  {
+    "char": "老",
+    "codepoint": "8001",
+    "pinyin": "lǎo",
+    "meaning": "tua; berpengalaman",
+    "radical": "老",
+    "radicalName": "tua",
+    "strokeCount": 6,
+    "decomposition": "⿱耂匕",
+    "unitId": "belajar",
+    "wordIds": [
+      "hsk3-1-107"
+    ]
+  },
+  {
+    "char": "问",
+    "codepoint": "95ee",
+    "pinyin": "wèn",
+    "meaning": "bertanya",
+    "radical": "门",
+    "radicalName": "gerbang / pintu",
+    "strokeCount": 6,
+    "decomposition": "⿵门口",
+    "unitId": "belajar",
+    "wordIds": [
+      "hsk3-1-166",
+      "hsk3-1-219",
+      "hsk3-1-220"
+    ]
+  },
+  {
+    "char": "听",
+    "codepoint": "542c",
+    "pinyin": "tīng",
+    "meaning": "mendengarkan",
+    "radical": "口",
+    "radicalName": "mulut",
+    "strokeCount": 7,
+    "decomposition": "⿰口斤",
+    "unitId": "belajar",
+    "wordIds": [
+      "hsk3-1-074",
+      "hsk3-1-209",
+      "hsk3-1-210"
+    ]
+  },
+  {
+    "char": "学",
+    "codepoint": "5b66",
+    "pinyin": "xué",
+    "meaning": "belajar; mempelajari",
+    "radical": "子",
+    "radicalName": "anak",
+    "strokeCount": 8,
+    "decomposition": "⿱⿱⺍冖子",
+    "unitId": "belajar",
+    "wordIds": [
+      "hsk3-1-027",
+      "hsk3-1-028",
+      "hsk3-1-179",
+      "hsk3-1-211",
+      "hsk3-1-237",
+      "hsk3-1-238",
+      "hsk3-1-247",
+      "hsk3-1-248",
+      "hsk3-1-249",
+      "hsk3-1-250",
+      "hsk3-1-292",
+      "hsk3-1-293"
+    ]
+  },
+  {
+    "char": "知",
+    "codepoint": "77e5",
+    "pinyin": "zhī",
+    "meaning": "tahu; memahami",
+    "radical": "矢",
+    "radicalName": "anak panah",
+    "strokeCount": 8,
+    "decomposition": "⿰矢口",
+    "unitId": "belajar",
+    "wordIds": [
+      "hsk3-1-288"
+    ]
+  },
+  {
+    "char": "话",
+    "codepoint": "8bdd",
+    "pinyin": "huà",
+    "meaning": "ucapan; perkataan; bahasa",
+    "radical": "讠",
+    "radicalName": "bicara / kata",
+    "strokeCount": 8,
+    "decomposition": "⿰讠舌",
+    "unitId": "belajar",
+    "wordIds": [
+      "hsk3-1-024",
+      "hsk3-1-034",
+      "hsk3-1-197"
+    ]
+  },
+  {
+    "char": "语",
+    "codepoint": "8bed",
+    "pinyin": "yǔ",
+    "meaning": "bahasa; ucapan",
+    "radical": "讠",
+    "radicalName": "bicara / kata",
+    "strokeCount": 9,
+    "decomposition": "⿰讠吾",
+    "unitId": "belajar",
+    "wordIds": [
+      "hsk3-1-069"
+    ]
+  },
+  {
+    "char": "说",
+    "codepoint": "8bf4",
+    "pinyin": "shuō",
+    "meaning": "berbicara; mengatakan",
+    "radical": "讠",
+    "radicalName": "bicara / kata",
+    "strokeCount": 9,
+    "decomposition": "⿰讠兑",
+    "unitId": "belajar",
+    "wordIds": [
+      "hsk3-1-196",
+      "hsk3-1-197"
+    ]
+  },
+  {
+    "char": "校",
+    "codepoint": "6821",
+    "pinyin": "xiào",
+    "meaning": "sekolah",
+    "radical": "木",
+    "radicalName": "pohon / kayu",
+    "strokeCount": 10,
+    "decomposition": "⿰木交",
+    "unitId": "belajar",
+    "wordIds": [
+      "hsk3-1-250"
+    ]
+  },
+  {
+    "char": "读",
+    "codepoint": "8bfb",
+    "pinyin": "dú",
+    "meaning": "membaca",
+    "radical": "讠",
+    "radicalName": "bicara / kata",
+    "strokeCount": 10,
+    "decomposition": "⿰讠卖",
+    "unitId": "belajar",
+    "wordIds": [
+      "hsk3-1-042",
+      "hsk3-1-043"
+    ]
+  },
+  {
+    "char": "道",
+    "codepoint": "9053",
+    "pinyin": "dào",
+    "meaning": "jalan; cara; tahu",
+    "radical": "辶",
+    "radicalName": "berjalan / perjalanan",
+    "strokeCount": 12,
+    "decomposition": "⿺辶首",
+    "unitId": "belajar",
+    "wordIds": [
+      "hsk3-1-288"
+    ]
+  },
+  {
+    "char": "题",
+    "codepoint": "9898",
+    "pinyin": "tí",
+    "meaning": "topik; soal; masalah",
+    "radical": "页",
+    "radicalName": "kepala / halaman",
+    "strokeCount": 15,
+    "decomposition": "⿺是页",
+    "unitId": "belajar",
+    "wordIds": [
+      "hsk3-1-220"
+    ]
+  },
+  {
+    "char": "课",
+    "codepoint": "8bfe",
+    "pinyin": "kè",
+    "meaning": "pelajaran; kelas",
+    "radical": "讠",
+    "radicalName": "bicara / kata",
+    "strokeCount": 10,
+    "decomposition": "⿰讠果",
+    "unitId": "pendidikan",
+    "wordIds": [
+      "hsk3-1-103",
+      "hsk3-1-177",
+      "hsk3-1-228"
+    ]
+  },
+  {
+    "char": "工",
+    "codepoint": "5de5",
+    "pinyin": "gōng",
+    "meaning": "pekerjaan; tenaga kerja",
+    "radical": "工",
+    "radicalName": "kerja",
+    "strokeCount": 3,
+    "decomposition": "⿱一丄",
+    "unitId": "aktivitas",
+    "wordIds": [
+      "hsk3-1-062"
+    ]
+  },
+  {
+    "char": "打",
+    "codepoint": "6253",
+    "pinyin": "dǎ",
+    "meaning": "memukul; menelepon; bermain",
+    "radical": "扌",
+    "radicalName": "tangan",
+    "strokeCount": 5,
+    "decomposition": "⿰扌丁",
+    "unitId": "aktivitas",
+    "wordIds": [
+      "hsk3-1-024"
+    ]
+  },
+  {
+    "char": "电",
+    "codepoint": "7535",
+    "pinyin": "diàn",
+    "meaning": "listrik; elektronik",
+    "radical": "曰",
+    "radicalName": "berkata",
+    "strokeCount": 5,
+    "decomposition": "⿻曰乚",
+    "unitId": "aktivitas",
+    "wordIds": [
+      "hsk3-1-024",
+      "hsk3-1-034",
+      "hsk3-1-035",
+      "hsk3-1-036",
+      "hsk3-1-037",
+      "hsk3-1-038"
+    ]
+  },
+  {
+    "char": "会",
+    "codepoint": "4f1a",
+    "pinyin": "huì",
+    "meaning": "bisa karena belajar",
+    "radical": "人",
+    "radicalName": "orang",
+    "strokeCount": 6,
+    "decomposition": "⿱人云",
+    "unitId": "aktivitas",
+    "wordIds": [
+      "hsk3-1-082"
+    ]
+  },
+  {
+    "char": "作",
+    "codepoint": "4f5c",
+    "pinyin": "zuò",
+    "meaning": "melakukan; membuat; karya",
+    "radical": "亻",
+    "radicalName": "orang",
+    "strokeCount": 7,
+    "decomposition": "⿰亻乍",
+    "unitId": "aktivitas",
+    "wordIds": [
+      "hsk3-1-062"
+    ]
+  },
+  {
+    "char": "看",
+    "codepoint": "770b",
+    "pinyin": "kàn",
+    "meaning": "melihat; menonton; membaca",
+    "radical": "目",
+    "radicalName": "mata",
+    "strokeCount": 9,
+    "decomposition": "⿱手目",
+    "unitId": "aktivitas",
+    "wordIds": [
+      "hsk3-1-073",
+      "hsk3-1-099",
+      "hsk3-1-100",
+      "hsk3-1-101"
+    ]
+  },
+  {
+    "char": "觉",
+    "codepoint": "89c9",
+    "pinyin": "jué",
+    "meaning": "merasa; tidur",
+    "radical": "见",
+    "radicalName": "melihat",
+    "strokeCount": 9,
+    "decomposition": "⿳⺍冖见",
+    "unitId": "aktivitas",
+    "wordIds": [
+      "hsk3-1-096",
+      "hsk3-1-195"
+    ]
+  },
+  {
+    "char": "能",
+    "codepoint": "80fd",
+    "pinyin": "néng",
+    "meaning": "bisa; mampu; boleh",
+    "radical": "⺼",
+    "radicalName": "komponen dasar",
+    "strokeCount": 10,
+    "decomposition": "⿰⿱厶⺼⿱匕匕",
+    "unitId": "aktivitas",
+    "wordIds": [
+      "hsk3-1-145"
+    ]
+  },
+  {
+    "char": "做",
+    "codepoint": "505a",
+    "pinyin": "zuò",
+    "meaning": "melakukan; membuat",
+    "radical": "亻",
+    "radicalName": "orang",
+    "strokeCount": 11,
+    "decomposition": "⿰亻故",
+    "unitId": "aktivitas",
+    "wordIds": [
+      "hsk3-1-299",
+      "hsk3-1-300"
+    ]
+  },
+  {
+    "char": "想",
+    "codepoint": "60f3",
+    "pinyin": "xiǎng",
+    "meaning": "ingin; berpikir; rindu",
+    "radical": "心",
+    "radicalName": "hati",
+    "strokeCount": 13,
+    "decomposition": "⿱相心",
+    "unitId": "aktivitas",
+    "wordIds": [
+      "hsk3-1-233"
+    ]
+  },
+  {
+    "char": "影",
+    "codepoint": "5f71",
+    "pinyin": "yǐng",
+    "meaning": "bayangan; film",
+    "radical": "彡",
+    "radicalName": "bulu / corak",
+    "strokeCount": 15,
+    "decomposition": "⿰景彡",
+    "unitId": "aktivitas",
+    "wordIds": [
+      "hsk3-1-037",
+      "hsk3-1-038"
+    ]
+  },
+  {
+    "char": "床",
+    "codepoint": "5e8a",
+    "pinyin": "chuáng",
+    "meaning": "tempat tidur; ranjang",
+    "radical": "广",
+    "radicalName": "bangunan beratap",
+    "strokeCount": 7,
+    "decomposition": "⿸广木",
+    "unitId": "kegiatan",
+    "wordIds": [
+      "hsk3-1-161"
+    ]
+  },
+  {
+    "char": "找",
+    "codepoint": "627e",
+    "pinyin": "zhǎo",
+    "meaning": "mencari",
+    "radical": "扌",
+    "radicalName": "tangan",
+    "strokeCount": 7,
+    "decomposition": "⿰扌戈",
+    "unitId": "kegiatan",
+    "wordIds": [
+      "hsk3-1-278"
+    ]
+  },
+  {
+    "char": "玩",
+    "codepoint": "73a9",
+    "pinyin": "wán",
+    "meaning": "bermain",
+    "radical": "王",
+    "radicalName": "raja / giok",
+    "strokeCount": 8,
+    "decomposition": "⿰王元",
+    "unitId": "kegiatan",
+    "wordIds": [
+      "hsk3-1-075",
+      "hsk3-1-214"
+    ]
+  },
+  {
+    "char": "穿",
+    "codepoint": "7a7f",
+    "pinyin": "chuān",
+    "meaning": "memakai pakaian",
+    "radical": "穴",
+    "radicalName": "gua / lubang",
+    "strokeCount": 9,
+    "decomposition": "⿱穴牙",
+    "unitId": "kegiatan",
+    "wordIds": [
+      "hsk3-1-023"
+    ]
+  },
+  {
+    "char": "唱",
+    "codepoint": "5531",
+    "pinyin": "chàng",
+    "meaning": "menyanyi",
+    "radical": "口",
+    "radicalName": "mulut",
+    "strokeCount": 11,
+    "decomposition": "⿰口昌",
+    "unitId": "kegiatan",
+    "wordIds": [
+      "hsk3-1-018"
+    ]
+  },
+  {
+    "char": "睡",
+    "codepoint": "7761",
+    "pinyin": "shuì",
+    "meaning": "tidur",
+    "radical": "目",
+    "radicalName": "mata",
+    "strokeCount": 13,
+    "decomposition": "⿰目垂",
+    "unitId": "kegiatan",
+    "wordIds": [
+      "hsk3-1-194",
+      "hsk3-1-195"
+    ]
+  },
+  {
+    "char": "歌",
+    "codepoint": "6b4c",
+    "pinyin": "gē",
+    "meaning": "lagu",
+    "radical": "欠",
+    "radicalName": "menguap / kurang",
+    "strokeCount": 14,
+    "decomposition": "⿰哥欠",
+    "unitId": "kegiatan",
+    "wordIds": [
+      "hsk3-1-059"
+    ]
+  },
+  {
+    "char": "水",
+    "codepoint": "6c34",
+    "pinyin": "shuǐ",
+    "meaning": "air",
+    "radical": "水",
+    "radicalName": "air",
+    "strokeCount": 4,
+    "decomposition": "⿻亅？",
+    "unitId": "makanan",
+    "wordIds": [
+      "hsk3-1-192",
+      "hsk3-1-193"
+    ]
+  },
+  {
+    "char": "牛",
+    "codepoint": "725b",
+    "pinyin": "niú",
+    "meaning": "sapi; lembu",
+    "radical": "牛",
+    "radicalName": "sapi",
+    "strokeCount": 4,
+    "decomposition": "？",
+    "unitId": "makanan",
+    "wordIds": [
+      "hsk3-1-151"
+    ]
+  },
+  {
+    "char": "包",
+    "codepoint": "5305",
+    "pinyin": "bāo",
+    "meaning": "bungkus; paket; bakpao",
+    "radical": "勹",
+    "radicalName": "bungkus",
+    "strokeCount": 5,
+    "decomposition": "⿹勹巳",
+    "unitId": "makanan",
+    "wordIds": [
+      "hsk3-1-008",
+      "hsk3-1-126"
+    ]
+  },
+  {
+    "char": "奶",
+    "codepoint": "5976",
+    "pinyin": "nǎi",
+    "meaning": "susu",
+    "radical": "女",
+    "radicalName": "perempuan",
+    "strokeCount": 5,
+    "decomposition": "⿰女乃",
+    "unitId": "makanan",
+    "wordIds": [
+      "hsk3-1-151"
+    ]
+  },
+  {
+    "char": "吃",
+    "codepoint": "5403",
+    "pinyin": "chī",
+    "meaning": "makan",
+    "radical": "口",
+    "radicalName": "mulut",
+    "strokeCount": 6,
+    "decomposition": "⿰口乞",
+    "unitId": "makanan",
+    "wordIds": [
+      "hsk3-1-021",
+      "hsk3-1-072"
+    ]
+  },
+  {
+    "char": "米",
+    "codepoint": "7c73",
+    "pinyin": "mǐ",
+    "meaning": "beras; meter",
+    "radical": "米",
+    "radicalName": "beras",
+    "strokeCount": 6,
+    "decomposition": "⿻丷木",
+    "unitId": "makanan",
+    "wordIds": [
+      "hsk3-1-125"
+    ]
+  },
+  {
+    "char": "条",
+    "codepoint": "6761",
+    "pinyin": "tiáo",
+    "meaning": "helai; garis; panjang",
+    "radical": "木",
+    "radicalName": "pohon / kayu",
+    "strokeCount": 7,
+    "decomposition": "⿱夂木",
+    "unitId": "makanan",
+    "wordIds": [
+      "hsk3-1-127"
+    ]
+  },
+  {
+    "char": "饭",
+    "codepoint": "996d",
+    "pinyin": "fàn",
+    "meaning": "makanan; nasi; hidangan",
+    "radical": "饣",
+    "radicalName": "makanan",
+    "strokeCount": 7,
+    "decomposition": "⿰饣反",
+    "unitId": "makanan",
+    "wordIds": [
+      "hsk3-1-050",
+      "hsk3-1-051",
+      "hsk3-1-125",
+      "hsk3-1-216",
+      "hsk3-1-224",
+      "hsk3-1-274",
+      "hsk3-1-300"
+    ]
+  },
+  {
+    "char": "鸡",
+    "codepoint": "9e21",
+    "pinyin": "jī",
+    "meaning": "ayam",
+    "radical": "鸟",
+    "radicalName": "burung",
+    "strokeCount": 7,
+    "decomposition": "⿰又鸟",
+    "unitId": "makanan",
+    "wordIds": [
+      "hsk3-1-084"
+    ]
+  },
+  {
+    "char": "果",
+    "codepoint": "679c",
+    "pinyin": "guǒ",
+    "meaning": "buah; hasil",
+    "radical": "木",
+    "radicalName": "pohon / kayu",
+    "strokeCount": 8,
+    "decomposition": "⿱田木",
+    "unitId": "makanan",
+    "wordIds": [
+      "hsk3-1-159",
+      "hsk3-1-193"
+    ]
+  },
+  {
+    "char": "苹",
+    "codepoint": "82f9",
+    "pinyin": "píng",
+    "meaning": "apel (dalam 苹果)",
+    "radical": "艹",
+    "radicalName": "rumput / tumbuhan",
+    "strokeCount": 8,
+    "decomposition": "⿱艹平",
+    "unitId": "makanan",
+    "wordIds": [
+      "hsk3-1-159"
+    ]
+  },
+  {
+    "char": "茶",
+    "codepoint": "8336",
+    "pinyin": "chá",
+    "meaning": "teh",
+    "radical": "艹",
+    "radicalName": "rumput / tumbuhan",
+    "strokeCount": 9,
+    "decomposition": "⿱艹⿱人木",
+    "unitId": "makanan",
+    "wordIds": [
+      "hsk3-1-017"
+    ]
+  },
+  {
+    "char": "面",
+    "codepoint": "9762",
+    "pinyin": "miàn",
+    "meaning": "wajah; sisi; mi; tepung",
+    "radical": "面",
+    "radicalName": "wajah / sisi",
+    "strokeCount": 9,
+    "decomposition": "⿱？？",
+    "unitId": "makanan",
+    "wordIds": [
+      "hsk3-1-126",
+      "hsk3-1-127"
+    ]
+  },
+  {
+    "char": "饺",
+    "codepoint": "997a",
+    "pinyin": "jiǎo",
+    "meaning": "pangsit (jiaozi)",
+    "radical": "饣",
+    "radicalName": "makanan",
+    "strokeCount": 9,
+    "decomposition": "⿰饣交",
+    "unitId": "makanan",
+    "wordIds": [
+      "hsk3-1-090"
+    ]
+  },
+  {
+    "char": "菜",
+    "codepoint": "83dc",
+    "pinyin": "cài",
+    "meaning": "masakan; sayur",
+    "radical": "艹",
+    "radicalName": "rumput / tumbuhan",
+    "strokeCount": 11,
+    "decomposition": "⿱艹采",
+    "unitId": "makanan",
+    "wordIds": [
+      "hsk3-1-016"
+    ]
+  },
+  {
+    "char": "蛋",
+    "codepoint": "86cb",
+    "pinyin": "dàn",
+    "meaning": "telur",
+    "radical": "虫",
+    "radicalName": "komponen dasar",
+    "strokeCount": 11,
+    "decomposition": "⿱疋虫",
+    "unitId": "makanan",
+    "wordIds": [
+      "hsk3-1-084"
+    ]
+  },
+  {
+    "char": "喝",
+    "codepoint": "559d",
+    "pinyin": "hē",
+    "meaning": "minum",
+    "radical": "口",
+    "radicalName": "mulut",
+    "strokeCount": 12,
+    "decomposition": "⿰口曷",
+    "unitId": "makanan",
+    "wordIds": [
+      "hsk3-1-077"
+    ]
+  },
+  {
+    "char": "元",
+    "codepoint": "5143",
+    "pinyin": "yuán",
+    "meaning": "yuan; satuan mata uang",
+    "radical": "儿",
+    "radicalName": "kaki / anak",
+    "strokeCount": 4,
+    "decomposition": "⿱二儿",
+    "unitId": "belanja",
+    "wordIds": [
+      "hsk3-1-268"
+    ]
+  },
+  {
+    "char": "东",
+    "codepoint": "4e1c",
+    "pinyin": "dōng",
+    "meaning": "timur",
+    "radical": "一",
+    "radicalName": "satu / garis datar",
+    "strokeCount": 5,
+    "decomposition": "⿻七小",
+    "unitId": "belanja",
+    "wordIds": [
+      "hsk3-1-040"
+    ]
+  },
+  {
+    "char": "市",
+    "codepoint": "5e02",
+    "pinyin": "shì",
+    "meaning": "kota; pasar",
+    "radical": "巾",
+    "radicalName": "kain / handuk",
+    "strokeCount": 5,
+    "decomposition": "⿱亠巾",
+    "unitId": "belanja",
+    "wordIds": [
+      "hsk3-1-019"
+    ]
+  },
+  {
+    "char": "买",
+    "codepoint": "4e70",
+    "pinyin": "mǎi",
+    "meaning": "membeli",
+    "radical": "大",
+    "radicalName": "besar",
+    "strokeCount": 6,
+    "decomposition": "⿱乛头",
+    "unitId": "belanja",
+    "wordIds": [
+      "hsk3-1-116"
+    ]
+  },
+  {
+    "char": "件",
+    "codepoint": "4ef6",
+    "pinyin": "jiàn",
+    "meaning": "kata penggolong pakaian atau urusan",
+    "radical": "亻",
+    "radicalName": "orang",
+    "strokeCount": 6,
+    "decomposition": "⿰亻牛",
+    "unitId": "belanja",
+    "wordIds": [
+      "hsk3-1-089"
+    ]
+  },
+  {
+    "char": "衣",
+    "codepoint": "8863",
+    "pinyin": "yī",
+    "meaning": "baju; kain",
+    "radical": "衣",
+    "radicalName": "pakaian",
+    "strokeCount": 6,
+    "decomposition": "⿱亠？",
+    "unitId": "belanja",
+    "wordIds": [
+      "hsk3-1-259"
+    ]
+  },
+  {
+    "char": "西",
+    "codepoint": "897f",
+    "pinyin": "xī",
+    "meaning": "barat",
+    "radical": "西",
+    "radicalName": "barat / tutup",
+    "strokeCount": 6,
+    "decomposition": "⿻兀囗",
+    "unitId": "belanja",
+    "wordIds": [
+      "hsk3-1-040"
+    ]
+  },
+  {
+    "char": "块",
+    "codepoint": "5757",
+    "pinyin": "kuài",
+    "meaning": "yuan dalam bahasa lisan; potong",
+    "radical": "土",
+    "radicalName": "tanah",
+    "strokeCount": 7,
+    "decomposition": "⿰土夬",
+    "unitId": "belanja",
+    "wordIds": [
+      "hsk3-1-105"
+    ]
+  },
+  {
+    "char": "些",
+    "codepoint": "4e9b",
+    "pinyin": "xiē",
+    "meaning": "beberapa",
+    "radical": "二",
+    "radicalName": "dua",
+    "strokeCount": 8,
+    "decomposition": "⿱此二",
+    "unitId": "belanja",
+    "wordIds": [
+      "hsk3-1-135",
+      "hsk3-1-141",
+      "hsk3-1-239",
+      "hsk3-1-258",
+      "hsk3-1-266",
+      "hsk3-1-284"
+    ]
+  },
+  {
+    "char": "卖",
+    "codepoint": "5356",
+    "pinyin": "mài",
+    "meaning": "menjual",
+    "radical": "十",
+    "radicalName": "sepuluh",
+    "strokeCount": 8,
+    "decomposition": "⿱十买",
+    "unitId": "belanja",
+    "wordIds": [
+      "hsk3-1-117"
+    ]
+  },
+  {
+    "char": "宜",
+    "codepoint": "5b9c",
+    "pinyin": "yí",
+    "meaning": "cocok; pantas",
+    "radical": "宀",
+    "radicalName": "atap rumah",
+    "strokeCount": 8,
+    "decomposition": "⿱宀且",
+    "unitId": "belanja",
+    "wordIds": [
+      "hsk3-1-157"
+    ]
+  },
+  {
+    "char": "店",
+    "codepoint": "5e97",
+    "pinyin": "diàn",
+    "meaning": "toko",
+    "radical": "广",
+    "radicalName": "bangunan beratap",
+    "strokeCount": 8,
+    "decomposition": "⿸广占",
+    "unitId": "belanja",
+    "wordIds": [
+      "hsk3-1-039",
+      "hsk3-1-051",
+      "hsk3-1-174",
+      "hsk3-1-191"
+    ]
+  },
+  {
+    "char": "服",
+    "codepoint": "670d",
+    "pinyin": "fú",
+    "meaning": "pakaian; melayani",
+    "radical": "月",
+    "radicalName": "bulan / daging",
+    "strokeCount": 8,
+    "decomposition": "⿰月⿸卩又",
+    "unitId": "belanja",
+    "wordIds": [
+      "hsk3-1-259"
+    ]
+  },
+  {
+    "char": "便",
+    "codepoint": "4fbf",
+    "pinyin": "biàn",
+    "meaning": "mudah; nyaman; murah",
+    "radical": "亻",
+    "radicalName": "orang",
+    "strokeCount": 9,
+    "decomposition": "⿰亻更",
+    "unitId": "belanja",
+    "wordIds": [
+      "hsk3-1-157"
+    ]
+  },
+  {
+    "char": "贵",
+    "codepoint": "8d35",
+    "pinyin": "guì",
+    "meaning": "mahal",
+    "radical": "贝",
+    "radicalName": "kerang / uang",
+    "strokeCount": 9,
+    "decomposition": "⿱⿱中一贝",
+    "unitId": "belanja",
+    "wordIds": [
+      "hsk3-1-065"
+    ]
+  },
+  {
+    "char": "钱",
+    "codepoint": "94b1",
+    "pinyin": "qián",
+    "meaning": "uang",
+    "radical": "钅",
+    "radicalName": "logam / emas",
+    "strokeCount": 10,
+    "decomposition": "⿰钅戋",
+    "unitId": "belanja",
+    "wordIds": [
+      "hsk3-1-164"
+    ]
+  },
+  {
+    "char": "商",
+    "codepoint": "5546",
+    "pinyin": "shāng",
+    "meaning": "dagang; bisnis",
+    "radical": "口",
+    "radicalName": "mulut",
+    "strokeCount": 11,
+    "decomposition": "⿱⿱亠丷冏",
+    "unitId": "belanja",
+    "wordIds": [
+      "hsk3-1-174"
+    ]
+  },
+  {
+    "char": "超",
+    "codepoint": "8d85",
+    "pinyin": "chāo",
+    "meaning": "melampaui; super",
+    "radical": "走",
+    "radicalName": "berjalan",
+    "strokeCount": 12,
+    "decomposition": "⿺走召",
+    "unitId": "belanja",
+    "wordIds": [
+      "hsk3-1-019"
+    ]
+  },
+  {
+    "char": "上",
+    "codepoint": "4e0a",
+    "pinyin": "shàng",
+    "meaning": "atas; naik",
+    "radical": "一",
+    "radicalName": "satu / garis datar",
+    "strokeCount": 3,
+    "decomposition": "⿱⺊一",
+    "unitId": "tempat",
+    "wordIds": [
+      "hsk3-1-175",
+      "hsk3-1-176",
+      "hsk3-1-177",
+      "hsk3-1-178",
+      "hsk3-1-179",
+      "hsk3-1-217",
+      "hsk3-1-275"
+    ]
+  },
+  {
+    "char": "下",
+    "codepoint": "4e0b",
+    "pinyin": "xià",
+    "meaning": "bawah; turun; berikutnya",
+    "radical": "一",
+    "radicalName": "satu / garis datar",
+    "strokeCount": 3,
+    "decomposition": "⿱一卜",
+    "unitId": "tempat",
+    "wordIds": [
+      "hsk3-1-226",
+      "hsk3-1-227",
+      "hsk3-1-228",
+      "hsk3-1-229",
+      "hsk3-1-230",
+      "hsk3-1-257"
+    ]
+  },
+  {
+    "char": "住",
+    "codepoint": "4f4f",
+    "pinyin": "zhù",
+    "meaning": "tinggal",
+    "radical": "亻",
+    "radicalName": "orang",
+    "strokeCount": 7,
+    "decomposition": "⿰亻主",
+    "unitId": "tempat",
+    "wordIds": [
+      "hsk3-1-294"
+    ]
+  },
+  {
+    "char": "医",
+    "codepoint": "533b",
+    "pinyin": "yī",
+    "meaning": "mengobati; dokter",
+    "radical": "匸",
+    "radicalName": "komponen dasar",
+    "strokeCount": 7,
+    "decomposition": "⿷匸矢",
+    "unitId": "tempat",
+    "wordIds": [
+      "hsk3-1-260",
+      "hsk3-1-261"
+    ]
+  },
+  {
+    "char": "里",
+    "codepoint": "91cc",
+    "pinyin": "lǐ",
+    "meaning": "di dalam",
+    "radical": "里",
+    "radicalName": "desa / dalam",
+    "strokeCount": 7,
+    "decomposition": "⿱田土",
+    "unitId": "tempat",
+    "wordIds": [
+      "hsk3-1-110",
+      "hsk3-1-133",
+      "hsk3-1-139",
+      "hsk3-1-282"
+    ]
+  },
+  {
+    "char": "院",
+    "codepoint": "9662",
+    "pinyin": "yuàn",
+    "meaning": "halaman; gedung; lembaga",
+    "radical": "阝",
+    "radicalName": "bukit / kota",
+    "strokeCount": 9,
+    "decomposition": "⿰阝完",
+    "unitId": "tempat",
+    "wordIds": [
+      "hsk3-1-038",
+      "hsk3-1-261"
+    ]
+  },
+  {
+    "char": "飞",
+    "codepoint": "98de",
+    "pinyin": "fēi",
+    "meaning": "terbang",
+    "radical": "飞",
+    "radicalName": "terbang",
+    "strokeCount": 3,
+    "decomposition": "⿻？？",
+    "unitId": "perjalanan",
+    "wordIds": [
+      "hsk3-1-053"
+    ]
+  },
+  {
+    "char": "开",
+    "codepoint": "5f00",
+    "pinyin": "kāi",
+    "meaning": "membuka; mengemudikan",
+    "radical": "廾",
+    "radicalName": "dua tangan",
+    "strokeCount": 4,
+    "decomposition": "⿱一廾",
+    "unitId": "perjalanan",
+    "wordIds": [
+      "hsk3-1-097",
+      "hsk3-1-098"
+    ]
+  },
+  {
+    "char": "火",
+    "codepoint": "706b",
+    "pinyin": "huǒ",
+    "meaning": "api",
+    "radical": "火",
+    "radicalName": "api",
+    "strokeCount": 4,
+    "decomposition": "⿻丷人",
+    "unitId": "perjalanan",
+    "wordIds": [
+      "hsk3-1-083"
+    ]
+  },
+  {
+    "char": "车",
+    "codepoint": "8f66",
+    "pinyin": "chē",
+    "meaning": "kendaraan; mobil",
+    "radical": "车",
+    "radicalName": "kendaraan",
+    "strokeCount": 4,
+    "decomposition": "⿻七十",
+    "unitId": "perjalanan",
+    "wordIds": [
+      "hsk3-1-020",
+      "hsk3-1-022",
+      "hsk3-1-083",
+      "hsk3-1-098"
+    ]
+  },
+  {
+    "char": "出",
+    "codepoint": "51fa",
+    "pinyin": "chū",
+    "meaning": "keluar; muncul",
+    "radical": "凵",
+    "radicalName": "wadah terbuka",
+    "strokeCount": 5,
+    "decomposition": "⿱屮凵",
+    "unitId": "perjalanan",
+    "wordIds": [
+      "hsk3-1-022"
+    ]
+  },
+  {
+    "char": "去",
+    "codepoint": "53bb",
+    "pinyin": "qù",
+    "meaning": "pergi",
+    "radical": "厶",
+    "radicalName": "pribadi",
+    "strokeCount": 5,
+    "decomposition": "⿱土厶",
+    "unitId": "perjalanan",
+    "wordIds": [
+      "hsk3-1-167",
+      "hsk3-1-168"
+    ]
+  },
+  {
+    "char": "回",
+    "codepoint": "56de",
+    "pinyin": "huí",
+    "meaning": "kembali; pulang",
+    "radical": "囗",
+    "radicalName": "pagar / kotak",
+    "strokeCount": 6,
+    "decomposition": "⿴囗口",
+    "unitId": "perjalanan",
+    "wordIds": [
+      "hsk3-1-081"
+    ]
+  },
+  {
+    "char": "机",
+    "codepoint": "673a",
+    "pinyin": "jī",
+    "meaning": "mesin; pesawat; peluang",
+    "radical": "木",
+    "radicalName": "pohon / kayu",
+    "strokeCount": 6,
+    "decomposition": "⿰木几",
+    "unitId": "perjalanan",
+    "wordIds": [
+      "hsk3-1-053",
+      "hsk3-1-189"
+    ]
+  },
+  {
+    "char": "坐",
+    "codepoint": "5750",
+    "pinyin": "zuò",
+    "meaning": "duduk; naik kendaraan",
+    "radical": "土",
+    "radicalName": "tanah",
+    "strokeCount": 7,
+    "decomposition": "⿻从土",
+    "unitId": "perjalanan",
+    "wordIds": [
+      "hsk3-1-298"
+    ]
+  },
+  {
+    "char": "来",
+    "codepoint": "6765",
+    "pinyin": "lái",
+    "meaning": "datang",
+    "radical": "木",
+    "radicalName": "pohon / kayu",
+    "strokeCount": 7,
+    "decomposition": "⿻未丷",
+    "unitId": "perjalanan",
+    "wordIds": [
+      "hsk3-1-106"
+    ]
+  },
+  {
+    "char": "到",
+    "codepoint": "5230",
+    "pinyin": "dào",
+    "meaning": "sampai; tiba",
+    "radical": "刂",
+    "radicalName": "pisau",
+    "strokeCount": 8,
+    "decomposition": "⿰至刂",
+    "unitId": "perjalanan",
+    "wordIds": [
+      "hsk3-1-029"
+    ]
+  },
+  {
+    "char": "怎",
+    "codepoint": "600e",
+    "pinyin": "zěn",
+    "meaning": "bagaimana",
+    "radical": "心",
+    "radicalName": "hati",
+    "strokeCount": 9,
+    "decomposition": "⿱乍心",
+    "unitId": "perjalanan",
+    "wordIds": [
+      "hsk3-1-276",
+      "hsk3-1-277"
+    ]
+  },
+  {
+    "char": "租",
+    "codepoint": "79df",
+    "pinyin": "zū",
+    "meaning": "sewa; menyewa",
+    "radical": "禾",
+    "radicalName": "padi / biji",
+    "strokeCount": 10,
+    "decomposition": "⿰禾且",
+    "unitId": "perjalanan",
+    "wordIds": [
+      "hsk3-1-022"
+    ]
+  },
+  {
+    "char": "外",
+    "codepoint": "5916",
+    "pinyin": "wài",
+    "meaning": "luar",
+    "radical": "夕",
+    "radicalName": "sore / malam",
+    "strokeCount": 5,
+    "decomposition": "⿰夕卜",
+    "unitId": "arah",
+    "wordIds": [
+      "hsk3-1-212",
+      "hsk3-1-213"
+    ]
+  },
+  {
+    "char": "边",
+    "codepoint": "8fb9",
+    "pinyin": "biān",
+    "meaning": "sisi; sebelah",
+    "radical": "辶",
+    "radicalName": "berjalan / perjalanan",
+    "strokeCount": 5,
+    "decomposition": "⿺辶力",
+    "unitId": "arah",
+    "wordIds": [
+      "hsk3-1-011",
+      "hsk3-1-137",
+      "hsk3-1-213",
+      "hsk3-1-280"
+    ]
+  },
+  {
+    "char": "后",
+    "codepoint": "540e",
+    "pinyin": "hòu",
+    "meaning": "belakang; sesudah",
+    "radical": "口",
+    "radicalName": "mulut",
+    "strokeCount": 6,
+    "decomposition": "⿸？口",
+    "unitId": "arah",
+    "wordIds": [
+      "hsk3-1-080"
+    ]
+  },
+  {
+    "char": "前",
+    "codepoint": "524d",
+    "pinyin": "qián",
+    "meaning": "depan; sebelum",
+    "radical": "刂",
+    "radicalName": "pisau",
+    "strokeCount": 9,
+    "decomposition": "⿱⿱丷一刖",
+    "unitId": "arah",
+    "wordIds": [
+      "hsk3-1-163"
+    ]
+  },
+  {
+    "char": "手",
+    "codepoint": "624b",
+    "pinyin": "shǒu",
+    "meaning": "tangan",
+    "radical": "手",
+    "radicalName": "tangan",
+    "strokeCount": 4,
+    "decomposition": "？",
+    "unitId": "rumah",
+    "wordIds": [
+      "hsk3-1-189"
+    ]
+  },
+  {
+    "char": "房",
+    "codepoint": "623f",
+    "pinyin": "fáng",
+    "meaning": "rumah; kamar",
+    "radical": "户",
+    "radicalName": "pintu",
+    "strokeCount": 8,
+    "decomposition": "⿸户方",
+    "unitId": "rumah",
+    "wordIds": [
+      "hsk3-1-052"
+    ]
+  },
+  {
+    "char": "杯",
+    "codepoint": "676f",
+    "pinyin": "bēi",
+    "meaning": "gelas; cangkir",
+    "radical": "木",
+    "radicalName": "pohon / kayu",
+    "strokeCount": 8,
+    "decomposition": "⿰木不",
+    "unitId": "rumah",
+    "wordIds": [
+      "hsk3-1-009"
+    ]
+  },
+  {
+    "char": "视",
+    "codepoint": "89c6",
+    "pinyin": "shì",
+    "meaning": "melihat; menonton",
+    "radical": "见",
+    "radicalName": "melihat",
+    "strokeCount": 8,
+    "decomposition": "⿰礻见",
+    "unitId": "rumah",
+    "wordIds": [
+      "hsk3-1-036"
+    ]
+  },
+  {
+    "char": "桌",
+    "codepoint": "684c",
+    "pinyin": "zhuō",
+    "meaning": "meja",
+    "radical": "木",
+    "radicalName": "pohon / kayu",
+    "strokeCount": 10,
+    "decomposition": "⿱卓木",
+    "unitId": "rumah",
+    "wordIds": [
+      "hsk3-1-295"
+    ]
+  },
+  {
+    "char": "脑",
+    "codepoint": "8111",
+    "pinyin": "nǎo",
+    "meaning": "otak",
+    "radical": "⺼",
+    "radicalName": "komponen dasar",
+    "strokeCount": 10,
+    "decomposition": "⿰⺼⿱亠凶",
+    "unitId": "rumah",
+    "wordIds": [
+      "hsk3-1-035"
+    ]
+  },
+  {
+    "char": "椅",
+    "codepoint": "6905",
+    "pinyin": "yǐ",
+    "meaning": "kursi",
+    "radical": "木",
+    "radicalName": "pohon / kayu",
+    "strokeCount": 12,
+    "decomposition": "⿰木奇",
+    "unitId": "rumah",
+    "wordIds": [
+      "hsk3-1-262"
+    ]
+  },
+  {
+    "char": "大",
+    "codepoint": "5927",
+    "pinyin": "dà",
+    "meaning": "besar",
+    "radical": "大",
+    "radicalName": "besar",
+    "strokeCount": 3,
+    "decomposition": "⿻一人",
+    "unitId": "sifat",
+    "wordIds": [
+      "hsk3-1-025",
+      "hsk3-1-026",
+      "hsk3-1-027",
+      "hsk3-1-028"
+    ]
+  },
+  {
+    "char": "小",
+    "codepoint": "5c0f",
+    "pinyin": "xiǎo",
+    "meaning": "kecil",
+    "radical": "小",
+    "radicalName": "kecil",
+    "strokeCount": 3,
+    "decomposition": "⿻亅八",
+    "unitId": "sifat",
+    "wordIds": [
+      "hsk3-1-234",
+      "hsk3-1-235",
+      "hsk3-1-236",
+      "hsk3-1-237",
+      "hsk3-1-238"
+    ]
+  },
+  {
+    "char": "太",
+    "codepoint": "592a",
+    "pinyin": "tài",
+    "meaning": "terlalu; sangat",
+    "radical": "大",
+    "radicalName": "besar",
+    "strokeCount": 4,
+    "decomposition": "⿵大丶",
+    "unitId": "sifat",
+    "wordIds": [
+      "hsk3-1-206"
+    ]
+  },
+  {
+    "char": "少",
+    "codepoint": "5c11",
+    "pinyin": "shǎo",
+    "meaning": "sedikit",
+    "radical": "小",
+    "radicalName": "kecil",
+    "strokeCount": 4,
+    "decomposition": "⿱小丿",
+    "unitId": "sifat",
+    "wordIds": [
+      "hsk3-1-047",
+      "hsk3-1-180"
+    ]
+  },
+  {
+    "char": "多",
+    "codepoint": "591a",
+    "pinyin": "duō",
+    "meaning": "banyak",
+    "radical": "夕",
+    "radicalName": "sore / malam",
+    "strokeCount": 6,
+    "decomposition": "⿱夕夕",
+    "unitId": "sifat",
+    "wordIds": [
+      "hsk3-1-046",
+      "hsk3-1-047"
+    ]
+  },
+  {
+    "char": "欢",
+    "codepoint": "6b22",
+    "pinyin": "huān",
+    "meaning": "riang; senang",
+    "radical": "欠",
+    "radicalName": "menguap / kurang",
+    "strokeCount": 6,
+    "decomposition": "⿰又欠",
+    "unitId": "sifat",
+    "wordIds": [
+      "hsk3-1-225"
+    ]
+  },
+  {
+    "char": "冷",
+    "codepoint": "51b7",
+    "pinyin": "lěng",
+    "meaning": "dingin",
+    "radical": "冫",
+    "radicalName": "es",
+    "strokeCount": 7,
+    "decomposition": "⿰冫令",
+    "unitId": "sifat",
+    "wordIds": [
+      "hsk3-1-109"
+    ]
+  },
+  {
+    "char": "非",
+    "codepoint": "975e",
+    "pinyin": "fēi",
+    "meaning": "bukan; sangat (dalam 非常)",
+    "radical": "非",
+    "radicalName": "bukan",
+    "strokeCount": 8,
+    "decomposition": "⿰？？",
+    "unitId": "sifat",
+    "wordIds": [
+      "hsk3-1-054"
+    ]
+  },
+  {
+    "char": "亮",
+    "codepoint": "4eae",
+    "pinyin": "liàng",
+    "meaning": "terang; bersinar",
+    "radical": "亠",
+    "radicalName": "tutup / atas",
+    "strokeCount": 9,
+    "decomposition": "⿳亠口⿱冖几",
+    "unitId": "sifat",
+    "wordIds": [
+      "hsk3-1-158"
+    ]
+  },
+  {
+    "char": "很",
+    "codepoint": "5f88",
+    "pinyin": "hěn",
+    "meaning": "sangat; penghubung sebelum kata sifat",
+    "radical": "彳",
+    "radicalName": "langkah kaki",
+    "strokeCount": 9,
+    "decomposition": "⿰彳艮",
+    "unitId": "sifat",
+    "wordIds": [
+      "hsk3-1-079"
+    ]
+  },
+  {
+    "char": "样",
+    "codepoint": "6837",
+    "pinyin": "yàng",
+    "meaning": "bentuk; rupa; model",
+    "radical": "木",
+    "radicalName": "pohon / kayu",
+    "strokeCount": 10,
+    "decomposition": "⿰木羊",
+    "unitId": "sifat",
+    "wordIds": [
+      "hsk3-1-277"
+    ]
+  },
+  {
+    "char": "热",
+    "codepoint": "70ed",
+    "pinyin": "rè",
+    "meaning": "panas",
+    "radical": "灬",
+    "radicalName": "api",
+    "strokeCount": 10,
+    "decomposition": "⿱执灬",
+    "unitId": "sifat",
+    "wordIds": [
+      "hsk3-1-169"
+    ]
+  },
+  {
+    "char": "真",
+    "codepoint": "771f",
+    "pinyin": "zhēn",
+    "meaning": "sungguh; benar-benar",
+    "radical": "目",
+    "radicalName": "mata",
+    "strokeCount": 10,
+    "decomposition": "⿱直几",
+    "unitId": "sifat",
+    "wordIds": [
+      "hsk3-1-285"
+    ]
+  },
+  {
+    "char": "常",
+    "codepoint": "5e38",
+    "pinyin": "cháng",
+    "meaning": "sering; biasa; normal",
+    "radical": "巾",
+    "radicalName": "kain / handuk",
+    "strokeCount": 11,
+    "decomposition": "⿱尚巾",
+    "unitId": "sifat",
+    "wordIds": [
+      "hsk3-1-054"
+    ]
+  },
+  {
+    "char": "得",
+    "codepoint": "5f97",
+    "pinyin": "dé",
+    "meaning": "memperoleh; partikel pelengkap",
+    "radical": "彳",
+    "radicalName": "langkah kaki",
+    "strokeCount": 11,
+    "decomposition": "⿰彳⿱旦寸",
+    "unitId": "sifat",
+    "wordIds": [
+      "hsk3-1-096"
+    ]
+  },
+  {
+    "char": "喜",
+    "codepoint": "559c",
+    "pinyin": "xǐ",
+    "meaning": "gembira; suka",
+    "radical": "口",
+    "radicalName": "mulut",
+    "strokeCount": 12,
+    "decomposition": "⿱壴口",
+    "unitId": "sifat",
+    "wordIds": [
+      "hsk3-1-225"
+    ]
+  },
+  {
+    "char": "新",
+    "codepoint": "65b0",
+    "pinyin": "xīn",
+    "meaning": "baru",
+    "radical": "斤",
+    "radicalName": "kapak / kati",
+    "strokeCount": 13,
+    "decomposition": "⿰亲斤",
+    "unitId": "sifat",
+    "wordIds": [
+      "hsk3-1-242"
+    ]
+  },
+  {
+    "char": "漂",
+    "codepoint": "6f02",
+    "pinyin": "piào",
+    "meaning": "mengapung; cantik (dalam 漂亮)",
+    "radical": "氵",
+    "radicalName": "air",
+    "strokeCount": 14,
+    "decomposition": "⿰氵票",
+    "unitId": "sifat",
+    "wordIds": [
+      "hsk3-1-158"
+    ]
+  },
+  {
+    "char": "休",
+    "codepoint": "4f11",
+    "pinyin": "xiū",
+    "meaning": "istirahat; berhenti",
+    "radical": "亻",
+    "radicalName": "orang",
+    "strokeCount": 6,
+    "decomposition": "⿰亻木",
+    "unitId": "kesehatan",
+    "wordIds": [
+      "hsk3-1-246"
+    ]
+  },
+  {
+    "char": "息",
+    "codepoint": "606f",
+    "pinyin": "xī",
+    "meaning": "napas; berhenti; istirahat",
+    "radical": "心",
+    "radicalName": "hati",
+    "strokeCount": 10,
+    "decomposition": "⿱自心",
+    "unitId": "kesehatan",
+    "wordIds": [
+      "hsk3-1-246"
+    ]
+  },
+  {
+    "char": "病",
+    "codepoint": "75c5",
+    "pinyin": "bìng",
+    "meaning": "penyakit; sakit",
+    "radical": "疒",
+    "radicalName": "penyakit",
+    "strokeCount": 10,
+    "decomposition": "⿸疒丙",
+    "unitId": "kesehatan",
+    "wordIds": [
+      "hsk3-1-012",
+      "hsk3-1-100",
+      "hsk3-1-183"
+    ]
+  },
+  {
+    "char": "公",
+    "codepoint": "516c",
+    "pinyin": "gōng",
+    "meaning": "umum; publik",
+    "radical": "八",
+    "radicalName": "delapan / membagi",
+    "strokeCount": 4,
+    "decomposition": "⿱八厶",
+    "unitId": "pekerjaan",
+    "wordIds": [
+      "hsk3-1-063"
+    ]
+  },
+  {
+    "char": "司",
+    "codepoint": "53f8",
+    "pinyin": "sī",
+    "meaning": "mengurus; kantor; perusahaan",
+    "radical": "口",
+    "radicalName": "mulut",
+    "strokeCount": 5,
+    "decomposition": "⿹？口",
+    "unitId": "pekerjaan",
+    "wordIds": [
+      "hsk3-1-063"
+    ]
+  },
+  {
+    "char": "忙",
+    "codepoint": "5fd9",
+    "pinyin": "máng",
+    "meaning": "sibuk",
+    "radical": "忄",
+    "radicalName": "hati",
+    "strokeCount": 6,
+    "decomposition": "⿰忄亡",
+    "unitId": "pekerjaan",
+    "wordIds": [
+      "hsk3-1-118"
+    ]
+  },
+  {
+    "char": "事",
+    "codepoint": "4e8b",
+    "pinyin": "shì",
+    "meaning": "urusan; hal",
+    "radical": "亅",
+    "radicalName": "kait",
+    "strokeCount": 8,
+    "decomposition": "⿻⿳一口彐亅",
+    "unitId": "pekerjaan",
+    "wordIds": [
+      "hsk3-1-121",
+      "hsk3-1-187"
+    ]
+  },
+  {
+    "char": "班",
+    "codepoint": "73ed",
+    "pinyin": "bān",
+    "meaning": "kelas; giliran kerja",
+    "radical": "王",
+    "radicalName": "raja / giok",
+    "strokeCount": 10,
+    "decomposition": "⿲王刂王",
+    "unitId": "pekerjaan",
+    "wordIds": [
+      "hsk3-1-176",
+      "hsk3-1-227"
+    ]
+  },
+  {
+    "char": "了",
+    "codepoint": "4e86",
+    "pinyin": "le",
+    "meaning": "partikel selesai atau perubahan keadaan",
+    "radical": "亅",
+    "radicalName": "kait",
+    "strokeCount": 2,
+    "decomposition": "⿱乛亅",
+    "unitId": "tata-bahasa",
+    "wordIds": [
+      "hsk3-1-108"
+    ]
+  },
+  {
+    "char": "也",
+    "codepoint": "4e5f",
+    "pinyin": "yě",
+    "meaning": "juga",
+    "radical": "乚",
+    "radicalName": "komponen dasar",
+    "strokeCount": 3,
+    "decomposition": "⿻？乚",
+    "unitId": "tata-bahasa",
+    "wordIds": [
+      "hsk3-1-253"
+    ]
+  },
+  {
+    "char": "不",
+    "codepoint": "4e0d",
+    "pinyin": "bù",
+    "meaning": "tidak",
+    "radical": "一",
+    "radicalName": "satu / garis datar",
+    "strokeCount": 4,
+    "decomposition": "⿱一？",
+    "unitId": "tata-bahasa",
+    "wordIds": [
+      "hsk3-1-013",
+      "hsk3-1-014",
+      "hsk3-1-015",
+      "hsk3-1-045"
+    ]
+  },
+  {
+    "char": "以",
+    "codepoint": "4ee5",
+    "pinyin": "yǐ",
+    "meaning": "dengan; menggunakan",
+    "radical": "人",
+    "radicalName": "orang",
+    "strokeCount": 4,
+    "decomposition": "⿰？人",
+    "unitId": "tata-bahasa",
+    "wordIds": [
+      "hsk3-1-102"
+    ]
+  },
+  {
+    "char": "们",
+    "codepoint": "4eec",
+    "pinyin": "men",
+    "meaning": "akhiran jamak untuk orang",
+    "radical": "亻",
+    "radicalName": "orang",
+    "strokeCount": 5,
+    "decomposition": "⿰亻门",
+    "unitId": "tata-bahasa",
+    "wordIds": [
+      "hsk3-1-124",
+      "hsk3-1-148",
+      "hsk3-1-201",
+      "hsk3-1-203",
+      "hsk3-1-205",
+      "hsk3-1-222"
+    ]
+  },
+  {
+    "char": "可",
+    "codepoint": "53ef",
+    "pinyin": "kě",
+    "meaning": "boleh; dapat",
+    "radical": "口",
+    "radicalName": "mulut",
+    "strokeCount": 5,
+    "decomposition": "⿻丁口",
+    "unitId": "tata-bahasa",
+    "wordIds": [
+      "hsk3-1-102"
+    ]
+  },
+  {
+    "char": "对",
+    "codepoint": "5bf9",
+    "pinyin": "duì",
+    "meaning": "benar; terhadap",
+    "radical": "寸",
+    "radicalName": "inci / ukuran",
+    "strokeCount": 5,
+    "decomposition": "⿰又寸",
+    "unitId": "tata-bahasa",
+    "wordIds": [
+      "hsk3-1-044",
+      "hsk3-1-045"
+    ]
+  },
+  {
+    "char": "正",
+    "codepoint": "6b63",
+    "pinyin": "zhèng",
+    "meaning": "lurus; tepat; sedang",
+    "radical": "止",
+    "radicalName": "berhenti / kaki",
+    "strokeCount": 5,
+    "decomposition": "⿱一止",
+    "unitId": "tata-bahasa",
+    "wordIds": [
+      "hsk3-1-286"
+    ]
+  },
+  {
+    "char": "再",
+    "codepoint": "518d",
+    "pinyin": "zài",
+    "meaning": "lagi; kemudian",
+    "radical": "冂",
+    "radicalName": "batas luas",
+    "strokeCount": 6,
+    "decomposition": "⿱一冉",
+    "unitId": "tata-bahasa",
+    "wordIds": [
+      "hsk3-1-270",
+      "hsk3-1-271"
+    ]
+  },
+  {
+    "char": "吗",
+    "codepoint": "5417",
+    "pinyin": "ma",
+    "meaning": "partikel pertanyaan ya atau tidak",
+    "radical": "口",
+    "radicalName": "mulut",
+    "strokeCount": 6,
+    "decomposition": "⿰口马",
+    "unitId": "tata-bahasa",
+    "wordIds": [
+      "hsk3-1-115"
+    ]
+  },
+  {
+    "char": "在",
+    "codepoint": "5728",
+    "pinyin": "zài",
+    "meaning": "berada di; sedang",
+    "radical": "土",
+    "radicalName": "tanah",
+    "strokeCount": 6,
+    "decomposition": "⿸才土",
+    "unitId": "tata-bahasa",
+    "wordIds": [
+      "hsk3-1-232",
+      "hsk3-1-272",
+      "hsk3-1-286"
+    ]
+  },
+  {
+    "char": "有",
+    "codepoint": "6709",
+    "pinyin": "yǒu",
+    "meaning": "punya; ada",
+    "radical": "月",
+    "radicalName": "bulan / daging",
+    "strokeCount": 6,
+    "decomposition": "⿸？月",
+    "unitId": "tata-bahasa",
+    "wordIds": [
+      "hsk3-1-122",
+      "hsk3-1-263",
+      "hsk3-1-264",
+      "hsk3-1-265",
+      "hsk3-1-266"
+    ]
+  },
+  {
+    "char": "那",
+    "codepoint": "90a3",
+    "pinyin": "nà",
+    "meaning": "itu",
+    "radical": "阝",
+    "radicalName": "bukit / kota",
+    "strokeCount": 6,
+    "decomposition": "⿰⿹？？阝",
+    "unitId": "tata-bahasa",
+    "wordIds": [
+      "hsk3-1-136",
+      "hsk3-1-137",
+      "hsk3-1-138",
+      "hsk3-1-139",
+      "hsk3-1-140",
+      "hsk3-1-141"
+    ]
+  },
+  {
+    "char": "吧",
+    "codepoint": "5427",
+    "pinyin": "ba",
+    "meaning": "partikel ajakan atau saran",
+    "radical": "口",
+    "radicalName": "mulut",
+    "strokeCount": 7,
+    "decomposition": "⿰口巴",
+    "unitId": "tata-bahasa",
+    "wordIds": [
+      "hsk3-1-004"
+    ]
+  },
+  {
+    "char": "还",
+    "codepoint": "8fd8",
+    "pinyin": "hái",
+    "meaning": "masih; juga",
+    "radical": "辶",
+    "radicalName": "berjalan / perjalanan",
+    "strokeCount": 7,
+    "decomposition": "⿺辶不",
+    "unitId": "tata-bahasa",
+    "wordIds": [
+      "hsk3-1-067"
+    ]
+  },
+  {
+    "char": "这",
+    "codepoint": "8fd9",
+    "pinyin": "zhè",
+    "meaning": "ini",
+    "radical": "辶",
+    "radicalName": "berjalan / perjalanan",
+    "strokeCount": 7,
+    "decomposition": "⿺辶文",
+    "unitId": "tata-bahasa",
+    "wordIds": [
+      "hsk3-1-279",
+      "hsk3-1-280",
+      "hsk3-1-281",
+      "hsk3-1-282",
+      "hsk3-1-283",
+      "hsk3-1-284"
+    ]
+  },
+  {
+    "char": "呢",
+    "codepoint": "5462",
+    "pinyin": "ne",
+    "meaning": "partikel pertanyaan balik atau topik",
+    "radical": "口",
+    "radicalName": "mulut",
+    "strokeCount": 8,
+    "decomposition": "⿰口尼",
+    "unitId": "tata-bahasa",
+    "wordIds": [
+      "hsk3-1-144"
+    ]
+  },
+  {
+    "char": "和",
+    "codepoint": "548c",
+    "pinyin": "hé",
+    "meaning": "dan; bersama",
+    "radical": "口",
+    "radicalName": "mulut",
+    "strokeCount": 8,
+    "decomposition": "⿰禾口",
+    "unitId": "tata-bahasa",
+    "wordIds": [
+      "hsk3-1-078"
+    ]
+  },
+  {
+    "char": "的",
+    "codepoint": "7684",
+    "pinyin": "de",
+    "meaning": "partikel kepemilikan atau pewatas",
+    "radical": "白",
+    "radicalName": "putih",
+    "strokeCount": 8,
+    "decomposition": "⿰白勺",
+    "unitId": "tata-bahasa",
+    "wordIds": [
+      "hsk3-1-030",
+      "hsk3-1-264"
+    ]
+  },
+  {
+    "char": "是",
+    "codepoint": "662f",
+    "pinyin": "shì",
+    "meaning": "adalah",
+    "radical": "日",
+    "radicalName": "matahari / hari",
+    "strokeCount": 9,
+    "decomposition": "⿱日疋",
+    "unitId": "tata-bahasa",
+    "wordIds": [
+      "hsk3-1-188"
+    ]
+  },
+  {
+    "char": "给",
+    "codepoint": "7ed9",
+    "pinyin": "gěi",
+    "meaning": "memberi; untuk",
+    "radical": "纟",
+    "radicalName": "benang sutra",
+    "strokeCount": 9,
+    "decomposition": "⿰纟合",
+    "unitId": "tata-bahasa",
+    "wordIds": [
+      "hsk3-1-061"
+    ]
+  },
+  {
+    "char": "要",
+    "codepoint": "8981",
+    "pinyin": "yào",
+    "meaning": "mau; perlu; akan",
+    "radical": "覀",
+    "radicalName": "komponen dasar",
+    "strokeCount": 9,
+    "decomposition": "⿱覀女",
+    "unitId": "tata-bahasa",
+    "wordIds": [
+      "hsk3-1-015",
+      "hsk3-1-252"
+    ]
+  },
+  {
+    "char": "都",
+    "codepoint": "90fd",
+    "pinyin": "dōu",
+    "meaning": "semua; semuanya",
+    "radical": "阝",
+    "radicalName": "bukit / kota",
+    "strokeCount": 10,
+    "decomposition": "⿰者阝",
+    "unitId": "tata-bahasa",
+    "wordIds": [
+      "hsk3-1-041"
+    ]
+  }
+]

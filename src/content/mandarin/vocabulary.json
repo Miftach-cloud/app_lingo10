@@ -11,7 +11,8 @@
       "hanzi": "我爱妈妈。",
       "pinyin": "Wǒ ài māma.",
       "meaning": "Aku menyayangi ibu."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-002",
@@ -25,7 +26,8 @@
       "hanzi": "我有八本书。",
       "pinyin": "Wǒ yǒu bā běn shū.",
       "meaning": "Aku punya delapan buku."
-    }
+    },
+    "pos": "Angka"
   },
   {
     "id": "hsk3-1-003",
@@ -39,7 +41,8 @@
       "hanzi": "爸爸在家。",
       "pinyin": "Bàba zài jiā.",
       "meaning": "Ayah ada di rumah."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-004",
@@ -53,7 +56,8 @@
       "hanzi": "我们回家吧。",
       "pinyin": "Wǒmen huí jiā ba.",
       "meaning": "Ayo kita pulang."
-    }
+    },
+    "pos": "Partikel"
   },
   {
     "id": "hsk3-1-005",
@@ -67,7 +71,8 @@
       "hanzi": "我白天工作。",
       "pinyin": "Wǒ báitiān gōngzuò.",
       "meaning": "Aku bekerja pada siang hari."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-006",
@@ -81,7 +86,8 @@
       "hanzi": "这件衣服一百元。",
       "pinyin": "Zhè jiàn yīfu yì bǎi yuán.",
       "meaning": "Pakaian ini seratus yuan."
-    }
+    },
+    "pos": "Angka"
   },
   {
     "id": "hsk3-1-007",
@@ -95,7 +101,8 @@
       "hanzi": "现在三点半。",
       "pinyin": "Xiànzài sān diǎn bàn.",
       "meaning": "Sekarang pukul setengah empat."
-    }
+    },
+    "pos": "Angka · Kata keterangan"
   },
   {
     "id": "hsk3-1-008",
@@ -109,7 +116,8 @@
       "hanzi": "早饭我吃包子。",
       "pinyin": "Zǎofàn wǒ chī bāozi.",
       "meaning": "Aku makan bakpao untuk sarapan."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-009",
@@ -123,7 +131,8 @@
       "hanzi": "杯子里有水。",
       "pinyin": "Bēizi lǐ yǒu shuǐ.",
       "meaning": "Ada air di dalam gelas."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-010",
@@ -137,7 +146,8 @@
       "hanzi": "这是一本书。",
       "pinyin": "Zhè shì yì běn shū.",
       "meaning": "Ini sebuah buku."
-    }
+    },
+    "pos": "Kata penggolong"
   },
   {
     "id": "hsk3-1-011",
@@ -151,7 +161,8 @@
       "hanzi": "你在哪边？",
       "pinyin": "Nǐ zài nǎ biān?",
       "meaning": "Kamu ada di sisi mana?"
-    }
+    },
+    "pos": "Kata benda · Akhiran"
   },
   {
     "id": "hsk3-1-012",
@@ -165,7 +176,8 @@
       "hanzi": "他的病好了。",
       "pinyin": "Tā de bìng hǎo le.",
       "meaning": "Dia sudah sembuh dari sakitnya."
-    }
+    },
+    "pos": "Kata benda · Kata kerja"
   },
   {
     "id": "hsk3-1-013",
@@ -179,7 +191,8 @@
       "hanzi": "我不喝茶。",
       "pinyin": "Wǒ bù hē chá.",
       "meaning": "Aku tidak minum teh."
-    }
+    },
+    "pos": "Kata keterangan"
   },
   {
     "id": "hsk3-1-014",
@@ -193,7 +206,8 @@
       "hanzi": "不客气，再见！",
       "pinyin": "Bú kèqi, zàijiàn!",
       "meaning": "Sama-sama, sampai jumpa!"
-    }
+    },
+    "pos": "Ungkapan"
   },
   {
     "id": "hsk3-1-015",
@@ -207,7 +221,8 @@
       "hanzi": "不要在这里吃饭。",
       "pinyin": "Bú yào zài zhèlǐ chī fàn.",
       "meaning": "Jangan makan di sini."
-    }
+    },
+    "pos": "Kata keterangan"
   },
   {
     "id": "hsk3-1-016",
@@ -221,7 +236,8 @@
       "hanzi": "这个菜很好。",
       "pinyin": "Zhège cài hěn hǎo.",
       "meaning": "Masakan ini enak."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-017",
@@ -235,7 +251,8 @@
       "hanzi": "请喝茶。",
       "pinyin": "Qǐng hē chá.",
       "meaning": "Silakan minum teh."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-018",
@@ -249,7 +266,8 @@
       "hanzi": "她喜欢唱歌。",
       "pinyin": "Tā xǐhuan chàng gē.",
       "meaning": "Dia suka menyanyi."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-019",
@@ -263,7 +281,8 @@
       "hanzi": "我去超市买牛奶。",
       "pinyin": "Wǒ qù chāoshì mǎi niúnǎi.",
       "meaning": "Aku pergi ke supermarket membeli susu."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-020",
@@ -277,7 +296,8 @@
       "hanzi": "这是我的车。",
       "pinyin": "Zhè shì wǒ de chē.",
       "meaning": "Ini mobilku."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-021",
@@ -291,7 +311,8 @@
       "hanzi": "我吃米饭。",
       "pinyin": "Wǒ chī mǐfàn.",
       "meaning": "Aku makan nasi."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-022",
@@ -305,7 +326,8 @@
       "hanzi": "我们坐出租车去。",
       "pinyin": "Wǒmen zuò chūzūchē qù.",
       "meaning": "Kami pergi naik taksi."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-023",
@@ -319,7 +341,8 @@
       "hanzi": "她穿新衣服。",
       "pinyin": "Tā chuān xīn yīfu.",
       "meaning": "Dia memakai pakaian baru."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-024",
@@ -333,7 +356,8 @@
       "hanzi": "我给妈妈打电话。",
       "pinyin": "Wǒ gěi māma dǎ diànhuà.",
       "meaning": "Aku menelepon ibu."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-025",
@@ -347,7 +371,8 @@
       "hanzi": "这个学校很大。",
       "pinyin": "Zhège xuéxiào hěn dà.",
       "meaning": "Sekolah ini besar."
-    }
+    },
+    "pos": "Kata sifat"
   },
   {
     "id": "hsk3-1-026",
@@ -361,7 +386,8 @@
       "hanzi": "大家好！",
       "pinyin": "Dàjiā hǎo!",
       "meaning": "Halo semuanya!"
-    }
+    },
+    "pos": "Kata ganti"
   },
   {
     "id": "hsk3-1-027",
@@ -375,7 +401,8 @@
       "hanzi": "我在大学学习。",
       "pinyin": "Wǒ zài dàxué xuéxí.",
       "meaning": "Aku belajar di universitas."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-028",
@@ -389,7 +416,8 @@
       "hanzi": "我姐姐是大学生。",
       "pinyin": "Wǒ jiějie shì dàxuéshēng.",
       "meaning": "Kakak perempuanku mahasiswa."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-029",
@@ -403,7 +431,8 @@
       "hanzi": "我八点到学校。",
       "pinyin": "Wǒ bā diǎn dào xuéxiào.",
       "meaning": "Aku tiba di sekolah pukul delapan."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-030",
@@ -417,7 +446,8 @@
       "hanzi": "这是我的书。",
       "pinyin": "Zhè shì wǒ de shū.",
       "meaning": "Ini bukuku."
-    }
+    },
+    "pos": "Partikel"
   },
   {
     "id": "hsk3-1-031",
@@ -431,7 +461,8 @@
       "hanzi": "我弟弟五岁。",
       "pinyin": "Wǒ dìdi wǔ suì.",
       "meaning": "Adik laki-lakiku berumur lima tahun."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-032",
@@ -445,7 +476,8 @@
       "hanzi": "这是第一课。",
       "pinyin": "Zhè shì dì yī kè.",
       "meaning": "Ini pelajaran pertama."
-    }
+    },
+    "pos": "Awalan"
   },
   {
     "id": "hsk3-1-033",
@@ -459,7 +491,8 @@
       "hanzi": "现在三点。",
       "pinyin": "Xiànzài sān diǎn.",
       "meaning": "Sekarang pukul tiga."
-    }
+    },
+    "pos": "Kata penggolong · Kata benda"
   },
   {
     "id": "hsk3-1-034",
@@ -473,7 +506,8 @@
       "hanzi": "这是我的电话。",
       "pinyin": "Zhè shì wǒ de diànhuà.",
       "meaning": "Ini teleponku."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-035",
@@ -487,7 +521,8 @@
       "hanzi": "我的电脑在桌子上。",
       "pinyin": "Wǒ de diànnǎo zài zhuōzi shàng.",
       "meaning": "Komputerku ada di atas meja."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-036",
@@ -501,7 +536,8 @@
       "hanzi": "爸爸在看电视。",
       "pinyin": "Bàba zài kàn diànshì.",
       "meaning": "Ayah sedang menonton televisi."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-037",
@@ -515,7 +551,8 @@
       "hanzi": "我喜欢这个电影。",
       "pinyin": "Wǒ xǐhuan zhège diànyǐng.",
       "meaning": "Aku suka film ini."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-038",
@@ -529,7 +566,8 @@
       "hanzi": "电影院在那边。",
       "pinyin": "Diànyǐngyuàn zài nàbiān.",
       "meaning": "Bioskop ada di sebelah sana."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-039",
@@ -543,7 +581,8 @@
       "hanzi": "这家店很小。",
       "pinyin": "Zhè jiā diàn hěn xiǎo.",
       "meaning": "Toko ini kecil."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-040",
@@ -557,7 +596,8 @@
       "hanzi": "这些东西多少钱？",
       "pinyin": "Zhèxiē dōngxi duōshao qián?",
       "meaning": "Berapa harga barang-barang ini?"
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-041",
@@ -571,7 +611,8 @@
       "hanzi": "我们都是学生。",
       "pinyin": "Wǒmen dōu shì xuésheng.",
       "meaning": "Kami semua adalah pelajar."
-    }
+    },
+    "pos": "Kata keterangan"
   },
   {
     "id": "hsk3-1-042",
@@ -585,7 +626,8 @@
       "hanzi": "我读这本书。",
       "pinyin": "Wǒ dú zhè běn shū.",
       "meaning": "Aku membaca buku ini."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-043",
@@ -599,7 +641,8 @@
       "hanzi": "我喜欢在家读书。",
       "pinyin": "Wǒ xǐhuan zài jiā dúshū.",
       "meaning": "Aku suka membaca buku di rumah."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-044",
@@ -613,7 +656,8 @@
       "hanzi": "对，我是老师。",
       "pinyin": "Duì, wǒ shì lǎoshī.",
       "meaning": "Benar, aku seorang guru."
-    }
+    },
+    "pos": "Kata sifat · Kata depan"
   },
   {
     "id": "hsk3-1-045",
@@ -627,7 +671,8 @@
       "hanzi": "对不起，我不认识你。",
       "pinyin": "Duìbuqǐ, wǒ bú rènshi nǐ.",
       "meaning": "Maaf, aku tidak mengenalmu."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-046",
@@ -641,7 +686,8 @@
       "hanzi": "这里人很多。",
       "pinyin": "Zhèlǐ rén hěn duō.",
       "meaning": "Ada banyak orang di sini."
-    }
+    },
+    "pos": "Kata sifat · Kata kerja"
   },
   {
     "id": "hsk3-1-047",
@@ -655,7 +701,8 @@
       "hanzi": "这个杯子多少钱？",
       "pinyin": "Zhège bēizi duōshao qián?",
       "meaning": "Berapa harga gelas ini?"
-    }
+    },
+    "pos": "Kata ganti"
   },
   {
     "id": "hsk3-1-048",
@@ -669,7 +716,8 @@
       "hanzi": "我儿子三岁。",
       "pinyin": "Wǒ érzi sān suì.",
       "meaning": "Anak laki-lakiku berumur tiga tahun."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-049",
@@ -683,7 +731,8 @@
       "hanzi": "今天二月一号。",
       "pinyin": "Jīntiān èr yuè yī hào.",
       "meaning": "Hari ini tanggal satu Februari."
-    }
+    },
+    "pos": "Angka"
   },
   {
     "id": "hsk3-1-050",
@@ -697,7 +746,8 @@
       "hanzi": "我在家吃饭。",
       "pinyin": "Wǒ zài jiā chī fàn.",
       "meaning": "Aku makan di rumah."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-051",
@@ -711,7 +761,8 @@
       "hanzi": "我们去饭店吃饭。",
       "pinyin": "Wǒmen qù fàndiàn chī fàn.",
       "meaning": "Kami pergi makan di restoran."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-052",
@@ -725,7 +776,8 @@
       "hanzi": "我的房间很大。",
       "pinyin": "Wǒ de fángjiān hěn dà.",
       "meaning": "Kamarku besar."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-053",
@@ -739,7 +791,8 @@
       "hanzi": "他坐飞机来北京。",
       "pinyin": "Tā zuò fēijī lái Běijīng.",
       "meaning": "Dia datang ke Beijing naik pesawat."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-054",
@@ -753,7 +806,8 @@
       "hanzi": "我非常喜欢中文。",
       "pinyin": "Wǒ fēicháng xǐhuan Zhōngwén.",
       "meaning": "Aku sangat menyukai bahasa Mandarin."
-    }
+    },
+    "pos": "Kata keterangan"
   },
   {
     "id": "hsk3-1-055",
@@ -767,7 +821,8 @@
       "hanzi": "现在九点十分。",
       "pinyin": "Xiànzài jiǔ diǎn shí fēn.",
       "meaning": "Sekarang pukul sembilan lewat sepuluh menit."
-    }
+    },
+    "pos": "Kata penggolong · Kata kerja"
   },
   {
     "id": "hsk3-1-056",
@@ -781,7 +836,8 @@
       "hanzi": "请等三分钟。",
       "pinyin": "Qǐng děng sān fēnzhōng.",
       "meaning": "Tolong tunggu tiga menit."
-    }
+    },
+    "pos": "Kata penggolong"
   },
   {
     "id": "hsk3-1-057",
@@ -795,7 +851,8 @@
       "hanzi": "认识你很高兴。",
       "pinyin": "Rènshi nǐ hěn gāoxìng.",
       "meaning": "Senang berkenalan denganmu."
-    }
+    },
+    "pos": "Kata sifat"
   },
   {
     "id": "hsk3-1-058",
@@ -809,7 +866,8 @@
       "hanzi": "哥哥在公司工作。",
       "pinyin": "Gēge zài gōngsī gōngzuò.",
       "meaning": "Kakak laki-laki bekerja di perusahaan."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-059",
@@ -823,7 +881,8 @@
       "hanzi": "这首歌很好听。",
       "pinyin": "Zhè shǒu gē hěn hǎotīng.",
       "meaning": "Lagu ini enak didengar."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-060",
@@ -837,7 +896,8 @@
       "hanzi": "我有一个朋友。",
       "pinyin": "Wǒ yǒu yí ge péngyou.",
       "meaning": "Aku punya seorang teman."
-    }
+    },
+    "pos": "Kata penggolong"
   },
   {
     "id": "hsk3-1-061",
@@ -851,7 +911,8 @@
       "hanzi": "我给你一本书。",
       "pinyin": "Wǒ gěi nǐ yì běn shū.",
       "meaning": "Aku memberimu sebuah buku."
-    }
+    },
+    "pos": "Kata kerja · Kata depan"
   },
   {
     "id": "hsk3-1-062",
@@ -865,7 +926,8 @@
       "hanzi": "她在医院工作。",
       "pinyin": "Tā zài yīyuàn gōngzuò.",
       "meaning": "Dia bekerja di rumah sakit."
-    }
+    },
+    "pos": "Kata kerja · Kata benda"
   },
   {
     "id": "hsk3-1-063",
@@ -879,7 +941,8 @@
       "hanzi": "我们公司在这里。",
       "pinyin": "Wǒmen gōngsī zài zhèlǐ.",
       "meaning": "Perusahaan kami ada di sini."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-064",
@@ -893,7 +956,8 @@
       "hanzi": "我家的狗很小。",
       "pinyin": "Wǒ jiā de gǒu hěn xiǎo.",
       "meaning": "Anjing keluargaku kecil."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-065",
@@ -907,7 +971,8 @@
       "hanzi": "这个手机很贵。",
       "pinyin": "Zhège shǒujī hěn guì.",
       "meaning": "Ponsel ini mahal."
-    }
+    },
+    "pos": "Kata sifat"
   },
   {
     "id": "hsk3-1-066",
@@ -921,7 +986,8 @@
       "hanzi": "你是哪国人？",
       "pinyin": "Nǐ shì nǎ guó rén?",
       "meaning": "Kamu berasal dari negara mana?"
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-067",
@@ -935,7 +1001,8 @@
       "hanzi": "我还想喝水。",
       "pinyin": "Wǒ hái xiǎng hē shuǐ.",
       "meaning": "Aku masih ingin minum air."
-    }
+    },
+    "pos": "Kata keterangan"
   },
   {
     "id": "hsk3-1-068",
@@ -949,7 +1016,8 @@
       "hanzi": "这个孩子很高兴。",
       "pinyin": "Zhège háizi hěn gāoxìng.",
       "meaning": "Anak ini senang."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-069",
@@ -963,7 +1031,8 @@
       "hanzi": "我学习汉语。",
       "pinyin": "Wǒ xuéxí Hànyǔ.",
       "meaning": "Aku belajar bahasa Mandarin."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-070",
@@ -977,7 +1046,8 @@
       "hanzi": "我会写汉字。",
       "pinyin": "Wǒ huì xiě Hànzì.",
       "meaning": "Aku bisa menulis aksara Han."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-071",
@@ -991,7 +1061,8 @@
       "hanzi": "老师好！",
       "pinyin": "Lǎoshī hǎo!",
       "meaning": "Halo, Guru!"
-    }
+    },
+    "pos": "Kata sifat · Kata keterangan"
   },
   {
     "id": "hsk3-1-072",
@@ -1005,7 +1076,8 @@
       "hanzi": "这些饺子很好吃。",
       "pinyin": "Zhèxiē jiǎozi hěn hǎochī.",
       "meaning": "Pangsit-pangsit ini enak."
-    }
+    },
+    "pos": "Kata sifat"
   },
   {
     "id": "hsk3-1-073",
@@ -1019,7 +1091,8 @@
       "hanzi": "这部电影很好看。",
       "pinyin": "Zhè bù diànyǐng hěn hǎokàn.",
       "meaning": "Film ini menarik."
-    }
+    },
+    "pos": "Kata sifat"
   },
   {
     "id": "hsk3-1-074",
@@ -1033,7 +1106,8 @@
       "hanzi": "这首歌很好听。",
       "pinyin": "Zhè shǒu gē hěn hǎotīng.",
       "meaning": "Lagu ini enak didengar."
-    }
+    },
+    "pos": "Kata sifat"
   },
   {
     "id": "hsk3-1-075",
@@ -1047,7 +1121,8 @@
       "hanzi": "这个游戏很好玩儿。",
       "pinyin": "Zhège yóuxì hěn hǎowánr.",
       "meaning": "Permainan ini seru."
-    }
+    },
+    "pos": "Kata sifat"
   },
   {
     "id": "hsk3-1-076",
@@ -1061,7 +1136,8 @@
       "hanzi": "今天十号。",
       "pinyin": "Jīntiān shí hào.",
       "meaning": "Hari ini tanggal sepuluh."
-    }
+    },
+    "pos": "Kata benda · Kata penggolong"
   },
   {
     "id": "hsk3-1-077",
@@ -1075,7 +1151,8 @@
       "hanzi": "你喝水吗？",
       "pinyin": "Nǐ hē shuǐ ma?",
       "meaning": "Apakah kamu minum air?"
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-078",
@@ -1089,7 +1166,8 @@
       "hanzi": "我和他是同学。",
       "pinyin": "Wǒ hé tā shì tóngxué.",
       "meaning": "Aku dan dia teman sekelas."
-    }
+    },
+    "pos": "Kata depan · Kata hubung"
   },
   {
     "id": "hsk3-1-079",
@@ -1103,7 +1181,8 @@
       "hanzi": "她很高兴。",
       "pinyin": "Tā hěn gāoxìng.",
       "meaning": "Dia senang."
-    }
+    },
+    "pos": "Kata keterangan"
   },
   {
     "id": "hsk3-1-080",
@@ -1117,7 +1196,8 @@
       "hanzi": "下课后我回家。",
       "pinyin": "Xià kè hòu wǒ huí jiā.",
       "meaning": "Setelah kelas selesai aku pulang."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-081",
@@ -1131,7 +1211,8 @@
       "hanzi": "我下午回家。",
       "pinyin": "Wǒ xiàwǔ huí jiā.",
       "meaning": "Aku pulang sore hari."
-    }
+    },
+    "pos": "Kata kerja · Kata penggolong"
   },
   {
     "id": "hsk3-1-082",
@@ -1145,7 +1226,8 @@
       "hanzi": "我会说汉语。",
       "pinyin": "Wǒ huì shuō Hànyǔ.",
       "meaning": "Aku bisa berbicara Mandarin."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-083",
@@ -1159,7 +1241,8 @@
       "hanzi": "我们坐火车去。",
       "pinyin": "Wǒmen zuò huǒchē qù.",
       "meaning": "Kami pergi naik kereta api."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-084",
@@ -1173,7 +1256,8 @@
       "hanzi": "我早上吃两个鸡蛋。",
       "pinyin": "Wǒ zǎoshang chī liǎng ge jīdàn.",
       "meaning": "Aku makan dua telur pada pagi hari."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-085",
@@ -1187,7 +1271,8 @@
       "hanzi": "你有几本书？",
       "pinyin": "Nǐ yǒu jǐ běn shū?",
       "meaning": "Kamu punya berapa buku?"
-    }
+    },
+    "pos": "Kata ganti · Angka"
   },
   {
     "id": "hsk3-1-086",
@@ -1201,7 +1286,8 @@
       "hanzi": "我家有三个人。",
       "pinyin": "Wǒ jiā yǒu sān ge rén.",
       "meaning": "Keluargaku terdiri dari tiga orang."
-    }
+    },
+    "pos": "Kata benda · Kata penggolong"
   },
   {
     "id": "hsk3-1-087",
@@ -1215,7 +1301,8 @@
       "hanzi": "我的家人都在这里。",
       "pinyin": "Wǒ de jiārén dōu zài zhèlǐ.",
       "meaning": "Semua anggota keluargaku ada di sini."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-088",
@@ -1229,7 +1316,8 @@
       "hanzi": "明天见！",
       "pinyin": "Míngtiān jiàn!",
       "meaning": "Sampai bertemu besok!"
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-089",
@@ -1243,7 +1331,8 @@
       "hanzi": "我买两件衣服。",
       "pinyin": "Wǒ mǎi liǎng jiàn yīfu.",
       "meaning": "Aku membeli dua potong pakaian."
-    }
+    },
+    "pos": "Kata penggolong"
   },
   {
     "id": "hsk3-1-090",
@@ -1257,7 +1346,8 @@
       "hanzi": "你喜欢吃饺子吗？",
       "pinyin": "Nǐ xǐhuan chī jiǎozi ma?",
       "meaning": "Apakah kamu suka makan pangsit?"
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-091",
@@ -1271,7 +1361,8 @@
       "hanzi": "你叫什么名字？",
       "pinyin": "Nǐ jiào shénme míngzi?",
       "meaning": "Siapa namamu?"
-    }
+    },
+    "pos": "Kata kerja · Kata depan"
   },
   {
     "id": "hsk3-1-092",
@@ -1285,7 +1376,8 @@
       "hanzi": "我姐姐会开车。",
       "pinyin": "Wǒ jiějie huì kāichē.",
       "meaning": "Kakak perempuanku bisa mengemudi."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-093",
@@ -1299,7 +1391,8 @@
       "hanzi": "我今年十八岁。",
       "pinyin": "Wǒ jīnnián shíbā suì.",
       "meaning": "Tahun ini umurku delapan belas."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-094",
@@ -1313,7 +1406,8 @@
       "hanzi": "今天我不去学校。",
       "pinyin": "Jīntiān wǒ bú qù xuéxiào.",
       "meaning": "Hari ini aku tidak pergi ke sekolah."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-095",
@@ -1327,7 +1421,8 @@
       "hanzi": "现在九点。",
       "pinyin": "Xiànzài jiǔ diǎn.",
       "meaning": "Sekarang pukul sembilan."
-    }
+    },
+    "pos": "Angka"
   },
   {
     "id": "hsk3-1-096",
@@ -1341,7 +1436,8 @@
       "hanzi": "我觉得这本书很好。",
       "pinyin": "Wǒ juéde zhè běn shū hěn hǎo.",
       "meaning": "Menurutku buku ini bagus."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-097",
@@ -1355,7 +1451,8 @@
       "hanzi": "他会开车。",
       "pinyin": "Tā huì kāi chē.",
       "meaning": "Dia bisa mengemudikan mobil."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-098",
@@ -1369,7 +1466,8 @@
       "hanzi": "爸爸开车去上班。",
       "pinyin": "Bàba kāichē qù shàngbān.",
       "meaning": "Ayah mengemudi ke tempat kerja."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-099",
@@ -1383,7 +1481,8 @@
       "hanzi": "我看这本书。",
       "pinyin": "Wǒ kàn zhè běn shū.",
       "meaning": "Aku membaca buku ini."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-100",
@@ -1397,7 +1496,8 @@
       "hanzi": "我去医院看病。",
       "pinyin": "Wǒ qù yīyuàn kànbìng.",
       "meaning": "Aku pergi berobat ke rumah sakit."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-101",
@@ -1411,7 +1511,8 @@
       "hanzi": "我看见老师了。",
       "pinyin": "Wǒ kànjiàn lǎoshī le.",
       "meaning": "Aku melihat guru."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-102",
@@ -1425,7 +1526,8 @@
       "hanzi": "我可以进来吗？",
       "pinyin": "Wǒ kěyǐ jìn lái ma?",
       "meaning": "Bolehkah aku masuk?"
-    }
+    },
+    "pos": "Kata kerja · Kata sifat"
   },
   {
     "id": "hsk3-1-103",
@@ -1439,7 +1541,8 @@
       "hanzi": "今天有汉语课。",
       "pinyin": "Jīntiān yǒu Hànyǔ kè.",
       "meaning": "Hari ini ada pelajaran Mandarin."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-104",
@@ -1453,7 +1556,8 @@
       "hanzi": "我家有四口人。",
       "pinyin": "Wǒ jiā yǒu sì kǒu rén.",
       "meaning": "Keluargaku terdiri dari empat orang."
-    }
+    },
+    "pos": "Kata benda · Kata penggolong"
   },
   {
     "id": "hsk3-1-105",
@@ -1467,7 +1571,8 @@
       "hanzi": "这个苹果三块钱。",
       "pinyin": "Zhège píngguǒ sān kuài qián.",
       "meaning": "Apel ini harganya tiga yuan."
-    }
+    },
+    "pos": "Kata penggolong"
   },
   {
     "id": "hsk3-1-106",
@@ -1481,7 +1586,8 @@
       "hanzi": "请来我家。",
       "pinyin": "Qǐng lái wǒ jiā.",
       "meaning": "Silakan datang ke rumahku."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-107",
@@ -1495,7 +1601,8 @@
       "hanzi": "她是我的老师。",
       "pinyin": "Tā shì wǒ de lǎoshī.",
       "meaning": "Dia guruku."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-108",
@@ -1509,7 +1616,8 @@
       "hanzi": "我买了三个苹果。",
       "pinyin": "Wǒ mǎi le sān ge píngguǒ.",
       "meaning": "Aku sudah membeli tiga apel."
-    }
+    },
+    "pos": "Partikel"
   },
   {
     "id": "hsk3-1-109",
@@ -1523,7 +1631,8 @@
       "hanzi": "今天很冷。",
       "pinyin": "Jīntiān hěn lěng.",
       "meaning": "Hari ini dingin."
-    }
+    },
+    "pos": "Kata sifat"
   },
   {
     "id": "hsk3-1-110",
@@ -1537,7 +1646,8 @@
       "hanzi": "猫在家里。",
       "pinyin": "Māo zài jiā lǐ.",
       "meaning": "Kucing ada di dalam rumah."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-111",
@@ -1551,7 +1661,8 @@
       "hanzi": "我有两个姐姐。",
       "pinyin": "Wǒ yǒu liǎng ge jiějie.",
       "meaning": "Aku punya dua kakak perempuan."
-    }
+    },
+    "pos": "Angka"
   },
   {
     "id": "hsk3-1-112",
@@ -1565,7 +1676,8 @@
       "hanzi": "这个号码里有零。",
       "pinyin": "Zhège hàomǎ lǐ yǒu líng.",
       "meaning": "Nomor ini mengandung angka nol."
-    }
+    },
+    "pos": "Angka"
   },
   {
     "id": "hsk3-1-113",
@@ -1579,7 +1691,8 @@
       "hanzi": "我有六个杯子。",
       "pinyin": "Wǒ yǒu liù ge bēizi.",
       "meaning": "Aku punya enam gelas."
-    }
+    },
+    "pos": "Angka"
   },
   {
     "id": "hsk3-1-114",
@@ -1593,7 +1706,8 @@
       "hanzi": "妈妈喜欢喝茶。",
       "pinyin": "Māma xǐhuan hē chá.",
       "meaning": "Ibu suka minum teh."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-115",
@@ -1607,7 +1721,8 @@
       "hanzi": "你是学生吗？",
       "pinyin": "Nǐ shì xuésheng ma?",
       "meaning": "Apakah kamu pelajar?"
-    }
+    },
+    "pos": "Partikel"
   },
   {
     "id": "hsk3-1-116",
@@ -1621,7 +1736,8 @@
       "hanzi": "我想买衣服。",
       "pinyin": "Wǒ xiǎng mǎi yīfu.",
       "meaning": "Aku ingin membeli pakaian."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-117",
@@ -1635,7 +1751,8 @@
       "hanzi": "这家店卖水果。",
       "pinyin": "Zhè jiā diàn mài shuǐguǒ.",
       "meaning": "Toko ini menjual buah."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-118",
@@ -1649,7 +1766,8 @@
       "hanzi": "你今天忙吗？",
       "pinyin": "Nǐ jīntiān máng ma?",
       "meaning": "Apakah kamu sibuk hari ini?"
-    }
+    },
+    "pos": "Kata sifat · Kata kerja"
   },
   {
     "id": "hsk3-1-119",
@@ -1663,7 +1781,8 @@
       "hanzi": "那是我的猫。",
       "pinyin": "Nà shì wǒ de māo.",
       "meaning": "Itu kucingku."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-120",
@@ -1677,7 +1796,8 @@
       "hanzi": "没关系，请坐。",
       "pinyin": "Méi guānxi, qǐng zuò.",
       "meaning": "Tidak apa-apa, silakan duduk."
-    }
+    },
+    "pos": "Ungkapan"
   },
   {
     "id": "hsk3-1-121",
@@ -1691,7 +1811,8 @@
       "hanzi": "没事，谢谢你。",
       "pinyin": "Méi shì, xièxie nǐ.",
       "meaning": "Tidak apa-apa, terima kasih."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-122",
@@ -1705,7 +1826,8 @@
       "hanzi": "我没有电脑。",
       "pinyin": "Wǒ méiyǒu diànnǎo.",
       "meaning": "Aku tidak punya komputer."
-    }
+    },
+    "pos": "Kata kerja · Kata keterangan"
   },
   {
     "id": "hsk3-1-123",
@@ -1719,7 +1841,8 @@
       "hanzi": "妹妹喜欢猫。",
       "pinyin": "Mèimei xǐhuan māo.",
       "meaning": "Adik perempuan suka kucing."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-124",
@@ -1733,7 +1856,8 @@
       "hanzi": "同学们，请听。",
       "pinyin": "Tóngxuémen, qǐng tīng.",
       "meaning": "Anak-anak, silakan dengarkan."
-    }
+    },
+    "pos": "Akhiran"
   },
   {
     "id": "hsk3-1-125",
@@ -1747,7 +1871,8 @@
       "hanzi": "我想吃米饭。",
       "pinyin": "Wǒ xiǎng chī mǐfàn.",
       "meaning": "Aku ingin makan nasi."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-126",
@@ -1761,7 +1886,8 @@
       "hanzi": "我想买一个面包。",
       "pinyin": "Wǒ xiǎng mǎi yí ge miànbāo.",
       "meaning": "Aku ingin membeli sebuah roti."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-127",
@@ -1775,7 +1901,8 @@
       "hanzi": "我中午吃面条儿。",
       "pinyin": "Wǒ zhōngwǔ chī miàntiáor.",
       "meaning": "Aku makan mi pada tengah hari."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-128",
@@ -1789,7 +1916,8 @@
       "hanzi": "我的名字是小明。",
       "pinyin": "Wǒ de míngzi shì Xiǎomíng.",
       "meaning": "Namaku Xiaoming."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-129",
@@ -1803,7 +1931,8 @@
       "hanzi": "明年我去中国。",
       "pinyin": "Míngnián wǒ qù Zhōngguó.",
       "meaning": "Tahun depan aku pergi ke Tiongkok."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-130",
@@ -1817,7 +1946,8 @@
       "hanzi": "明天我去北京。",
       "pinyin": "Míngtiān wǒ qù Běijīng.",
       "meaning": "Besok aku pergi ke Beijing."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-131",
@@ -1831,7 +1961,8 @@
       "hanzi": "你是哪国人？",
       "pinyin": "Nǐ shì nǎ guó rén?",
       "meaning": "Kamu orang dari negara mana?"
-    }
+    },
+    "pos": "Kata ganti"
   },
   {
     "id": "hsk3-1-132",
@@ -1845,7 +1976,8 @@
       "hanzi": "哪个是你的？",
       "pinyin": "Nǎge shì nǐ de?",
       "meaning": "Yang mana milikmu?"
-    }
+    },
+    "pos": "Kata ganti"
   },
   {
     "id": "hsk3-1-133",
@@ -1859,7 +1991,8 @@
       "hanzi": "学校在哪里？",
       "pinyin": "Xuéxiào zài nǎlǐ?",
       "meaning": "Sekolah ada di mana?"
-    }
+    },
+    "pos": "Kata ganti"
   },
   {
     "id": "hsk3-1-134",
@@ -1873,7 +2006,8 @@
       "hanzi": "你住在哪儿？",
       "pinyin": "Nǐ zhù zài nǎr?",
       "meaning": "Kamu tinggal di mana?"
-    }
+    },
+    "pos": "Kata ganti"
   },
   {
     "id": "hsk3-1-135",
@@ -1887,7 +2021,8 @@
       "hanzi": "你喜欢哪些水果？",
       "pinyin": "Nǐ xǐhuan nǎxiē shuǐguǒ?",
       "meaning": "Buah apa saja yang kamu suka?"
-    }
+    },
+    "pos": "Kata ganti"
   },
   {
     "id": "hsk3-1-136",
@@ -1901,7 +2036,8 @@
       "hanzi": "那是我的朋友。",
       "pinyin": "Nà shì wǒ de péngyou.",
       "meaning": "Itu temanku."
-    }
+    },
+    "pos": "Kata ganti · Kata hubung"
   },
   {
     "id": "hsk3-1-137",
@@ -1915,7 +2051,8 @@
       "hanzi": "医院在那边。",
       "pinyin": "Yīyuàn zài nàbiān.",
       "meaning": "Rumah sakit ada di sebelah sana."
-    }
+    },
+    "pos": "Kata ganti"
   },
   {
     "id": "hsk3-1-138",
@@ -1929,7 +2066,8 @@
       "hanzi": "那个杯子是我的。",
       "pinyin": "Nàge bēizi shì wǒ de.",
       "meaning": "Gelas yang itu milikku."
-    }
+    },
+    "pos": "Kata ganti"
   },
   {
     "id": "hsk3-1-139",
@@ -1943,7 +2081,8 @@
       "hanzi": "我住在那里。",
       "pinyin": "Wǒ zhù zài nàlǐ.",
       "meaning": "Aku tinggal di sana."
-    }
+    },
+    "pos": "Kata ganti"
   },
   {
     "id": "hsk3-1-140",
@@ -1957,7 +2096,8 @@
       "hanzi": "他在那儿。",
       "pinyin": "Tā zài nàr.",
       "meaning": "Dia ada di sana."
-    }
+    },
+    "pos": "Kata ganti"
   },
   {
     "id": "hsk3-1-141",
@@ -1971,7 +2111,8 @@
       "hanzi": "那些书是老师的。",
       "pinyin": "Nàxiē shū shì lǎoshī de.",
       "meaning": "Buku-buku itu milik guru."
-    }
+    },
+    "pos": "Kata ganti"
   },
   {
     "id": "hsk3-1-142",
@@ -1985,7 +2126,8 @@
       "hanzi": "他是男学生。",
       "pinyin": "Tā shì nán xuésheng.",
       "meaning": "Dia pelajar laki-laki."
-    }
+    },
+    "pos": "Kata sifat"
   },
   {
     "id": "hsk3-1-143",
@@ -1999,7 +2141,8 @@
       "hanzi": "她男朋友是医生。",
       "pinyin": "Tā nánpéngyou shì yīshēng.",
       "meaning": "Pacar laki-lakinya seorang dokter."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-144",
@@ -2013,7 +2156,8 @@
       "hanzi": "我很好，你呢？",
       "pinyin": "Wǒ hěn hǎo, nǐ ne?",
       "meaning": "Aku baik, kalau kamu?"
-    }
+    },
+    "pos": "Partikel"
   },
   {
     "id": "hsk3-1-145",
@@ -2027,7 +2171,8 @@
       "hanzi": "我能坐这儿吗？",
       "pinyin": "Wǒ néng zuò zhèr ma?",
       "meaning": "Bolehkah aku duduk di sini?"
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-146",
@@ -2041,7 +2186,8 @@
       "hanzi": "你是老师吗？",
       "pinyin": "Nǐ shì lǎoshī ma?",
       "meaning": "Apakah kamu guru?"
-    }
+    },
+    "pos": "Kata ganti"
   },
   {
     "id": "hsk3-1-147",
@@ -2055,7 +2201,8 @@
       "hanzi": "你好，我叫小明。",
       "pinyin": "Nǐ hǎo, wǒ jiào Xiǎomíng.",
       "meaning": "Halo, namaku Xiaoming."
-    }
+    },
+    "pos": "Ungkapan"
   },
   {
     "id": "hsk3-1-148",
@@ -2069,7 +2216,8 @@
       "hanzi": "你们都是学生吗？",
       "pinyin": "Nǐmen dōu shì xuésheng ma?",
       "meaning": "Apakah kalian semua pelajar?"
-    }
+    },
+    "pos": "Kata ganti"
   },
   {
     "id": "hsk3-1-149",
@@ -2083,7 +2231,8 @@
       "hanzi": "一年有十二个月。",
       "pinyin": "Yì nián yǒu shí'èr ge yuè.",
       "meaning": "Satu tahun memiliki dua belas bulan."
-    }
+    },
+    "pos": "Kata benda · Kata penggolong"
   },
   {
     "id": "hsk3-1-150",
@@ -2097,7 +2246,8 @@
       "hanzi": "您好，请坐。",
       "pinyin": "Nín hǎo, qǐng zuò.",
       "meaning": "Halo, silakan duduk."
-    }
+    },
+    "pos": "Kata ganti"
   },
   {
     "id": "hsk3-1-151",
@@ -2111,7 +2261,8 @@
       "hanzi": "我每天喝牛奶。",
       "pinyin": "Wǒ měitiān hē niúnǎi.",
       "meaning": "Aku minum susu setiap hari."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-152",
@@ -2125,7 +2276,8 @@
       "hanzi": "她是女医生。",
       "pinyin": "Tā shì nǚ yīshēng.",
       "meaning": "Dia dokter perempuan."
-    }
+    },
+    "pos": "Kata sifat"
   },
   {
     "id": "hsk3-1-153",
@@ -2139,7 +2291,8 @@
       "hanzi": "她女儿是学生。",
       "pinyin": "Tā nǚ'ér shì xuésheng.",
       "meaning": "Anak perempuannya pelajar."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-154",
@@ -2153,7 +2306,8 @@
       "hanzi": "我女朋友喜欢读书。",
       "pinyin": "Wǒ nǚpéngyou xǐhuan dúshū.",
       "meaning": "Pacar perempuanku suka membaca buku."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-155",
@@ -2167,7 +2321,8 @@
       "hanzi": "这位女士是老师。",
       "pinyin": "Zhè wèi nǚshì shì lǎoshī.",
       "meaning": "Ibu ini seorang guru."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-156",
@@ -2181,7 +2336,8 @@
       "hanzi": "他是我的朋友。",
       "pinyin": "Tā shì wǒ de péngyou.",
       "meaning": "Dia temanku."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-157",
@@ -2195,7 +2351,8 @@
       "hanzi": "这个杯子很便宜。",
       "pinyin": "Zhège bēizi hěn piányi.",
       "meaning": "Gelas ini murah."
-    }
+    },
+    "pos": "Kata sifat"
   },
   {
     "id": "hsk3-1-158",
@@ -2209,7 +2366,8 @@
       "hanzi": "这件衣服很漂亮。",
       "pinyin": "Zhè jiàn yīfu hěn piàoliang.",
       "meaning": "Pakaian ini indah."
-    }
+    },
+    "pos": "Kata sifat"
   },
   {
     "id": "hsk3-1-159",
@@ -2223,7 +2381,8 @@
       "hanzi": "我喜欢吃苹果。",
       "pinyin": "Wǒ xǐhuan chī píngguǒ.",
       "meaning": "Aku suka makan apel."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-160",
@@ -2237,7 +2396,8 @@
       "hanzi": "我七点去学校。",
       "pinyin": "Wǒ qī diǎn qù xuéxiào.",
       "meaning": "Aku pergi ke sekolah pukul tujuh."
-    }
+    },
+    "pos": "Angka"
   },
   {
     "id": "hsk3-1-161",
@@ -2251,7 +2411,8 @@
       "hanzi": "我早上六点起床。",
       "pinyin": "Wǒ zǎoshang liù diǎn qǐchuáng.",
       "meaning": "Aku bangun pukul enam pagi."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-162",
@@ -2265,7 +2426,8 @@
       "hanzi": "这个手机一千元。",
       "pinyin": "Zhège shǒujī yì qiān yuán.",
       "meaning": "Ponsel ini seribu yuan."
-    }
+    },
+    "pos": "Angka"
   },
   {
     "id": "hsk3-1-163",
@@ -2279,7 +2441,8 @@
       "hanzi": "吃饭前请洗手。",
       "pinyin": "Chī fàn qián qǐng xǐ shǒu.",
       "meaning": "Tolong cuci tangan sebelum makan."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-164",
@@ -2293,7 +2456,8 @@
       "hanzi": "我没有钱。",
       "pinyin": "Wǒ méiyǒu qián.",
       "meaning": "Aku tidak punya uang."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-165",
@@ -2307,7 +2471,8 @@
       "hanzi": "请坐。",
       "pinyin": "Qǐng zuò.",
       "meaning": "Silakan duduk."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-166",
@@ -2321,7 +2486,8 @@
       "hanzi": "请问，医院在哪里？",
       "pinyin": "Qǐngwèn, yīyuàn zài nǎlǐ?",
       "meaning": "Permisi, rumah sakit di mana?"
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-167",
@@ -2335,7 +2501,8 @@
       "hanzi": "我们去商店。",
       "pinyin": "Wǒmen qù shāngdiàn.",
       "meaning": "Kami pergi ke toko."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-168",
@@ -2349,7 +2516,8 @@
       "hanzi": "去年我在中国。",
       "pinyin": "Qùnián wǒ zài Zhōngguó.",
       "meaning": "Tahun lalu aku berada di Tiongkok."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-169",
@@ -2363,7 +2531,8 @@
       "hanzi": "今天太热了。",
       "pinyin": "Jīntiān tài rè le.",
       "meaning": "Hari ini panas sekali."
-    }
+    },
+    "pos": "Kata sifat"
   },
   {
     "id": "hsk3-1-170",
@@ -2377,7 +2546,8 @@
       "hanzi": "他是中国人。",
       "pinyin": "Tā shì Zhōngguó rén.",
       "meaning": "Dia orang Tiongkok."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-171",
@@ -2391,7 +2561,8 @@
       "hanzi": "你认识她吗？",
       "pinyin": "Nǐ rènshi tā ma?",
       "meaning": "Apakah kamu mengenalnya?"
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-172",
@@ -2405,7 +2576,8 @@
       "hanzi": "今天五月一日。",
       "pinyin": "Jīntiān wǔ yuè yī rì.",
       "meaning": "Hari ini tanggal satu Mei."
-    }
+    },
+    "pos": "Kata penggolong · Kata benda"
   },
   {
     "id": "hsk3-1-173",
@@ -2419,7 +2591,8 @@
       "hanzi": "桌子上有三个杯子。",
       "pinyin": "Zhuōzi shàng yǒu sān ge bēizi.",
       "meaning": "Ada tiga gelas di atas meja."
-    }
+    },
+    "pos": "Angka"
   },
   {
     "id": "hsk3-1-174",
@@ -2433,7 +2606,8 @@
       "hanzi": "商店里有水果。",
       "pinyin": "Shāngdiàn lǐ yǒu shuǐguǒ.",
       "meaning": "Ada buah di dalam toko."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-175",
@@ -2447,7 +2621,8 @@
       "hanzi": "书在桌子上。",
       "pinyin": "Shū zài zhuōzi shàng.",
       "meaning": "Buku ada di atas meja."
-    }
+    },
+    "pos": "Kata benda · Kata kerja"
   },
   {
     "id": "hsk3-1-176",
@@ -2461,7 +2636,8 @@
       "hanzi": "我九点上班。",
       "pinyin": "Wǒ jiǔ diǎn shàngbān.",
       "meaning": "Aku mulai bekerja pukul sembilan."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-177",
@@ -2475,7 +2651,8 @@
       "hanzi": "我们八点上课。",
       "pinyin": "Wǒmen bā diǎn shàngkè.",
       "meaning": "Kami mulai kelas pukul delapan."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-178",
@@ -2489,7 +2666,8 @@
       "hanzi": "我上午学习汉语。",
       "pinyin": "Wǒ shàngwǔ xuéxí Hànyǔ.",
       "meaning": "Aku belajar Mandarin pada pagi hari."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-179",
@@ -2503,7 +2681,8 @@
       "hanzi": "弟弟去上学了。",
       "pinyin": "Dìdi qù shàngxué le.",
       "meaning": "Adik laki-laki sudah pergi sekolah."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-180",
@@ -2517,7 +2696,8 @@
       "hanzi": "这里的东西很少。",
       "pinyin": "Zhèlǐ de dōngxi hěn shǎo.",
       "meaning": "Barang di sini sedikit."
-    }
+    },
+    "pos": "Kata sifat · Kata kerja"
   },
   {
     "id": "hsk3-1-181",
@@ -2531,7 +2711,8 @@
       "hanzi": "他是谁？",
       "pinyin": "Tā shì shéi?",
       "meaning": "Siapa dia?"
-    }
+    },
+    "pos": "Kata ganti"
   },
   {
     "id": "hsk3-1-182",
@@ -2545,7 +2726,8 @@
       "hanzi": "你想吃什么？",
       "pinyin": "Nǐ xiǎng chī shénme?",
       "meaning": "Kamu ingin makan apa?"
-    }
+    },
+    "pos": "Kata ganti"
   },
   {
     "id": "hsk3-1-183",
@@ -2559,7 +2741,8 @@
       "hanzi": "我生病了，今天休息。",
       "pinyin": "Wǒ shēngbìng le, jīntiān xiūxi.",
       "meaning": "Aku sakit, hari ini istirahat."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-184",
@@ -2573,7 +2756,8 @@
       "hanzi": "我有十本书。",
       "pinyin": "Wǒ yǒu shí běn shū.",
       "meaning": "Aku punya sepuluh buku."
-    }
+    },
+    "pos": "Angka"
   },
   {
     "id": "hsk3-1-185",
@@ -2587,7 +2771,8 @@
       "hanzi": "你什么时候来？",
       "pinyin": "Nǐ shénme shíhou lái?",
       "meaning": "Kapan kamu datang?"
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-186",
@@ -2601,7 +2786,8 @@
       "hanzi": "你明天有时间吗？",
       "pinyin": "Nǐ míngtiān yǒu shíjiān ma?",
       "meaning": "Apakah kamu punya waktu besok?"
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-187",
@@ -2615,7 +2801,8 @@
       "hanzi": "我今天有事。",
       "pinyin": "Wǒ jīntiān yǒu shì.",
       "meaning": "Aku ada urusan hari ini."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-188",
@@ -2629,7 +2816,8 @@
       "hanzi": "我是学生。",
       "pinyin": "Wǒ shì xuésheng.",
       "meaning": "Aku pelajar."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-189",
@@ -2643,7 +2831,8 @@
       "hanzi": "我的手机在桌子上。",
       "pinyin": "Wǒ de shǒujī zài zhuōzi shàng.",
       "meaning": "Ponselku ada di atas meja."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-190",
@@ -2657,7 +2846,8 @@
       "hanzi": "这本书很好。",
       "pinyin": "Zhè běn shū hěn hǎo.",
       "meaning": "Buku ini bagus."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-191",
@@ -2671,7 +2861,8 @@
       "hanzi": "我去书店买书。",
       "pinyin": "Wǒ qù shūdiàn mǎi shū.",
       "meaning": "Aku pergi membeli buku di toko buku."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-192",
@@ -2685,7 +2876,8 @@
       "hanzi": "杯子里没有水。",
       "pinyin": "Bēizi lǐ méiyǒu shuǐ.",
       "meaning": "Tidak ada air di dalam gelas."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-193",
@@ -2699,7 +2891,8 @@
       "hanzi": "我买了水果。",
       "pinyin": "Wǒ mǎi le shuǐguǒ.",
       "meaning": "Aku sudah membeli buah."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-194",
@@ -2713,7 +2906,8 @@
       "hanzi": "我想睡一会儿。",
       "pinyin": "Wǒ xiǎng shuì yíhuìr.",
       "meaning": "Aku ingin tidur sebentar."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-195",
@@ -2727,7 +2921,8 @@
       "hanzi": "我十点睡觉。",
       "pinyin": "Wǒ shí diǎn shuìjiào.",
       "meaning": "Aku tidur pukul sepuluh."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-196",
@@ -2741,7 +2936,8 @@
       "hanzi": "请说汉语。",
       "pinyin": "Qǐng shuō Hànyǔ.",
       "meaning": "Silakan berbicara Mandarin."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-197",
@@ -2755,7 +2951,8 @@
       "hanzi": "请不要说话。",
       "pinyin": "Qǐng bú yào shuōhuà.",
       "meaning": "Tolong jangan berbicara."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-198",
@@ -2769,7 +2966,8 @@
       "hanzi": "我买四个苹果。",
       "pinyin": "Wǒ mǎi sì ge píngguǒ.",
       "meaning": "Aku membeli empat apel."
-    }
+    },
+    "pos": "Angka"
   },
   {
     "id": "hsk3-1-199",
@@ -2783,7 +2981,8 @@
       "hanzi": "你女儿几岁？",
       "pinyin": "Nǐ nǚ'ér jǐ suì?",
       "meaning": "Berapa umur anak perempuanmu?"
-    }
+    },
+    "pos": "Kata penggolong"
   },
   {
     "id": "hsk3-1-200",
@@ -2797,7 +2996,8 @@
       "hanzi": "他在学校。",
       "pinyin": "Tā zài xuéxiào.",
       "meaning": "Dia ada di sekolah."
-    }
+    },
+    "pos": "Kata ganti"
   },
   {
     "id": "hsk3-1-201",
@@ -2811,7 +3011,8 @@
       "hanzi": "他们在学校。",
       "pinyin": "Tāmen zài xuéxiào.",
       "meaning": "Mereka ada di sekolah."
-    }
+    },
+    "pos": "Kata ganti"
   },
   {
     "id": "hsk3-1-202",
@@ -2825,7 +3026,8 @@
       "hanzi": "它是我的猫。",
       "pinyin": "Tā shì wǒ de māo.",
       "meaning": "Itu kucingku."
-    }
+    },
+    "pos": "Kata ganti"
   },
   {
     "id": "hsk3-1-203",
@@ -2839,7 +3041,8 @@
       "hanzi": "它们都很小。",
       "pinyin": "Tāmen dōu hěn xiǎo.",
       "meaning": "Mereka semuanya kecil."
-    }
+    },
+    "pos": "Kata ganti"
   },
   {
     "id": "hsk3-1-204",
@@ -2853,7 +3056,8 @@
       "hanzi": "她喜欢看电影。",
       "pinyin": "Tā xǐhuan kàn diànyǐng.",
       "meaning": "Dia suka menonton film."
-    }
+    },
+    "pos": "Kata ganti"
   },
   {
     "id": "hsk3-1-205",
@@ -2867,7 +3071,8 @@
       "hanzi": "她们是我的同学。",
       "pinyin": "Tāmen shì wǒ de tóngxué.",
       "meaning": "Mereka teman-teman sekelasku."
-    }
+    },
+    "pos": "Kata ganti"
   },
   {
     "id": "hsk3-1-206",
@@ -2881,7 +3086,8 @@
       "hanzi": "这个杯子太大了。",
       "pinyin": "Zhège bēizi tài dà le.",
       "meaning": "Gelas ini terlalu besar."
-    }
+    },
+    "pos": "Kata keterangan"
   },
   {
     "id": "hsk3-1-207",
@@ -2895,7 +3101,8 @@
       "hanzi": "我在这里住三天。",
       "pinyin": "Wǒ zài zhèlǐ zhù sān tiān.",
       "meaning": "Aku tinggal di sini selama tiga hari."
-    }
+    },
+    "pos": "Kata benda · Kata penggolong"
   },
   {
     "id": "hsk3-1-208",
@@ -2909,7 +3116,8 @@
       "hanzi": "今天天气怎么样？",
       "pinyin": "Jīntiān tiānqì zěnmeyàng?",
       "meaning": "Bagaimana cuaca hari ini?"
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-209",
@@ -2923,7 +3131,8 @@
       "hanzi": "请听老师说。",
       "pinyin": "Qǐng tīng lǎoshī shuō.",
       "meaning": "Tolong dengarkan guru berbicara."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-210",
@@ -2937,7 +3146,8 @@
       "hanzi": "我听见你说话了。",
       "pinyin": "Wǒ tīngjiàn nǐ shuōhuà le.",
       "meaning": "Aku mendengar kamu berbicara."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-211",
@@ -2951,7 +3161,8 @@
       "hanzi": "他是我的同学。",
       "pinyin": "Tā shì wǒ de tóngxué.",
       "meaning": "Dia teman sekelasku."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-212",
@@ -2965,7 +3176,8 @@
       "hanzi": "学校外有商店。",
       "pinyin": "Xuéxiào wài yǒu shāngdiàn.",
       "meaning": "Ada toko di luar sekolah."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-213",
@@ -2979,7 +3191,8 @@
       "hanzi": "孩子们在外边玩。",
       "pinyin": "Háizimen zài wàibian wán.",
       "meaning": "Anak-anak bermain di luar."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-214",
@@ -2993,7 +3206,8 @@
       "hanzi": "我们一起玩吧。",
       "pinyin": "Wǒmen yìqǐ wán ba.",
       "meaning": "Ayo bermain bersama."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-215",
@@ -3007,7 +3221,8 @@
       "hanzi": "现在太晚了。",
       "pinyin": "Xiànzài tài wǎn le.",
       "meaning": "Sekarang sudah terlalu larut."
-    }
+    },
+    "pos": "Kata sifat"
   },
   {
     "id": "hsk3-1-216",
@@ -3021,7 +3236,8 @@
       "hanzi": "我六点吃晚饭。",
       "pinyin": "Wǒ liù diǎn chī wǎnfàn.",
       "meaning": "Aku makan malam pukul enam."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-217",
@@ -3035,7 +3251,8 @@
       "hanzi": "我晚上看书。",
       "pinyin": "Wǒ wǎnshang kàn shū.",
       "meaning": "Aku membaca buku pada malam hari."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-218",
@@ -3049,7 +3266,8 @@
       "hanzi": "喂，你好！",
       "pinyin": "Wèi, nǐ hǎo!",
       "meaning": "Halo!"
-    }
+    },
+    "pos": "Kata seru"
   },
   {
     "id": "hsk3-1-219",
@@ -3063,7 +3281,8 @@
       "hanzi": "我想问你一个问题。",
       "pinyin": "Wǒ xiǎng wèn nǐ yí ge wèntí.",
       "meaning": "Aku ingin mengajukan satu pertanyaan kepadamu."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-220",
@@ -3077,7 +3296,8 @@
       "hanzi": "这个问题很难。",
       "pinyin": "Zhège wèntí hěn nán.",
       "meaning": "Pertanyaan ini sulit."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-221",
@@ -3091,7 +3311,8 @@
       "hanzi": "我叫小明。",
       "pinyin": "Wǒ jiào Xiǎomíng.",
       "meaning": "Namaku Xiaoming."
-    }
+    },
+    "pos": "Kata ganti"
   },
   {
     "id": "hsk3-1-222",
@@ -3105,7 +3326,8 @@
       "hanzi": "我们一起学习。",
       "pinyin": "Wǒmen yìqǐ xuéxí.",
       "meaning": "Kita belajar bersama."
-    }
+    },
+    "pos": "Kata ganti"
   },
   {
     "id": "hsk3-1-223",
@@ -3119,7 +3341,8 @@
       "hanzi": "我有五块钱。",
       "pinyin": "Wǒ yǒu wǔ kuài qián.",
       "meaning": "Aku punya lima yuan."
-    }
+    },
+    "pos": "Angka"
   },
   {
     "id": "hsk3-1-224",
@@ -3133,7 +3356,8 @@
       "hanzi": "你吃午饭了吗？",
       "pinyin": "Nǐ chī wǔfàn le ma?",
       "meaning": "Apakah kamu sudah makan siang?"
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-225",
@@ -3147,7 +3371,8 @@
       "hanzi": "你喜欢喝茶吗？",
       "pinyin": "Nǐ xǐhuan hē chá ma?",
       "meaning": "Apakah kamu suka minum teh?"
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-226",
@@ -3161,7 +3386,8 @@
       "hanzi": "狗在桌子下。",
       "pinyin": "Gǒu zài zhuōzi xià.",
       "meaning": "Anjing ada di bawah meja."
-    }
+    },
+    "pos": "Kata benda · Kata kerja"
   },
   {
     "id": "hsk3-1-227",
@@ -3175,7 +3401,8 @@
       "hanzi": "爸爸五点下班。",
       "pinyin": "Bàba wǔ diǎn xiàbān.",
       "meaning": "Ayah selesai bekerja pukul lima."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-228",
@@ -3189,7 +3416,8 @@
       "hanzi": "下课了，我们回家吧。",
       "pinyin": "Xiàkè le, wǒmen huí jiā ba.",
       "meaning": "Kelas sudah selesai, ayo kita pulang."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-229",
@@ -3203,7 +3431,8 @@
       "hanzi": "我下午三点回家。",
       "pinyin": "Wǒ xiàwǔ sān diǎn huí jiā.",
       "meaning": "Aku pulang pukul tiga sore."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-230",
@@ -3217,7 +3446,8 @@
       "hanzi": "今天下雨了。",
       "pinyin": "Jīntiān xià yǔ le.",
       "meaning": "Hari ini hujan."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-231",
@@ -3231,7 +3461,8 @@
       "hanzi": "王先生，你好！",
       "pinyin": "Wáng xiānsheng, nǐ hǎo!",
       "meaning": "Halo, Pak Wang!"
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-232",
@@ -3245,7 +3476,8 @@
       "hanzi": "你现在在哪儿？",
       "pinyin": "Nǐ xiànzài zài nǎr?",
       "meaning": "Sekarang kamu di mana?"
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-233",
@@ -3259,7 +3491,8 @@
       "hanzi": "我想喝水。",
       "pinyin": "Wǒ xiǎng hē shuǐ.",
       "meaning": "Aku ingin minum air."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-234",
@@ -3273,7 +3506,8 @@
       "hanzi": "这个苹果很小。",
       "pinyin": "Zhège píngguǒ hěn xiǎo.",
       "meaning": "Apel ini kecil."
-    }
+    },
+    "pos": "Kata sifat · Awalan"
   },
   {
     "id": "hsk3-1-235",
@@ -3287,7 +3521,8 @@
       "hanzi": "小朋友，你叫什么名字？",
       "pinyin": "Xiǎopéngyǒu, nǐ jiào shénme míngzi?",
       "meaning": "Adik kecil, siapa namamu?"
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-236",
@@ -3301,7 +3536,8 @@
       "hanzi": "我学习了一个小时。",
       "pinyin": "Wǒ xuéxí le yí ge xiǎoshí.",
       "meaning": "Aku sudah belajar selama satu jam."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-237",
@@ -3315,7 +3551,8 @@
       "hanzi": "我家前边有小学。",
       "pinyin": "Wǒ jiā qiánbian yǒu xiǎoxué.",
       "meaning": "Ada sekolah dasar di depan rumahku."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-238",
@@ -3329,7 +3566,8 @@
       "hanzi": "我妹妹是小学生。",
       "pinyin": "Wǒ mèimei shì xiǎoxuéshēng.",
       "meaning": "Adik perempuanku murid sekolah dasar."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-239",
@@ -3343,7 +3581,8 @@
       "hanzi": "我想买些水果。",
       "pinyin": "Wǒ xiǎng mǎi xiē shuǐguǒ.",
       "meaning": "Aku ingin membeli beberapa buah."
-    }
+    },
+    "pos": "Kata penggolong"
   },
   {
     "id": "hsk3-1-240",
@@ -3357,7 +3596,8 @@
       "hanzi": "我会写这个字。",
       "pinyin": "Wǒ huì xiě zhège zì.",
       "meaning": "Aku bisa menulis karakter ini."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-241",
@@ -3371,7 +3611,8 @@
       "hanzi": "谢谢老师！",
       "pinyin": "Xièxie lǎoshī!",
       "meaning": "Terima kasih, Guru!"
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-242",
@@ -3385,7 +3626,8 @@
       "hanzi": "这是我的新手机。",
       "pinyin": "Zhè shì wǒ de xīn shǒujī.",
       "meaning": "Ini ponsel baruku."
-    }
+    },
+    "pos": "Kata sifat"
   },
   {
     "id": "hsk3-1-243",
@@ -3399,7 +3641,8 @@
       "hanzi": "今天星期一。",
       "pinyin": "Jīntiān xīngqīyī.",
       "meaning": "Hari ini hari Senin."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-244",
@@ -3413,7 +3656,8 @@
       "hanzi": "星期日我休息。",
       "pinyin": "Xīngqīrì wǒ xiūxi.",
       "meaning": "Aku beristirahat pada hari Minggu."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-245",
@@ -3427,7 +3671,8 @@
       "hanzi": "星期天我们去看电影。",
       "pinyin": "Xīngqītiān wǒmen qù kàn diànyǐng.",
       "meaning": "Hari Minggu kami pergi menonton film."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-246",
@@ -3441,7 +3686,8 @@
       "hanzi": "你休息一下吧。",
       "pinyin": "Nǐ xiūxi yíxià ba.",
       "meaning": "Beristirahatlah sebentar."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-247",
@@ -3455,7 +3701,8 @@
       "hanzi": "我想学中文。",
       "pinyin": "Wǒ xiǎng xué Zhōngwén.",
       "meaning": "Aku ingin belajar Mandarin."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-248",
@@ -3469,7 +3716,8 @@
       "hanzi": "我们都是学生。",
       "pinyin": "Wǒmen dōu shì xuésheng.",
       "meaning": "Kami semua pelajar."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-249",
@@ -3483,7 +3731,8 @@
       "hanzi": "我在家学习。",
       "pinyin": "Wǒ zài jiā xuéxí.",
       "meaning": "Aku belajar di rumah."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-250",
@@ -3497,7 +3746,8 @@
       "hanzi": "学校在前面。",
       "pinyin": "Xuéxiào zài qiánmian.",
       "meaning": "Sekolah ada di depan."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-251",
@@ -3511,7 +3761,8 @@
       "hanzi": "今天下雪了。",
       "pinyin": "Jīntiān xià xuě le.",
       "meaning": "Hari ini turun salju."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-252",
@@ -3525,7 +3776,8 @@
       "hanzi": "我要一杯茶。",
       "pinyin": "Wǒ yào yì bēi chá.",
       "meaning": "Aku mau secangkir teh."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-253",
@@ -3539,7 +3791,8 @@
       "hanzi": "我也是学生。",
       "pinyin": "Wǒ yě shì xuésheng.",
       "meaning": "Aku juga pelajar."
-    }
+    },
+    "pos": "Kata keterangan"
   },
   {
     "id": "hsk3-1-254",
@@ -3553,7 +3806,8 @@
       "hanzi": "我有一个女儿。",
       "pinyin": "Wǒ yǒu yí ge nǚ'ér.",
       "meaning": "Aku punya seorang anak perempuan."
-    }
+    },
+    "pos": "Angka"
   },
   {
     "id": "hsk3-1-255",
@@ -3567,7 +3821,8 @@
       "hanzi": "我吃了一半。",
       "pinyin": "Wǒ chī le yíbàn.",
       "meaning": "Aku sudah makan separuhnya."
-    }
+    },
+    "pos": "Angka"
   },
   {
     "id": "hsk3-1-256",
@@ -3581,7 +3836,8 @@
       "hanzi": "我想喝一点儿水。",
       "pinyin": "Wǒ xiǎng hē yìdiǎnr shuǐ.",
       "meaning": "Aku ingin minum sedikit air."
-    }
+    },
+    "pos": "Angka / Penggolong"
   },
   {
     "id": "hsk3-1-257",
@@ -3595,7 +3851,8 @@
       "hanzi": "请看一下。",
       "pinyin": "Qǐng kàn yíxià.",
       "meaning": "Tolong lihat sebentar."
-    }
+    },
+    "pos": "Angka / Penggolong · Kata keterangan"
   },
   {
     "id": "hsk3-1-258",
@@ -3609,7 +3866,8 @@
       "hanzi": "我买了一些书。",
       "pinyin": "Wǒ mǎi le yìxiē shū.",
       "meaning": "Aku sudah membeli beberapa buku."
-    }
+    },
+    "pos": "Angka / Penggolong"
   },
   {
     "id": "hsk3-1-259",
@@ -3623,7 +3881,8 @@
       "hanzi": "这件衣服多少钱？",
       "pinyin": "Zhè jiàn yīfu duōshao qián?",
       "meaning": "Berapa harga pakaian ini?"
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-260",
@@ -3637,7 +3896,8 @@
       "hanzi": "我爸爸是医生。",
       "pinyin": "Wǒ bàba shì yīshēng.",
       "meaning": "Ayahku dokter."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-261",
@@ -3651,7 +3911,8 @@
       "hanzi": "医院在哪儿？",
       "pinyin": "Yīyuàn zài nǎr?",
       "meaning": "Rumah sakit di mana?"
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-262",
@@ -3665,7 +3926,8 @@
       "hanzi": "这里有一把椅子。",
       "pinyin": "Zhèlǐ yǒu yì bǎ yǐzi.",
       "meaning": "Ada sebuah kursi di sini."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-263",
@@ -3679,7 +3941,8 @@
       "hanzi": "你有电脑吗？",
       "pinyin": "Nǐ yǒu diànnǎo ma?",
       "meaning": "Apakah kamu punya komputer?"
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-264",
@@ -3693,7 +3956,8 @@
       "hanzi": "有的人喜欢喝茶。",
       "pinyin": "Yǒude rén xǐhuan hē chá.",
       "meaning": "Sebagian orang suka minum teh."
-    }
+    },
+    "pos": "Kata ganti"
   },
   {
     "id": "hsk3-1-265",
@@ -3707,7 +3971,8 @@
       "hanzi": "今天有点儿冷。",
       "pinyin": "Jīntiān yǒudiǎnr lěng.",
       "meaning": "Hari ini agak dingin."
-    }
+    },
+    "pos": "Kata keterangan"
   },
   {
     "id": "hsk3-1-266",
@@ -3721,7 +3986,8 @@
       "hanzi": "有些学生在读书。",
       "pinyin": "Yǒuxiē xuésheng zài dúshū.",
       "meaning": "Beberapa pelajar sedang membaca buku."
-    }
+    },
+    "pos": "Kata ganti · Kata keterangan"
   },
   {
     "id": "hsk3-1-267",
@@ -3735,7 +4001,8 @@
       "hanzi": "今天的雨很大。",
       "pinyin": "Jīntiān de yǔ hěn dà.",
       "meaning": "Hujan hari ini deras."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-268",
@@ -3749,7 +4016,8 @@
       "hanzi": "这本书十元。",
       "pinyin": "Zhè běn shū shí yuán.",
       "meaning": "Buku ini sepuluh yuan."
-    }
+    },
+    "pos": "Kata penggolong"
   },
   {
     "id": "hsk3-1-269",
@@ -3763,7 +4031,8 @@
       "hanzi": "现在是五月。",
       "pinyin": "Xiànzài shì wǔ yuè.",
       "meaning": "Sekarang bulan Mei."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-270",
@@ -3777,7 +4046,8 @@
       "hanzi": "请再说一次。",
       "pinyin": "Qǐng zài shuō yí cì.",
       "meaning": "Tolong ucapkan sekali lagi."
-    }
+    },
+    "pos": "Kata keterangan"
   },
   {
     "id": "hsk3-1-271",
@@ -3791,7 +4061,8 @@
       "hanzi": "老师，再见！",
       "pinyin": "Lǎoshī, zàijiàn!",
       "meaning": "Sampai jumpa, Guru!"
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-272",
@@ -3805,7 +4076,8 @@
       "hanzi": "妈妈在家。",
       "pinyin": "Māma zài jiā.",
       "meaning": "Ibu ada di rumah."
-    }
+    },
+    "pos": "Kata kerja · Kata depan"
   },
   {
     "id": "hsk3-1-273",
@@ -3819,7 +4091,8 @@
       "hanzi": "老师，早！",
       "pinyin": "Lǎoshī, zǎo!",
       "meaning": "Selamat pagi, Guru!"
-    }
+    },
+    "pos": "Kata sifat"
   },
   {
     "id": "hsk3-1-274",
@@ -3833,7 +4106,8 @@
       "hanzi": "你吃早饭了吗？",
       "pinyin": "Nǐ chī zǎofàn le ma?",
       "meaning": "Apakah kamu sudah sarapan?"
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-275",
@@ -3847,7 +4121,8 @@
       "hanzi": "我早上喝牛奶。",
       "pinyin": "Wǒ zǎoshang hē niúnǎi.",
       "meaning": "Aku minum susu pada pagi hari."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-276",
@@ -3861,7 +4136,8 @@
       "hanzi": "你怎么去学校？",
       "pinyin": "Nǐ zěnme qù xuéxiào?",
       "meaning": "Bagaimana kamu pergi ke sekolah?"
-    }
+    },
+    "pos": "Kata ganti"
   },
   {
     "id": "hsk3-1-277",
@@ -3875,7 +4151,8 @@
       "hanzi": "这本书怎么样？",
       "pinyin": "Zhè běn shū zěnmeyàng?",
       "meaning": "Bagaimana menurutmu buku ini?"
-    }
+    },
+    "pos": "Kata ganti"
   },
   {
     "id": "hsk3-1-278",
@@ -3889,7 +4166,8 @@
       "hanzi": "我在找我的手机。",
       "pinyin": "Wǒ zài zhǎo wǒ de shǒujī.",
       "meaning": "Aku sedang mencari ponselku."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-279",
@@ -3903,7 +4181,8 @@
       "hanzi": "这是我的家。",
       "pinyin": "Zhè shì wǒ de jiā.",
       "meaning": "Ini rumahku."
-    }
+    },
+    "pos": "Kata ganti"
   },
   {
     "id": "hsk3-1-280",
@@ -3917,7 +4196,8 @@
       "hanzi": "请坐这边。",
       "pinyin": "Qǐng zuò zhèbiān.",
       "meaning": "Silakan duduk di sebelah sini."
-    }
+    },
+    "pos": "Kata ganti"
   },
   {
     "id": "hsk3-1-281",
@@ -3931,7 +4211,8 @@
       "hanzi": "这个苹果很好吃。",
       "pinyin": "Zhège píngguǒ hěn hǎochī.",
       "meaning": "Apel ini enak."
-    }
+    },
+    "pos": "Kata ganti"
   },
   {
     "id": "hsk3-1-282",
@@ -3945,7 +4226,8 @@
       "hanzi": "这里有一家书店。",
       "pinyin": "Zhèlǐ yǒu yì jiā shūdiàn.",
       "meaning": "Ada sebuah toko buku di sini."
-    }
+    },
+    "pos": "Kata ganti"
   },
   {
     "id": "hsk3-1-283",
@@ -3959,7 +4241,8 @@
       "hanzi": "我在这儿等你。",
       "pinyin": "Wǒ zài zhèr děng nǐ.",
       "meaning": "Aku menunggumu di sini."
-    }
+    },
+    "pos": "Kata ganti"
   },
   {
     "id": "hsk3-1-284",
@@ -3973,7 +4256,8 @@
       "hanzi": "这些都是我的书。",
       "pinyin": "Zhèxiē dōu shì wǒ de shū.",
       "meaning": "Semua ini bukuku."
-    }
+    },
+    "pos": "Kata ganti"
   },
   {
     "id": "hsk3-1-285",
@@ -3987,7 +4271,8 @@
       "hanzi": "这个菜真好吃。",
       "pinyin": "Zhège cài zhēn hǎochī.",
       "meaning": "Masakan ini sungguh enak."
-    }
+    },
+    "pos": "Kata keterangan · Kata sifat"
   },
   {
     "id": "hsk3-1-286",
@@ -4001,7 +4286,8 @@
       "hanzi": "她正在做饭。",
       "pinyin": "Tā zhèngzài zuòfàn.",
       "meaning": "Dia sedang memasak."
-    }
+    },
+    "pos": "Kata keterangan"
   },
   {
     "id": "hsk3-1-287",
@@ -4015,7 +4301,8 @@
       "hanzi": "我家有一只猫。",
       "pinyin": "Wǒ jiā yǒu yì zhī māo.",
       "meaning": "Keluargaku punya seekor kucing."
-    }
+    },
+    "pos": "Kata penggolong"
   },
   {
     "id": "hsk3-1-288",
@@ -4029,7 +4316,8 @@
       "hanzi": "我知道他的名字。",
       "pinyin": "Wǒ zhīdào tā de míngzi.",
       "meaning": "Aku tahu namanya."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-289",
@@ -4043,7 +4331,8 @@
       "hanzi": "我想去中国。",
       "pinyin": "Wǒ xiǎng qù Zhōngguó.",
       "meaning": "Aku ingin pergi ke Tiongkok."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-290",
@@ -4057,7 +4346,8 @@
       "hanzi": "你会说中文吗？",
       "pinyin": "Nǐ huì shuō Zhōngwén ma?",
       "meaning": "Apakah kamu bisa berbicara Mandarin?"
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-291",
@@ -4071,7 +4361,8 @@
       "hanzi": "我们中午吃米饭。",
       "pinyin": "Wǒmen zhōngwǔ chī mǐfàn.",
       "meaning": "Kami makan nasi pada tengah hari."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-292",
@@ -4085,7 +4376,8 @@
       "hanzi": "这所中学很大。",
       "pinyin": "Zhè suǒ zhōngxué hěn dà.",
       "meaning": "Sekolah menengah ini besar."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-293",
@@ -4099,7 +4391,8 @@
       "hanzi": "我弟弟是中学生。",
       "pinyin": "Wǒ dìdi shì zhōngxuéshēng.",
       "meaning": "Adik laki-lakiku pelajar sekolah menengah."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-294",
@@ -4113,7 +4406,8 @@
       "hanzi": "你住在哪儿？",
       "pinyin": "Nǐ zhù zài nǎr?",
       "meaning": "Kamu tinggal di mana?"
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-295",
@@ -4127,7 +4421,8 @@
       "hanzi": "桌子上有书。",
       "pinyin": "Zhuōzi shàng yǒu shū.",
       "meaning": "Ada buku di atas meja."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-296",
@@ -4141,7 +4436,8 @@
       "hanzi": "这个字怎么读？",
       "pinyin": "Zhège zì zěnme dú?",
       "meaning": "Bagaimana membaca karakter ini?"
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-297",
@@ -4155,7 +4451,8 @@
       "hanzi": "昨天我看了电影。",
       "pinyin": "Zuótiān wǒ kàn le diànyǐng.",
       "meaning": "Kemarin aku menonton film."
-    }
+    },
+    "pos": "Kata benda"
   },
   {
     "id": "hsk3-1-298",
@@ -4169,7 +4466,8 @@
       "hanzi": "请坐这儿。",
       "pinyin": "Qǐng zuò zhèr.",
       "meaning": "Silakan duduk di sini."
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-299",
@@ -4183,7 +4481,8 @@
       "hanzi": "你在做什么？",
       "pinyin": "Nǐ zài zuò shénme?",
       "meaning": "Kamu sedang melakukan apa?"
-    }
+    },
+    "pos": "Kata kerja"
   },
   {
     "id": "hsk3-1-300",
@@ -4197,6 +4496,7 @@
       "hanzi": "妈妈在家做饭。",
       "pinyin": "Māma zài jiā zuòfàn.",
       "meaning": "Ibu memasak di rumah."
-    }
+    },
+    "pos": "Kata kerja"
   }
 ]

@@ -1,5 +1,6 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { z } from "zod";
+import { BaoCharacterSchema, DEFAULT_CHARACTER } from "./bao-character";
 import type { PetPersonality } from "@/lib/mandarin/personas";
 
 const ReviewSchema = z.object({
@@ -30,6 +31,7 @@ export const ProgressSchema = z.object({
     customLabel: z.string().max(32).default(""),
     customStyle: z.string().max(160).default(""),
     customGreeting: z.string().max(120).default(""),
+    character: BaoCharacterSchema.default(DEFAULT_CHARACTER),
   }),
   reviews: z.record(z.string(), ReviewSchema),
   bookmarks: z.array(z.string()),
@@ -83,6 +85,7 @@ const initial: Progress = {
     customLabel: "",
     customStyle: "",
     customGreeting: "",
+    character: DEFAULT_CHARACTER,
   },
   reviews: {},
   bookmarks: [],

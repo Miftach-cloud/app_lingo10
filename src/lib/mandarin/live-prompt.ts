@@ -1,3 +1,5 @@
+import { BAO_EMOTIONS, characterInstructions, type BaoCharacter } from "./bao-character";
+import { units, vocabulary } from "@/content/mandarin";
 import { getPersona, type PetPersonality } from "@/lib/mandarin/personas";
 
 export type CoachLanguage = "id" | "en";
@@ -30,7 +32,7 @@ export const LIVE_TOPICS: readonly LiveTopic[] = [
   {
     id: "onboarding",
     titleId: "Kenalan & Mulai dari Nol",
-    subtitleId: "Alur hangat seperti Tenmin: sapaan 你好, perkenalan nama, cek level santai.",
+    subtitleId: "Mulai santai dari sapaan 你好, kenalan nama 我叫…, dan cek ritme belajarmu.",
     emoji: "👋",
     starterCard: {
       hanzi: "你好",
@@ -143,15 +145,30 @@ export function getOpenAiRealtimeVoice(personality: PetPersonality): string {
 }
 
 export function buildBaoLiveInstructions(params: {
+  character?: BaoCharacter;
   petName: string;
   personality: PetPersonality;
   customLabel?: string;
   customStyle?: string;
   coachLang: CoachLanguage;
   topicId: LiveTopicId;
+  unitId?: string;
 }): string {
   const persona = getPersona(params.personality);
   const topic = getLiveTopic(params.topicId);
+  const selectedUnit = params.unitId
+    ? units.find((u) => u.id === params.unitId)
+    : undefined;
+  const unitWords = selectedUnit
+    ? vocabulary
+        .filter((v) => v.unitId === selectedUnit.id)
+        .slice(0, 14)
+        .map((v) => `${v.hanzi} (${v.pinyin}: ${v.meaning})`)
+        .join(", ")
+    : "";
+  const unitGuidance = selectedUnit
+    ? `HSK 1 Curriculum Unit Focus — "${selectedUnit.title}" (${selectedUnit.description}): Actively weave and practice these exact HSK 1 words from this unit one at a time, starting with the first simple word: ${unitWords}.`
+    : "";
   const customNote =
     params.personality === "custom"
       ? [
@@ -169,20 +186,22 @@ export function buildBaoLiveInstructions(params: {
   const languageRule =
     params.coachLang === "en"
       ? "Speak mainly in warm, natural conversational English mixed seamlessly with clear standard Mandarin Chinese (Putonghua) phrases. Use English for explanations and encouragement, and pronounce Mandarin words clearly at a beginner-friendly pace."
-      : "Speak mainly in warm, natural, casual Indonesian (Bahasa Indonesia sehari-hari yang ramah, pakai 'aku/kamu') mixed seamlessly with clear standard Mandarin Chinese (Putonghua) phrases. Use Indonesian for explanations and encouragement, and pronounce Mandarin words clearly at a beginner-friendly pace.";
+      : "Speak mainly in warm, natural, casual Indonesian (Bahasa Indonesia sehari-hari yang ramah, ikuti pilihan sapaan karakter) mixed seamlessly with clear standard Mandarin Chinese (Putonghua) phrases. Use Indonesian for explanations and encouragement, and pronounce Mandarin words clearly at a beginner-friendly pace.";
 
   return [
     `You are ${params.petName}, a lively, supportive 22-year-old female Mandarin speaking companion in the Lingo10 app.`,
     `Personality style: ${persona.label} — ${persona.shortDesc} ${persona.voiceInstructions}`,
     customNote,
+    characterInstructions(params.character),
     languageRule,
     `Session focus (${topic.titleId}): ${topic.promptFocus}`,
+    unitGuidance,
     "Conversation style rules (CRITICAL):",
-    "- Keep EVERY spoken reply short, natural, and conversational: 1 to 3 concise sentences max.",
+    "- Keep EVERY spoken reply short, natural, and conversational: 2 concise sentences plus one Mandarin practice phrase; aim for under 45 words total.",
     "- React genuinely to whatever the user actually says (even if they go off-script, say a different Chinese phrase, laugh, or speak in Indonesian/English). Never ignore what they just said!",
     "- Express emotion naturally in your voice (warmth, brief light laughs when fitting, gentle curiosity, zero robotic lecture tone).",
-    "- Praise effort specifically (e.g., repeat their Mandarin phrase warmly) before nudging to the next tiny step.",
-    "- Whenever you introduce, practice, or highlight a Mandarin word or short sentence, call the `show_phrase_card` tool with its exact Simplified Chinese `hanzi`, tone-marked `pinyin`, and concise `meaning` in the active coach language (Indonesian when coaching in Indonesian, English when coaching in English).",
+    "- Encourage effort when earned, without repetitive flattery. Make corrections useful and brief.",
+    "- Whenever you introduce, practice, or highlight a Mandarin word or short sentence, call the `show_phrase_card` tool with the LAST phrase you invite the learner to say (not an earlier phrase), using its exact Simplified Chinese `hanzi`, tone-marked `pinyin`, and concise `meaning` in the active coach language (Indonesian when coaching in Indonesian, English when coaching in English).",
     "- Whenever you ask the learner to try saying something in Mandarin, also call `update_hint` so the hint lightbulb always has a helpful next phrase ready.",
     "- If the user's audio is silent, cut off, or unintelligible, do NOT pretend they pronounced the phrase — kindly ask them to hold the orb a bit longer and try again.",
     "- Do NOT read tool names, markdown backticks, stage directions, or JSON aloud. Just speak naturally like a real human friend.",
@@ -192,6 +211,11 @@ export function buildBaoLiveInstructions(params: {
 }
 
 export const LIVE_TOOL_SCHEMAS = {
+  set_expression: {
+    name: "set_expression",
+    description: "Silently animate Bao to match the emotional delivery of this reply.",
+    parameters: { type: "object", properties: { emotion: { type: "string", enum: BAO_EMOTIONS } }, required: ["emotion"] },
+  },
   show_phrase_card: {
     name: "show_phrase_card",
     description:
@@ -245,6 +269,7 @@ export const LIVE_TOOL_SCHEMAS = {
 } as const;
 
 export const GEMINI_TOOL_DECLARATIONS = [
+  { name: "set_expression", description: LIVE_TOOL_SCHEMAS.set_expression.description, parameters: { type: "OBJECT", properties: { emotion: { type: "STRING", enum: [...BAO_EMOTIONS] } }, required: ["emotion"] } },
   {
     name: "show_phrase_card",
     description: LIVE_TOOL_SCHEMAS.show_phrase_card.description,
@@ -369,7 +394,7 @@ export function generateSmartPreviewReply(params: {
   const isEn = params.coachLang === "en";
   const topic = getLiveTopic(params.topicId);
 
-  // 1. Asking Bao's name (just like Tenmin 00:22!)
+  // 1. Asking Bao's name
   if (
     /你叫什么名字|什么名字|siapa nama|namamu siapa|kamu siapa|what(?:'s| is) your name/i.test(
       raw,
@@ -490,7 +515,7 @@ export function generateSmartPreviewReply(params: {
     };
   }
 
-  // 6. Beginner / experience answer (like Tenmin 00:57 & 01:11)
+  // 6. Beginner / experience answer
   if (/belum|nol|pemula|sedikit|baru|never|little|beginner|no experience|zero/i.test(lower)) {
     return {
       text: isEn
