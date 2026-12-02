@@ -218,7 +218,7 @@ export const PET_PERSONAS: Record<PetPersonality, PersonaPreset> = {
     id: "custom",
     label: "Custom",
     emoji: "✨",
-    shortDesc: "Racik sendiri sifat, nada suara, dan sapaan Bao sesukamu.",
+    shortDesc: "Racik sendiri sifat, nada suara, dan sapaan sesukamu.",
     defaultVoice: "zh-CN-XiaoxiaoNeural",
     pitchOffsetHz: 0,
     rateOffset: 0,
@@ -227,7 +227,7 @@ export const PET_PERSONAS: Record<PetPersonality, PersonaPreset> = {
     heroBubbleHanzi: (name) => `你好，我是${name}！`,
     heroBubbleSub: "Karakter custom siap menemanimu!",
     companionTitle: "Karakter buatanmu sendiri.",
-    companionBody: "Atur sifat, nada suara, dan sapaan Bao sesukamu di halaman Pet-ku.",
+    companionBody: "Atur sifat, nada suara, dan sapaan sesukamu di halaman Karakter.",
     studioTestText: "你好！这是我的自定义声音，一起学习汉语吧！",
     voiceInstructions:
       "Speak as a natural 22-year-old Chinese woman matching the user's custom personality note.",

@@ -10,6 +10,7 @@ import {
 
 export function LiveGuessPanel({
   game,
+  companionName,
   disabled,
   canSubmit,
   canPlayAudio,
@@ -23,6 +24,7 @@ export function LiveGuessPanel({
   onSpeakAnswer,
 }: {
   game: GuessGame | null;
+  companionName: string;
   disabled: boolean;
   canSubmit: boolean;
   canPlayAudio: boolean;
@@ -36,10 +38,11 @@ export function LiveGuessPanel({
   onSpeakAnswer: (hanzi: string) => void;
 }) {
   const [inlineGuess, setInlineGuess] = useState("");
+  const name = companionName.trim() || "Zhao Lusi";
 
   if (!game) {
     return (
-      <div className="bao-game-picker" aria-label="Permainan bersama Bao">
+      <div className="bao-game-picker" aria-label={`Permainan bersama ${name}`}>
         <span>Main sambil belajar</span>
         <button
           disabled={disabled}
@@ -66,7 +69,7 @@ export function LiveGuessPanel({
   const handleInlineSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const clean = inlineGuess.trim();
-    if (!clean || !canSubmit || revealed) return;
+    if (!clean || !canSubmit) return;
     setInlineGuess("");
     onSubmitGuess(clean);
   };
@@ -189,6 +192,33 @@ export function LiveGuessPanel({
         )}
       </div>
 
+      {revealed && (
+        <div className="bao-game-practice">
+          <p>
+            Ulangi, lalu ngobrol pakai kata ini. Latihan lanjut tidak mengubah
+            skor; boleh langsung ke soal berikutnya.
+          </p>
+          <form className="bao-game-input" onSubmit={handleInlineSubmit}>
+            <input
+              aria-label="Balasan latihan lanjut"
+              value={inlineGuess}
+              onChange={(e) => setInlineGuess(e.target.value)}
+              placeholder={`Balas ${name} di sini, atau pakai mic…`}
+              maxLength={240}
+              disabled={!canSubmit}
+            />
+            <button
+              type="submit"
+              aria-label="Kirim balasan latihan"
+              disabled={!canSubmit || !inlineGuess.trim()}
+            >
+              <Send size={15} />
+              <span>Kirim</span>
+            </button>
+          </form>
+        </div>
+      )}
+
       <div className="bao-game-actions">
         {revealed ? (
           <button
@@ -220,7 +250,14 @@ export function LiveGuessPanel({
                     : "Petunjuk terbuka"}
               </span>
             </button>
-            <button type="button" disabled={disabled} onClick={onReveal}>
+            <button
+              type="button"
+              disabled={disabled}
+              onClick={() => {
+                setInlineGuess("");
+                onReveal();
+              }}
+            >
               Buka jawaban
             </button>
           </>

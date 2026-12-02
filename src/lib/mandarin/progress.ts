@@ -77,10 +77,10 @@ export const STORAGE_KEY = "lingo10.mandarin.v1";
 const initial: Progress = {
   version: 1,
   pet: {
-    name: "Bao",
+    name: "Zhao Lusi",
     species: "panda",
     color: "mint",
-    accessory: "scarf",
+    accessory: "none",
     personality: "cheerful",
     customLabel: "",
     customStyle: "",

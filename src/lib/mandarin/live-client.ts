@@ -8,6 +8,7 @@ import {
 } from "@/lib/mandarin/live-prompt";
 
 import { BAO_EMOTIONS, type BaoEmotion } from "./bao-character";
+import type { LiveOpeningPhrase } from "./live-openings";
 
 export type LiveSessionState =
   | "idle"
@@ -52,6 +53,7 @@ export interface GeminiTokenPayload {
   model: string;
   voice: string;
   instructions: string;
+  openingPhrase?: LiveOpeningPhrase;
 }
 
 export interface OpenAiTokenPayload {
@@ -61,6 +63,7 @@ export interface OpenAiTokenPayload {
   model: string;
   voice: string;
   instructions: string;
+  openingPhrase?: LiveOpeningPhrase;
 }
 
 function downsampleTo16kPcm16(
@@ -242,9 +245,15 @@ export async function connectGeminiLiveSession(
   let fallbackProcessor: ScriptProcessorNode | null = null;
   let micSource: MediaStreamAudioSourceNode | null = null;
 
+  let smoothedPlaybackLevel = 0;
+  let lastLevelEmitAt = 0;
+  let speakingNotified = false;
+
   const stopPlayback = () => {
     if (playbackMeterRaf !== null) cancelAnimationFrame(playbackMeterRaf);
     playbackMeterRaf = null;
+    smoothedPlaybackLevel = 0;
+    speakingNotified = false;
     if (playbackIdleTimer) {
       clearTimeout(playbackIdleTimer);
       playbackIdleTimer = null;
@@ -263,12 +272,27 @@ export async function connectGeminiLiveSession(
 
   const startPlaybackMeter = () => {
     if (playbackMeterRaf !== null) return;
-    const tick = () => {
-      if (closed || !activeSources.size) { playbackMeterRaf = null; callbacks.onAudioLevel(0); return; }
+    const tick = (nowMs: number) => {
+      if (closed || !activeSources.size) {
+        playbackMeterRaf = null;
+        smoothedPlaybackLevel = 0;
+        speakingNotified = false;
+        callbacks.onAudioLevel(0);
+        return;
+      }
       if (!isHolding) {
         playbackAnalyser.getFloatTimeDomainData(playbackSamples);
-        callbacks.onStateChange("speaking");
-        callbacks.onAudioLevel(computeRms(playbackSamples));
+        const raw = computeRms(playbackSamples);
+        const coeff = raw > smoothedPlaybackLevel ? 0.36 : 0.16;
+        smoothedPlaybackLevel += (raw - smoothedPlaybackLevel) * coeff;
+        if (!speakingNotified) {
+          speakingNotified = true;
+          callbacks.onStateChange("speaking");
+        }
+        if (nowMs - lastLevelEmitAt >= 32) {
+          lastLevelEmitAt = nowMs;
+          callbacks.onAudioLevel(smoothedPlaybackLevel);
+        }
       }
       playbackMeterRaf = requestAnimationFrame(tick);
     };
@@ -283,17 +307,23 @@ export async function connectGeminiLiveSession(
     const { samples } = base64ToFloat32Pcm(base64Audio);
     if (!samples.length) return;
 
+    const now = playbackCtx.currentTime;
+    const isFreshBurst = activeSources.size === 0 || nextPlayTime < now + 0.01;
+    if (isFreshBurst) {
+      // 60ms jitter cushion prevents micro-stutters on network bursts, with a 2ms fade-in to avoid clicks.
+      nextPlayTime = now + 0.06;
+      const ramp = Math.min(48, samples.length);
+      for (let i = 0; i < ramp; i++) {
+        samples[i] *= i / ramp;
+      }
+    }
+
     const audioBuffer = playbackCtx.createBuffer(1, samples.length, 24_000);
     audioBuffer.copyToChannel(samples as Float32Array<ArrayBuffer>, 0);
 
     const source = playbackCtx.createBufferSource();
     source.buffer = audioBuffer;
     source.connect(playbackAnalyser);
-
-    const now = playbackCtx.currentTime;
-    if (nextPlayTime < now + 0.02) {
-      nextPlayTime = now + 0.02;
-    }
 
     source.onended = () => {
       activeSources.delete(source);
@@ -309,6 +339,8 @@ export async function connectGeminiLiveSession(
     if (playbackIdleTimer) clearTimeout(playbackIdleTimer);
     playbackIdleTimer = setTimeout(() => {
       if (closed || isHolding) return;
+      smoothedPlaybackLevel = 0;
+      speakingNotified = false;
       callbacks.onAudioLevel(0);
       callbacks.onStateChange("ready");
     }, remainingMs);
@@ -484,7 +516,7 @@ export async function connectGeminiLiveSession(
         settled = true;
         clearTimeout(connectTimeout);
         callbacks.onStateChange("thinking");
-        // Trigger Bao's warm opening greeting and starter flashcard
+        // Trigger a fresh, organic opening challenge in character (without spoiling the answer yet)
         socket.send(
           JSON.stringify({
             clientContent: {
@@ -493,7 +525,7 @@ export async function connectGeminiLiveSession(
                   role: "user",
                   parts: [
                     {
-                      text: "Start our live voice session now with a short greeting fully in your configured LIVE CHARACTER style, call show_phrase_card for the first Mandarin phrase, and invite me to hold the microphone button and try saying it!",
+                      text: "Start our live voice chat naturally right now in a lively 50:50 Mandarin and Indonesian mix (in your bright youthful voice)! Follow your SESSION OPENER instructions: greet briefly in Mandarin + Indonesian and ask me how to say this session's opening phrase in Mandarin. DO NOT reveal the Mandarin answer or call show_phrase_card yet — wait for me to try or say I don't know.",
                     },
                   ],
                 },
@@ -736,12 +768,17 @@ export async function connectOpenAiRealtimeSession(
       source.connect(analyser);
       const data = new Float32Array(analyser.fftSize);
 
-      const sampleMeter = () => {
+      let smoothedOai = 0;
+      let lastOaiEmit = 0;
+      const sampleMeter = (nowMs: number) => {
         if (closed) return;
         analyser.getFloatTimeDomainData(data);
         const rms = computeRms(data);
-        if (isAssistantSpeaking) {
-          callbacks.onAudioLevel(rms);
+        const coeff = rms > smoothedOai ? 0.36 : 0.16;
+        smoothedOai += (rms - smoothedOai) * coeff;
+        if (isAssistantSpeaking && nowMs - lastOaiEmit >= 32) {
+          lastOaiEmit = nowMs;
+          callbacks.onAudioLevel(smoothedOai);
         }
         meterRaf = requestAnimationFrame(sampleMeter);
       };
@@ -869,7 +906,7 @@ export async function connectOpenAiRealtimeSession(
         type: "response.create",
         response: {
           instructions:
-            "Start our live voice session now with a short greeting fully in your configured LIVE CHARACTER style, call show_phrase_card for the first Mandarin phrase, and invite the learner to hold the microphone button and try saying it!",
+            "Start our live voice chat naturally right now in a lively 50:50 Mandarin and Indonesian mix (in your bright youthful voice)! Follow your SESSION OPENER instructions: greet briefly in Mandarin + Indonesian and ask the learner how to say this session's opening phrase in Mandarin. DO NOT reveal the Mandarin answer or call show_phrase_card yet — wait for them to try or say they don't know.",
         },
       });
       resolve();

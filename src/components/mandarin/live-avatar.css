@@ -1,0 +1,249 @@
+/* Shared illustrated female companion portrait styles (loaded everywhere LiveAvatar renders). */
+.bao-girl-portrait {
+  position: relative;
+  width: 232px;
+  height: 232px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.bao-girl-motion {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+  animation: bao-portrait-breathe 5.2s ease-in-out infinite;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bao-girl-portrait[data-speaking] .bao-girl-motion {
+  animation: none;
+  transition: none;
+}
+
+.bao-girl-portrait[data-listening] .bao-girl-motion {
+  animation: none;
+  transform: rotate(-2.5deg) scale(1.018);
+}
+
+.bao-girl-ring {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  padding: 6px;
+  background: linear-gradient(145deg, #ffffff 0%, var(--bao-rim, #b9d4b4) 100%);
+  box-shadow:
+    0 14px 30px rgba(36, 78, 59, 0.12),
+    0 0 0 6px rgba(255, 255, 255, 0.72);
+  transition: box-shadow 220ms ease;
+}
+
+.bao-girl-portrait[data-speaking] .bao-girl-ring {
+  box-shadow:
+    0 14px 32px var(--bao-glow, rgba(116, 165, 118, 0.3)),
+    0 0 0 6px rgba(255, 255, 255, 0.86),
+    0 0 0 11px var(--bao-glow, rgba(116, 165, 118, 0.2));
+}
+
+.bao-girl-portrait[data-listening] .bao-girl-ring {
+  box-shadow:
+    0 12px 26px rgba(210, 140, 88, 0.24),
+    0 0 0 6px rgba(255, 250, 242, 0.9),
+    0 0 0 10px rgba(226, 147, 105, 0.22);
+}
+
+.bao-girl-canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #faf9f5;
+}
+
+.bao-girl-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  opacity: 0;
+  will-change: opacity;
+  transition: opacity 160ms cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.bao-girl-portrait[data-speaking] .bao-girl-frame {
+  transition: none;
+}
+
+.bao-girl-frame.active {
+  opacity: 1;
+}
+
+.bao-girl-vignette {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 18px rgba(45, 70, 54, 0.08);
+  pointer-events: none;
+}
+
+.bao-girl-fx {
+  position: absolute;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.bao-girl-fx.fx-sparkle {
+  width: 44px;
+  height: 44px;
+  top: 4px;
+  right: 2px;
+  animation: bao-fx-pop 1.2s ease-in-out infinite;
+}
+
+.bao-girl-fx.fx-stern {
+  width: 34px;
+  height: 34px;
+  top: 8px;
+  right: 8px;
+  animation: bao-fx-pop 0.9s ease-in-out infinite;
+}
+
+.bao-girl-thinking {
+  position: absolute;
+  top: 8px;
+  right: 6px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(45, 78, 59, 0.14);
+  box-shadow: 0 4px 10px rgba(36, 78, 59, 0.08);
+}
+
+.bao-girl-thinking i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: bao-dot-bounce 1s ease-in-out infinite;
+}
+
+.bao-girl-thinking i:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.bao-girl-thinking i:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+.bao-girl-accessory {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.bao-girl-accessory.acc-flower {
+  width: 40px;
+  height: 40px;
+  top: 10px;
+  left: 12px;
+  filter: drop-shadow(0 3px 6px rgba(45, 70, 54, 0.14));
+}
+
+.bao-girl-accessory.acc-badge {
+  top: 10px;
+  left: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  border: 1px solid rgba(45, 78, 59, 0.14);
+  box-shadow: 0 4px 10px rgba(36, 78, 59, 0.1);
+}
+
+/* Context-specific sizing across Home Hero, Sidebar, Character Studio, and Conversation */
+.bao-girl-portrait.hero-pet {
+  width: 206px;
+  height: 206px;
+  margin-top: 44px;
+  z-index: 2;
+}
+
+.bao-girl-portrait.sidebar-pet {
+  width: 156px;
+  height: 156px;
+  z-index: 1;
+}
+
+.bao-girl-portrait.studio-pet {
+  width: 244px;
+  height: 244px;
+  margin: 18px 0 12px;
+  z-index: 1;
+}
+
+.bao-girl-portrait.room-avatar {
+  width: 138px;
+  height: 138px;
+  margin: auto;
+  z-index: 1;
+}
+
+@keyframes bao-portrait-breathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4px) scale(1.008); }
+}
+
+@keyframes bao-fx-pop {
+  0%, 100% { transform: scale(0.94); opacity: 0.85; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes bao-dot-bounce {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+  40% { transform: translateY(-3px); opacity: 1; }
+}
+
+@media (max-width: 1250px) {
+  .bao-girl-portrait.hero-pet {
+    width: 180px;
+    height: 180px;
+  }
+  .bao-girl-portrait.sidebar-pet {
+    width: 142px;
+    height: 142px;
+  }
+}
+
+@media (max-width: 520px) {
+  .bao-girl-portrait.hero-pet {
+    width: 148px;
+    height: 148px;
+    margin-top: 64px;
+  }
+  .bao-girl-portrait.studio-pet {
+    width: 210px;
+    height: 210px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bao-girl-motion,
+  .bao-girl-fx,
+  .bao-girl-thinking i {
+    animation: none !important;
+    transition: none !important;
+  }
+}

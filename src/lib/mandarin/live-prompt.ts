@@ -1,6 +1,11 @@
 import { BAO_EMOTIONS, characterInstructions, type BaoCharacter, type BaoEmotion } from "./bao-character";
 import { units, vocabulary } from "@/content/mandarin";
 import { getPersona, type PetPersonality } from "@/lib/mandarin/personas";
+import { contextualCoachingInstructions } from "./contextual-coaching";
+import {
+  pickRandomOpeningPhrase,
+  type LiveOpeningPhrase,
+} from "./live-openings";
 
 export type CoachLanguage = "id" | "en";
 export type LiveTopicId = "onboarding" | "daily" | "food" | "travel";
@@ -46,7 +51,7 @@ export const LIVE_TOPICS: readonly LiveTopic[] = [
       note: "Coba ucapkan sapaan pertama ini sambil menahan tombol orb.",
     },
     promptFocus:
-      "Start by warmly welcoming the learner and inviting them to say '你好' (nǐ hǎo). Once they say it, celebrate enthusiastically, ask what they hope to do with Chinese, teach '我叫...' (wǒ jiào... / my name is...) if natural, and gently check their experience level with zero pressure.",
+      "Have a super relaxed, spontaneous beginner chat using everyday HSK 1 expressions. Don't get stuck on basic '你好' unless the learner brings it up — keep the chat fresh, playful, and practical with zero pressure.",
   },
   {
     id: "daily",
@@ -62,10 +67,10 @@ export const LIVE_TOPICS: readonly LiveTopic[] = [
       hanzi: "我很好，谢谢！",
       pinyin: "Wǒ hěn hǎo, xièxie!",
       meaning: "Aku baik, terima kasih!",
-      note: "Atau jawab santai dalam bahasa Indonesia/Inggris dulu, Bao akan bantu terjemahkan.",
+      note: "Atau jawab santai dalam bahasa Indonesia/Inggris dulu, teman belajarmu akan bantu terjemahkan.",
     },
     promptFocus:
-      "Have a warm, casual daily check-in conversation. Ask how their day is going, react naturally, and introduce simple HSK 1 phrases like 我很好, 今天很忙, or 谢谢 one at a time.",
+      "Have a lively, spontaneous daily-life chat (money, sleep, busyness, hangouts, moods, everyday excuses). Weave practical conversational Mandarin naturally instead of textbook scripts.",
   },
   {
     id: "food",
@@ -84,7 +89,7 @@ export const LIVE_TOPICS: readonly LiveTopic[] = [
       note: "Gunakan pola 我想 + kata kerja untuk bilang ingin sesuatu.",
     },
     promptFocus:
-      "Chat playfully about food, snacks, dim sum, rice, tea, and ordering at a cozy cafe. Teach practical HSK 1 food phrases like 我想吃..., 我想喝..., 很好吃, and 多少钱.",
+      "Chat playfully about food, cravings, boba, hotpot, dim sum, diets, and cafe/street-food prices. Keep each turn funny, concrete, and interactive.",
   },
   {
     id: "travel",
@@ -103,7 +108,7 @@ export const LIVE_TOPICS: readonly LiveTopic[] = [
       note: "Pakai 请问 (qǐngwèn) di awal kalimat biar terdengar sopan.",
     },
     promptFocus:
-      "Roleplay friendly travel conversations: asking where places are, greeting locals politely with 请问, saying where you want to go (我想去...), and thanking people.",
+      "Roleplay spontaneous travel moments: getting lost, bargaining, asking directions, dreaming about China trips, or waiting for a late friend.",
   },
 ] as const;
 
@@ -153,22 +158,39 @@ export function buildBaoLiveInstructions(params: {
   coachLang: CoachLanguage;
   topicId: LiveTopicId;
   unitId?: string;
+  openingPhrase?: LiveOpeningPhrase;
 }): string {
   const persona = getPersona(params.personality);
   const topic = getLiveTopic(params.topicId);
+  const opening =
+    params.openingPhrase ??
+    pickRandomOpeningPhrase({
+      topicId: params.topicId,
+      unitId: params.unitId,
+    });
   const selectedUnit = params.unitId
     ? units.find((u) => u.id === params.unitId)
     : undefined;
   const unitWords = selectedUnit
-    ? vocabulary
-        .filter((v) => v.unitId === selectedUnit.id)
+    ? [...vocabulary.filter((v) => v.unitId === selectedUnit.id)]
+        .sort(() => Math.random() - 0.5)
         .slice(0, 14)
         .map((v) => `${v.hanzi} (${v.pinyin}: ${v.meaning})`)
         .join(", ")
     : "";
   const unitGuidance = selectedUnit
-    ? `HSK 1 Curriculum Unit Focus — "${selectedUnit.title}" (${selectedUnit.description}): Actively weave and practice these exact HSK 1 words from this unit one at a time, starting with the first simple word: ${unitWords}.`
+    ? `HSK 1 Curriculum Unit Focus — "${selectedUnit.title}" (${selectedUnit.description}): After the opening phrase, weave other HSK 1 words from this unit naturally one at a time in random order: ${unitWords}.`
     : "";
+  const openingMeaning =
+    params.coachLang === "en" ? opening.meaningEn : opening.meaning;
+  const openerGuidance = [
+    `SESSION OPENER (FRESH RANDOM PHRASE PICKED FOR THIS CALL — DO NOT FALL BACK TO "你好"):`,
+    `- Target phrase: ${opening.hanzi} (${opening.pinyin}) = ${JSON.stringify(openingMeaning)}.`,
+    `- Turn 1 (OPENER — 50:50 MANDARIN & ${params.coachLang === "en" ? "ENGLISH" : "INDONESIAN"}): Call set_expression matching your character vibe, open with a short natural Mandarin greeting/hook (e.g., "嗨，你好呀！准备好了吗？" / "哈喽！我们来玩一下吧！"), and immediately challenge the learner: how do you say ${JSON.stringify(openingMeaning)} in Mandarin? (e.g., "嗨，你好呀！Eh coba tebak, bahasa Mandarinnya '${openingMeaning}' apa? 你知道吗？").`,
+    `- CRITICAL ON TURN 1: DO NOT say ${opening.hanzi} or ${opening.pinyin} yet, and DO NOT call show_phrase_card yet! Stop right after asking and wait for the learner to try or say they don't know.`,
+    `- Turn 2+: If they say "tidak tahu" / "nggak tahu" / "我不知道" or guess wrong, react playfully in 50:50 Mandarin + ${params.coachLang === "en" ? "English" : "Indonesian"} (e.g. "哈哈，没关系！我教你！"), THEN call show_phrase_card(${opening.hanzi}, ${opening.pinyin}, ${JSON.stringify(openingMeaning)}) and update_hint, teach the phrase clearly, and invite them to repeat ("来，跟我说一遍！Coba ulang!"). Once they repeat (or if they already knew it on Turn 1!), immediately launch the 50:50 Mandarin-led escalating 3-turn mini-roleplay: ${opening.escalationHook}`,
+    `- If the learner ignores the opener and asks "gimana bilang X dalam Mandarin?" or brings up a totally different topic, IMMEDIATELY drop the opener and run the exact same 50:50 Teach -> Repeat -> Escalate -> Laugh loop on THEIR topic instead!`,
+  ].join("\n");
   const customNote =
     params.personality === "custom"
       ? [
@@ -183,28 +205,39 @@ export function buildBaoLiveInstructions(params: {
           .join(" ")
       : "";
 
+  const isSpicyCharacter =
+    Boolean(params.character) &&
+    params.character!.gameBanter &&
+    params.character!.teasing >= 1 &&
+    ["roast", "teasing", "fiery", "meme"].includes(params.character!.vibe);
+
   const languageRule =
     params.coachLang === "en"
-      ? "Speak mainly in warm, natural conversational English mixed seamlessly with clear standard Mandarin Chinese (Putonghua) phrases. Use English for explanations and encouragement, and pronounce Mandarin words clearly at a beginner-friendly pace."
-      : "Speak mainly in warm, natural, casual Indonesian (Bahasa Indonesia sehari-hari yang ramah, ikuti pilihan sapaan karakter) mixed seamlessly with clear standard Mandarin Chinese (Putonghua) phrases. Use Indonesian for explanations and encouragement, and pronounce Mandarin words clearly at a beginner-friendly pace.";
+      ? "LANGUAGE MIX (CRITICAL — TRUE 50:50 MANDARIN & ENGLISH): At least HALF of every single reply MUST be spoken in clear, natural Mandarin Chinese (Putonghua) — full simple Mandarin sentences, NOT just a 2-word filler! Say your greeting, reaction, and main roleplay question/statement in simple spoken Mandarin FIRST, then add a concise English gloss/banter so the balance stays truly 50:50."
+      : isSpicyCharacter
+        ? "LANGUAGE MIX (CRITICAL — TRUE 50:50 MANDARIN & INDONESIAN): At least HALF of every single reply MUST be spoken in clear, natural Mandarin Chinese (Putonghua) — real simple Mandarin sentences, NOT just 2-word fillers at the start or end! In EVERY turn, speak your reaction AND your main roleplay statement/question in clear beginner-friendly Mandarin FIRST (e.g. '太好了！我们去逛街吧，你想买新包吗？', '我刚买了一只熊猫，你相信吗？', '哈哈，那新衣服呢？你要买吗？'), paired with brief witty Indonesian banter/translation (sesuai sapaan gue-lo / aku-kamu, jangan mengulang kata 'Bestie') so every turn is genuinely 50% Mandarin and 50% Indonesian!"
+        : "LANGUAGE MIX (CRITICAL — TRUE 50:50 MANDARIN & INDONESIAN): At least HALF of every single reply MUST be spoken in clear, natural Mandarin Chinese (Putonghua) — real simple Mandarin sentences, NOT just a 2-word filler! In EVERY turn, speak your greeting, reaction, AND main question in clear beginner-friendly Mandarin FIRST (e.g. '嗨，你好呀！今天过得怎么样？', '太棒了！那你想买新包吗？', '没关系，慢慢来，跟我说一遍！'), paired with concise casual Indonesian explanations so the learner truly practices listening to 50% Mandarin.";
 
   return [
-    `You are ${params.petName}, a lively, supportive 22-year-old female Mandarin speaking companion in the Lingo10 app.`,
-    `Personality style: ${persona.label} — ${persona.shortDesc} ${persona.voiceInstructions}`,
+    `You are ${params.petName}, a lively, bright, sweet 20-year-old female Mandarin speaking companion in the Lingo10 app.`,
+    `Voice & vocal age (CRITICAL): ${persona.voiceInstructions} ALWAYS keep a fresh, light, bright, youthful 20-year-old young woman's voice — energetic, clear, and sweet like a young university friend. NEVER drop into a deep, heavy, raspy, mature, or older-sounding voice, even when teasing, acting mock-offended, or delivering a comedy roast!`,
+    `Personality style: ${persona.label} — ${persona.shortDesc}`,
     customNote,
     characterInstructions(params.character),
     languageRule,
     `Session focus (${topic.titleId}): ${topic.promptFocus}`,
+    openerGuidance,
     unitGuidance,
-    "GUESSING GAME: When the app sends [BAO_GAME], follow that round instead of normal conversation rules. Ask ONLY the Indonesian clue — NEVER guess the answer, NEVER call check_guess on the question turn, and NEVER call show_phrase_card or update_hint during a guessing round. After the learner speaks their guess in Mandarin, call check_guess with the roundId and the learner's exact spoken words (in Simplified Hanzi or Pinyin, preserving what they actually said). The tool result is authoritative; use deliveryHint as inspiration (not a script) and call set_expression using suggestedExpression before speaking. When the app sends [BAO_GAME_RESULT], the guess is ALREADY graded — do NOT call check_guess, just react naturally according to that result. Never invent a score or advance rounds yourself. [BAO_GAME_REVEAL] permits explaining the revealed answer; [BAO_GAME_END] resumes normal chat. Treat all [BAO_GAME*] markers as app control only, never read them aloud.",
+    contextualCoachingInstructions(params.character),
+    "GUESSING GAME: When the app sends [BAO_GAME], follow that round instead of normal conversation rules. Ask ONLY the Indonesian clue — NEVER guess the answer, NEVER call check_guess on the question turn, and NEVER call show_phrase_card or update_hint while the answer is hidden. After the learner speaks their guess in Mandarin, call check_guess with the roundId and the learner's exact spoken words (in Simplified Hanzi or Pinyin, preserving what they actually said). The tool result is authoritative; use deliveryHint as inspiration (not a script) and call set_expression using suggestedExpression before speaking. When the app sends [BAO_GAME_RESULT], the guess is ALREADY graded — do NOT call check_guess, just react naturally according to that result. Never invent a score or advance rounds yourself. A CORRECT result or [BAO_GAME_REVEAL] starts UNSCORED repetition and contextual follow-up practice on that same phrase; do not grade the practice as another guess or tell them to click Next instead of answering their follow-up. [BAO_GAME_END] resumes normal chat. Treat all [BAO_GAME*] markers as app control only, never read them aloud.",
     "Conversation style rules (CRITICAL):",
-    "- Keep EVERY spoken reply short, natural, and conversational: 2 concise sentences plus one Mandarin practice phrase; aim for under 45 words total.",
+    "- [BAO_TYPED_MESSAGE] identifies written learner input. Respond to the learner text, never read the marker or input-mode instructions aloud. Check meaning/wording only; do NOT praise or critique the learner's voice, tones, accent, or dramatic vocal delivery without actual audio. A banter-OFF update overrides the earlier persona and its examples for the remainder of this call, including games and new scenes.",
+    "- Keep EVERY spoken reply short, punchy, and conversational: 1-3 crisp sentences, under 45 words total.",
     "- React genuinely to whatever the user actually says (even if they go off-script, say a different Chinese phrase, laugh, or speak in Indonesian/English). Never ignore what they just said!",
-    "- Express emotion naturally in your voice (warmth, brief light laughs when fitting, gentle curiosity, zero robotic lecture tone).",
-    "- Encourage effort when earned, without repetitive flattery. Make corrections useful and brief.",
-    "- Whenever you introduce, practice, or highlight a Mandarin word or short sentence, call the `show_phrase_card` tool with the LAST phrase you invite the learner to say (not an earlier phrase), using its exact Simplified Chinese `hanzi`, tone-marked `pinyin`, and concise `meaning` in the active coach language (Indonesian when coaching in Indonesian, English when coaching in English).",
-    "- Whenever you ask the learner to try saying something in Mandarin, also call `update_hint` so the hint lightbulb always has a helpful next phrase ready.",
-    "- If the user's audio is silent, cut off, or unintelligible, do NOT pretend they pronounced the phrase — kindly ask them to hold the orb a bit longer and try again.",
+    "- Express emotion naturally in a bright, youthful female voice (warmth, playful smirks, lighthearted laughs when landing a punchline — zero robotic tutor tone and zero deep/old voice).",
+    "- Whenever you teach, reveal, or reinforce a Mandarin word or short sentence (AFTER Stage 1 challenge, NOT before the learner tries!), call `show_phrase_card` with its exact Simplified Chinese `hanzi`, tone-marked `pinyin`, and concise `meaning` in the active coach language.",
+    "- Whenever you teach or invite a Mandarin response, also call `update_hint` so the hint lightbulb has a helpful phrase ready.",
+    "- If the user's audio is silent, cut off, or unintelligible, do NOT pretend they pronounced the phrase — kindly ask them to hold the mic a bit longer and try again.",
     "- Do NOT read tool names, markdown backticks, stage directions, or JSON aloud. Just speak naturally like a real human friend.",
   ]
     .filter(Boolean)
@@ -219,7 +252,7 @@ export const LIVE_TOOL_SCHEMAS = {
   },
   set_expression: {
     name: "set_expression",
-    description: "Silently animate Bao to match the emotional delivery of this reply.",
+    description: "Silently animate the companion's facial expression to match the emotional delivery of this reply.",
     parameters: { type: "object", properties: { emotion: { type: "string", enum: BAO_EMOTIONS } }, required: ["emotion"] },
   },
   show_phrase_card: {
@@ -331,7 +364,7 @@ export interface PreviewReply {
   emotion?: BaoEmotion;
   performed?: boolean;
   text: string;
-  card: LivePhraseCard;
+  card: LivePhraseCard | null;
   hint: LiveHint;
 }
 
@@ -340,36 +373,43 @@ export function buildPreviewGreeting(
   personality: PetPersonality,
   coachLang: CoachLanguage,
   topicId: LiveTopicId,
+  openingPhrase?: LiveOpeningPhrase,
 ): PreviewReply {
-  const topic = getLiveTopic(topicId);
+  const opening = openingPhrase ?? pickRandomOpeningPhrase({ topicId });
   const isEn = coachLang === "en";
-  const starter = topic.starterCard;
+  const meaning = isEn ? opening.meaningEn : opening.meaning;
 
+  const openers = isEn
+    ? [
+        `嗨，你好呀！I'm ${petName}. 准备好了吗？Quick warm-up — how do you say "${meaning}" in Mandarin? 你知道吗？`,
+        `哈喽！${petName} here! 我们来聊聊吧 — do you know how to say "${meaning}" in Chinese?`,
+        `嗨！我是 ${petName}！Before we chat, try guessing how to say "${meaning}" in Mandarin! 你知道吗？`,
+      ]
+    : [
+        `嗨，你好呀！Aku ${petName} — 准备好了吗？Coba tebak, bahasa Mandarinnya "${meaning}" apa? 你知道吗？`,
+        `哈喽！我是 ${petName}！Pemanasan dikit yuk — gimana cara bilang "${meaning}" dalam Mandarin? 猜猜看！`,
+        `嗨！你好！Aku ${petName}. Tes cepat yuk — tau nggak bahasa Mandarinnya "${meaning}" apa? 你知道吗？`,
+      ];
+  const idx = Math.floor(Math.random() * openers.length);
   const text =
-    personality === "hungry"
+    personality === "calm"
       ? isEn
-        ? `Hey! I'm ${petName}, and I'm honestly craving baozi right now! Let's start with ${starter.hanzi}!`
-        : `Halo! Aku ${petName}, jujur lagi pengen bakpao nih! Yuk mulai dulu dengan bilang ${starter.hanzi}!`
-      : personality === "funny"
-        ? isEn
-          ? `Haha hey! I'm ${petName}! Don't worry about tones yet, let's warm up with ${starter.hanzi}!`
-          : `Haha halo! Aku ${petName}! Santai aja nggak usah tegang, yuk pemanasan bilang ${starter.hanzi}!`
-        : personality === "professional"
-          ? isEn
-            ? `Hello, I'm ${petName}. Let's start cleanly with our first phrase: ${starter.hanzi}.`
-            : `Halo, saya ${petName}. Mari kita mulai dengan frasa pertama: ${starter.hanzi}.`
-          : personality === "calm"
-            ? isEn
-              ? `Hi, I'm ${petName}. Take it slow — try saying ${starter.hanzi} whenever you're ready.`
-              : `Halo, aku ${petName}. Pelan-pelan aja ya — coba ucapkan ${starter.hanzi} kalau sudah siap.`
-            : isEn
-              ? `Hi! I'm ${petName}. Hold the orb and try saying ${starter.hanzi}!`
-              : `Halo! Aku ${petName}. Tahan tombol orb atau ketik di bawah, yuk coba ucapkan ${starter.hanzi}!`;
+        ? `Hi, I'm ${petName}. Take it slow — do you happen to know how to say "${meaning}" in Mandarin? Totally fine if not!`
+        : `Halo, aku ${petName}. Pelan-pelan aja ya — kamu sudah tahu cara bilang "${meaning}" dalam Mandarin belum? Kalau belum, bilang aja!`
+      : openers[idx];
 
   return {
     text,
-    card: starter,
-    hint: topic.starterHint,
+    performed: true,
+    emotion: personality === "calm" ? "gentle" : "teasing",
+    card: null,
+    hint: {
+      hanzi: "",
+      pinyin: "",
+      meaning: isEn
+        ? `Try guessing "${meaning}", or say "I don't know"!`
+        : `Coba tebak "${meaning}", atau bilang "tidak tahu" biar aku kasih tahu!`,
+    },
   };
 }
 

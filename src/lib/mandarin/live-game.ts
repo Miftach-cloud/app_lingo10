@@ -1,5 +1,6 @@
 import { DEFAULT_CHARACTER, type BaoCharacter } from "./bao-character";
 import { gamePerformanceInstructions } from "./game-performance";
+import { POST_GUESS_PRACTICE } from "./contextual-coaching";
 import { characters, vocabulary } from "@/content/mandarin";
 
 export type GuessMode = "word" | "sentence";
@@ -256,6 +257,7 @@ export function createGuessGame(
   mode: GuessMode,
   unitId = "",
   random = Math.random,
+  excludeHanzi?: Iterable<string>,
 ): GuessGame {
   const prefix = mode === "word" ? "w" : "s";
   const seen = new Set<string>();
@@ -314,12 +316,26 @@ export function createGuessGame(
       return true;
     });
 
-  for (let i = rawQuestions.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    [rawQuestions[i], rawQuestions[j]] = [rawQuestions[j], rawQuestions[i]];
-  }
+  const excludedKeys = new Set(
+    [...(excludeHanzi ?? [])].map((h) => normalizeGuess(h)),
+  );
+  const freshQuestions = excludedKeys.size
+    ? rawQuestions.filter((q) => !excludedKeys.has(normalizeGuess(q.hanzi)))
+    : rawQuestions;
+  const staleQuestions = excludedKeys.size
+    ? rawQuestions.filter((q) => excludedKeys.has(normalizeGuess(q.hanzi)))
+    : [];
 
-  const selected: GuessQuestion[] = rawQuestions.slice(0, 5).map((q, idx) => ({
+  const shuffle = <T,>(arr: T[]) => {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  };
+
+  const ordered = [...shuffle(freshQuestions), ...shuffle(staleQuestions)];
+  const selected: GuessQuestion[] = ordered.slice(0, 5).map((q, idx) => ({
     ...q,
     id: `${prefix}${idx + 1}`,
   }));
@@ -556,14 +572,18 @@ export function gameResultInstruction(
   game: GuessGame,
   userAnswer: string,
   delivery: { text: string; emotion: string },
+  banterOff = false,
 ): string {
   const q = game.questions[game.index];
+  const calmNote = banterOff
+    ? " Banter is OFF for the rest of this call: stay calm, warm, and gentle with zero teasing or sarcasm."
+    : "";
   if (game.status === "correct") {
-    return `[BAO_GAME_RESULT] Round ${q.id} ALREADY GRADED by the app as CORRECT (do NOT call check_guess). Learner answered ${JSON.stringify(userAnswer)}. Correct answer: ${q.hanzi} (${q.pinyin}) meaning ${JSON.stringify(q.meaning)}. Call set_expression("${delivery.emotion}") and react briefly in character (inspired by: ${JSON.stringify(delivery.text)}). Praise briefly and wait for the learner to click Next; do NOT invent another question.`;
+    return `[BAO_GAME_RESULT] Round ${q.id} ALREADY GRADED by the app as CORRECT (do NOT call check_guess). Learner answered ${JSON.stringify(userAnswer)}. Correct answer: ${q.hanzi} (${q.pinyin}) meaning ${JSON.stringify(q.meaning)}. Call set_expression("${delivery.emotion}") and react briefly in character (inspired by: ${JSON.stringify(delivery.text)}).${calmNote} ${POST_GUESS_PRACTICE}`;
   }
   const closeness =
     game.lastMatchKind === "close"
       ? "VERY CLOSE (almost right, small pronunciation or word slip)"
       : "INCORRECT";
-  return `[BAO_GAME_RESULT] Round ${q.id} ALREADY GRADED by the app as ${closeness} (do NOT call check_guess). Learner answered ${JSON.stringify(userAnswer)} for clue ${JSON.stringify(q.meaning)}. DO NOT reveal the Mandarin answer yet! Call set_expression("${delivery.emotion}") and give a short natural reaction (inspired by: ${JSON.stringify(delivery.text)}) encouraging them to try again.`;
+  return `[BAO_GAME_RESULT] Round ${q.id} ALREADY GRADED by the app as ${closeness} (do NOT call check_guess). Learner answered ${JSON.stringify(userAnswer)} for clue ${JSON.stringify(q.meaning)}. DO NOT reveal the Mandarin answer yet! Call set_expression("${delivery.emotion}") and give a short natural reaction (inspired by: ${JSON.stringify(delivery.text)}) encouraging them to try again.${calmNote}`;
 }

@@ -9,10 +9,11 @@ import {
 } from "@/lib/mandarin/live-prompt";
 
 import { BaoCharacterSchema, DEFAULT_CHARACTER } from "@/lib/mandarin/bao-character";
+import { pickRandomOpeningPhrase } from "@/lib/mandarin/live-openings";
 
 const TokenRequestSchema = z.object({
   character: BaoCharacterSchema.default(DEFAULT_CHARACTER),
-  petName: z.string().trim().min(1).max(24).default("Bao"),
+  petName: z.string().trim().min(1).max(24).default("Zhao Lusi"),
   personality: z
     .enum(["cheerful", "funny", "professional", "hungry", "calm", "strict", "custom"])
     .default("cheerful"),
@@ -22,6 +23,7 @@ const TokenRequestSchema = z.object({
   topicId: z.enum(["onboarding", "daily", "food", "travel"]).default("onboarding"),
   unitId: z.string().max(40).optional().default(""),
   preferredProvider: z.enum(["auto", "gemini", "openai"]).optional().default("auto"),
+  excludeHanzi: z.array(z.string().max(40)).max(30).optional().default([]),
 });
 
 function resolveRealtimeKeys() {
@@ -103,6 +105,12 @@ export async function POST(request: Request) {
     targetProvider = "openai";
   }
 
+  const openingPhrase = pickRandomOpeningPhrase({
+    topicId: params.topicId,
+    unitId: params.unitId || undefined,
+    excludeHanzi: params.excludeHanzi,
+  });
+
   const instructions = buildBaoLiveInstructions({
     petName: params.petName,
     character: params.character,
@@ -112,12 +120,14 @@ export async function POST(request: Request) {
     coachLang: params.coachLang,
     topicId: params.topicId,
     unitId: params.unitId || undefined,
+    openingPhrase,
   });
 
   if (targetProvider === "preview") {
     return NextResponse.json({
       provider: "preview",
       availableProviders: cfg.availableProviders,
+      openingPhrase,
       message:
         "Mode Pratinjau aktif. Tambahkan GEMINI_API_KEY (gratis via Google AI Studio) atau OPENAI_API_KEY di .env.local untuk mengaktifkan Native Realtime Speech-to-Speech.",
     });
@@ -159,6 +169,7 @@ export async function POST(request: Request) {
         model: cfg.geminiModel,
         voice,
         instructions,
+        openingPhrase,
         availableProviders: cfg.availableProviders,
       });
     } catch (error) {
@@ -251,6 +262,7 @@ export async function POST(request: Request) {
       model: cfg.openaiModel,
       voice,
       instructions,
+      openingPhrase,
       availableProviders: cfg.availableProviders,
     });
   } catch (error) {

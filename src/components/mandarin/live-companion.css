@@ -25,7 +25,7 @@
 .bao-sample-quote { margin:0 auto 18px; border:1px dashed #d7dcc9; background:#f1f3e7; border-radius:14px; padding:14px 20px; max-width:400px; }.bao-sample-quote small { font-size:8px; letter-spacing:1.3px; color:#7d866e; }.bao-sample-quote p { font-size:13px; line-height:1.7; margin:8px 0 0; }
 .bao-start { width:100%; max-width:408px; min-height:57px; padding:15px 23px; background:var(--green); color:#fff; border:0; border-radius:16px; display:flex; align-items:center; justify-content:center; gap:12px; margin:auto; font-weight:650!important; box-shadow:0 8px 16px #244e3b14; transition:transform .2s,background .2s; }.bao-start:hover { background:#316349; transform:translateY(-2px); }.bao-start>span { flex:1; text-align:left; }.bao-start-note { color:#858a7e; font-size:10px; margin:12px 0 17px; }.bao-appearance { display:inline-flex; gap:7px; align-items:center; font-size:11px; color:#71796a!important; padding:5px; }
 .bao-setup { padding-top:18px; }.bao-setup-heading { display:flex; gap:14px; align-items:center; margin:0 0 20px; }.bao-step { border:1px solid #dce1d0; width:31px; height:31px; border-radius:50%; display:grid; place-items:center; font-size:10px; color:#81916b; flex-shrink:0; }.bao-setup h2 { font-size:19px; font-weight:650; margin:0 0 5px; letter-spacing:-.5px; }.bao-setup-heading p { margin:0; color:#858a7d; font-size:12px; }
-.bao-vibe-grid { display:grid; grid-template-columns:1fr 1fr; gap:9px; }.bao-vibe { display:flex; align-items:center; text-align:left; gap:11px; background:#fffefa; border:1px solid var(--line); border-radius:14px; padding:15px 13px; min-height:77px; color:var(--ink); transition:border-color .2s,background .2s; }.bao-vibe:last-child { grid-column:1/-1; min-height:65px; }.bao-vibe:hover { border-color:#b2bea1; }.bao-vibe.selected { background:#edf2df; border-color:#94aa70; box-shadow:inset 0 0 0 .5px #94aa70; }.bao-vibe-emoji { width:37px; height:37px; display:grid; place-items:center; font-size:24px; background:#f3f3eb; border-radius:11px; flex-shrink:0; }.bao-vibe.selected .bao-vibe-emoji { background:#e1eacb; }.bao-vibe strong { display:block; font-size:13px; font-weight:650; margin-bottom:5px; }.bao-vibe small { display:block; font-size:10px; line-height:1.4; color:#7a8171; }
+.bao-vibe-grid { display:grid; grid-template-columns:1fr 1fr; gap:9px; }.bao-vibe { display:flex; align-items:center; text-align:left; gap:11px; background:#fffefa; border:1px solid var(--line); border-radius:14px; padding:15px 13px; min-height:77px; color:var(--ink); transition:border-color .2s,background .2s; }.bao-vibe:hover { border-color:#b2bea1; }.bao-vibe.selected { background:#edf2df; border-color:#94aa70; box-shadow:inset 0 0 0 .5px #94aa70; }.bao-vibe-emoji { width:37px; height:37px; display:grid; place-items:center; font-size:24px; background:#f3f3eb; border-radius:11px; flex-shrink:0; }.bao-vibe.selected .bao-vibe-emoji { background:#e1eacb; }.bao-vibe strong { display:block; font-size:13px; font-weight:650; margin-bottom:5px; }.bao-vibe small { display:block; font-size:10px; line-height:1.4; color:#7a8171; }
 .bao-tuning { margin:13px 0 28px; border-bottom:1px solid var(--line); padding-bottom:18px; }.bao-tuning summary { cursor:pointer; font-size:12px; color:#5f7151; padding:9px 2px; }.bao-tuning summary>span { float:right; color:#92988b; font-size:10px; }.bao-tuning-body { padding:14px 2px 2px; display:flex; flex-direction:column; gap:10px; }.bao-tuning-body label { display:flex; align-items:center; justify-content:space-between; font-size:12px; margin-top:5px; }.bao-tuning-body label>span { color:#909688; font-size:10px; }.bao-tuning-body label>strong { font-weight:500; font-size:11px; color:#748458; }.bao-tuning-body input[type=range] { accent-color:#628147; width:100%; min-height:24px; }.bao-tuning-body input:not([type=range]),.bao-tuning-body textarea,.bao-tuning-body select,.bao-select-row select,.bao-provider select { border:1px solid #dfe3d6; border-radius:10px; padding:11px; background:#fffefa; color:#44513c; width:100%; min-width:0; font-size:12px; }.bao-tuning-body textarea { resize:vertical; line-height:1.7; }.bao-tuning-body>small { color:#8a927e; font-size:10px; line-height:1.5; }
 .bao-topics { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-bottom:18px; }.bao-topics button { display:flex; align-items:center; gap:9px; padding:13px; border:1px solid var(--line); background:#fffefa; border-radius:11px; font-size:12px; color:#67705e; }.bao-topics button.selected { border-color:#9eaf89; background:#edf2df; color:#3f5734; }.bao-topics button>span { font-size:19px; }
 .bao-select-row { display:grid; grid-template-columns:1.2fr 1fr; gap:12px; }.bao-select-row label,.bao-provider { font-size:10px; color:#858b7c; display:flex; flex-direction:column; gap:8px; }.bao-provider { margin-top:14px; }.bao-tip { display:flex; gap:10px; align-items:flex-start; background:#f0f1e8; border-radius:12px; padding:15px; margin-top:21px; color:#778565; }.bao-tip svg { flex-shrink:0; }.bao-tip p { font-size:11px; line-height:1.7; margin:0; }.bao-tip strong { font-weight:600; }.bao-demo-note { font-size:11px; color:#858b7c; line-height:1.7; margin:15px 0 0; }
@@ -54,204 +54,8 @@
 
 @media(max-width:700px) { .bao-control>span { font-size:10px; }.bao-captions>p { font-size:14px; }.bao-caption-options button { font-size:10px; }.bao-mic-help { font-size:11px; }.bao-mic-help>span { font-size:10px; }.bao-state { font-size:10px; }.bao-pinyin { font-size:13px; }.bao-meaning { font-size:12px; } }
 
-/* In-call HSK guessing games. */
-.bao-avatar-switch { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-bottom:14px; }
-.bao-avatar-switch button { background:#fffefa; border:1px solid #e1e4d7; border-radius:13px; padding:13px; color:#506045; text-align:left; display:grid; grid-template-columns:25px 1fr; gap:4px 8px; }
-.bao-avatar-switch button[aria-pressed=true] { border-color:#94aa70; background:#edf2df; }
-.bao-avatar-switch button>span { grid-row:1/3; font-size:22px; align-self:center; color:#71835c; }.bao-avatar-switch strong { font-size:11px; font-weight:600; }.bao-avatar-switch small { font-size:9px; color:#859076; }
+/* In-call HSK guessing games and character settings. */
 .bao-game-banter-toggle { display:flex; align-items:flex-start; gap:10px; margin:0 0 19px; padding:10px 2px; cursor:pointer; }.bao-game-banter-toggle input { margin-top:3px; accent-color:#6a8650; width:17px; height:17px; flex-shrink:0; }.bao-game-banter-toggle strong { display:block; font-weight:600; font-size:12px; }.bao-game-banter-toggle small { display:block; font-size:10px; line-height:1.6; color:#859076; margin-top:4px; }
-/* Illustrated female companion portrait (Zhao Lusi-inspired manhua avatar) */
-.bao-girl-portrait {
-  position: relative;
-  width: 232px;
-  height: 232px;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-.bao-girl-ring {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  padding: 6px;
-  background: linear-gradient(145deg, #ffffff 0%, var(--bao-rim, #b9d4b4) 100%);
-  box-shadow:
-    0 14px 30px rgba(36, 78, 59, 0.12),
-    0 0 0 6px rgba(255, 255, 255, 0.72);
-  transition: transform 90ms ease-out, box-shadow 180ms ease;
-  animation: bao-portrait-breathe 4.6s ease-in-out infinite;
-}
-
-.bao-girl-portrait[data-speaking] .bao-girl-ring {
-  box-shadow:
-    0 14px 32px var(--bao-glow, rgba(116, 165, 118, 0.3)),
-    0 0 0 6px rgba(255, 255, 255, 0.85),
-    0 0 0 11px var(--bao-glow, rgba(116, 165, 118, 0.2));
-  animation: bao-portrait-speak 1.7s ease-in-out infinite;
-}
-
-.bao-girl-portrait[data-speaking][data-emotion="amused"] .bao-girl-ring {
-  animation: bao-portrait-laugh 0.65s ease-in-out infinite;
-}
-
-.bao-girl-portrait[data-speaking][data-emotion="stern"] .bao-girl-ring {
-  animation: bao-portrait-scold 1.3s ease-in-out infinite;
-}
-
-.bao-girl-portrait[data-listening] .bao-girl-ring {
-  animation: none;
-  transform: rotate(-3deg) scale(1.02);
-  box-shadow:
-    0 12px 26px rgba(210, 140, 88, 0.24),
-    0 0 0 6px rgba(255, 250, 242, 0.9),
-    0 0 0 10px rgba(226, 147, 105, 0.22);
-}
-
-.bao-girl-canvas {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  overflow: hidden;
-  background: #faf9f5;
-}
-
-.bao-girl-frame {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 22%;
-  opacity: 0;
-  transition: opacity 45ms linear;
-  pointer-events: none;
-}
-
-.bao-girl-frame.active {
-  opacity: 1;
-}
-
-.bao-girl-vignette {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  box-shadow: inset 0 0 18px rgba(45, 70, 54, 0.08);
-  pointer-events: none;
-}
-
-.bao-girl-fx {
-  position: absolute;
-  pointer-events: none;
-  z-index: 3;
-}
-
-.bao-girl-fx.fx-sparkle {
-  width: 44px;
-  height: 44px;
-  top: 4px;
-  right: 2px;
-  animation: bao-fx-pop 1.2s ease-in-out infinite;
-}
-
-.bao-girl-fx.fx-stern {
-  width: 34px;
-  height: 34px;
-  top: 8px;
-  right: 8px;
-  animation: bao-fx-pop 0.9s ease-in-out infinite;
-}
-
-.bao-girl-thinking {
-  position: absolute;
-  top: 8px;
-  right: 6px;
-  z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 6px 9px;
-  border-radius: 999px;
-  border: 1px solid rgba(45, 78, 59, 0.14);
-  box-shadow: 0 4px 10px rgba(36, 78, 59, 0.08);
-}
-
-.bao-girl-thinking i {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: currentColor;
-  animation: bao-dot-bounce 1s ease-in-out infinite;
-}
-
-.bao-girl-thinking i:nth-child(2) {
-  animation-delay: 0.16s;
-}
-
-.bao-girl-thinking i:nth-child(3) {
-  animation-delay: 0.32s;
-}
-
-.bao-girl-accessory {
-  position: absolute;
-  z-index: 3;
-  pointer-events: none;
-}
-
-.bao-girl-accessory.acc-flower {
-  width: 40px;
-  height: 40px;
-  top: 10px;
-  left: 12px;
-  filter: drop-shadow(0 3px 6px rgba(45, 70, 54, 0.14));
-}
-
-.bao-girl-accessory.acc-badge {
-  top: 10px;
-  left: 10px;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 16px;
-  border: 1px solid rgba(45, 78, 59, 0.14);
-  box-shadow: 0 4px 10px rgba(36, 78, 59, 0.1);
-}
-
-@keyframes bao-portrait-breathe {
-  0%, 100% { transform: translateY(0) scale(1); }
-  50% { transform: translateY(-4px) scale(1.008); }
-}
-
-@keyframes bao-portrait-speak {
-  0%, 100% { transform: translateY(0) rotate(-0.8deg); }
-  50% { transform: translateY(-3px) rotate(0.9deg); }
-}
-
-@keyframes bao-portrait-laugh {
-  0%, 100% { transform: translateY(0) rotate(-1.4deg); }
-  50% { transform: translateY(-5px) rotate(1.4deg); }
-}
-
-@keyframes bao-portrait-scold {
-  0%, 100% { transform: rotate(-1.8deg); }
-  50% { transform: translateY(2px) rotate(1.8deg); }
-}
-
-@keyframes bao-fx-pop {
-  0%, 100% { transform: scale(0.94); opacity: 0.85; }
-  50% { transform: scale(1.08); opacity: 1; }
-}
-
-@keyframes bao-dot-bounce {
-  0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
-  40% { transform: translateY(-3px); opacity: 1; }
-}
 
 .bao-mascot-showcase .bao-girl-portrait {
   width: 240px;
@@ -326,12 +130,14 @@
 .has-game .bao-live-mascot { width:220px; height:195px; }.has-game .bao-live-mascot .bao-avatar { max-width:205px; }.has-game .bao-audio-halo { width:160px; height:160px; }
 @media(max-width:700px) { .has-game .bao-live-mascot { width:190px; height:175px; }.has-game .bao-live-mascot .bao-avatar { max-width:180px; }.has-game .bao-audio-halo { width:140px; height:140px; } }
 
-/* Aligned portrait mouth crop; preserve the eyes/brows of the active emotion. */
-.bao-girl-mouth {
-  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
-  object-position:center 22%; pointer-events:none;
-  mask-image:radial-gradient(ellipse 9% 5.8% at 51% 61.5%, #000 65%, transparent 100%);
-  -webkit-mask-image:radial-gradient(ellipse 9% 5.8% at 51% 61.5%, #000 65%, transparent 100%);
-  transition:opacity 65ms linear;
-}
-@media(prefers-reduced-motion:reduce) { .bao-girl-mouth { transition:none; } }
+.bao-game-practice { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #dce5ce; }
+.bao-video-style { display:flex; align-items:center; gap:12px; width:100%; padding:14px 16px; margin:12px 0; text-align:left; border:1px solid #e7c6a8; border-radius:16px; background:#fff6ec; color:#67422c; cursor:pointer; transition:background .15s, border-color .15s, box-shadow .15s; }
+.bao-video-style.active { border-color:#c97a46; background:#ffecd8; box-shadow:inset 0 0 0 1px #c97a46; }
+.bao-video-style > span:first-child { font-size:1.5rem; }
+.bao-video-style > span:nth-child(2) { flex:1; }
+.bao-video-style strong, .bao-video-style small { display:block; }
+.bao-video-style small { margin-top:4px; font-size:.73rem; line-height:1.45; }
+.bao-video-badge { font-style:normal; font-size:.7rem; font-weight:700; padding:4px 9px; border-radius:999px; background:#c96e35; color:#fff; white-space:nowrap; }
+.bao-video-style:hover { background:#ffedda; }
+.bao-video-style:focus-visible { outline:3px solid #b87842; outline-offset:3px; }
+.bao-game-practice > p { font-size: .78rem; line-height: 1.55; color: #66745f; margin: 0 0 8px; }

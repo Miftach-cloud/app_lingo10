@@ -8,7 +8,7 @@ export default function LiveCallPage() {
         <div className="loading-page">
           <span className="brand-symbol hanzi">语</span>
           <h1>Lingo10 Live</h1>
-          <p>Menyiapkan ruang obrolan suara dengan Bao…</p>
+          <p>Menyiapkan ruang obrolan suara…</p>
         </div>
       }
     >

@@ -1,13 +1,25 @@
 "use client";
 
+import "./live-avatar.css";
 import Image from "next/image";
-import type { CSSProperties } from "react";
-import { PetAvatar, type PetAppearance } from "./pet-avatar";
+import { useEffect, useRef, type CSSProperties } from "react";
 import type { BaoEmotion } from "@/lib/mandarin/bao-character";
+import type { PetPersonality } from "@/lib/mandarin/personas";
+
+export type CompanionAppearance = {
+  species?: "panda" | "cat" | "dragon";
+  color: "mint" | "lavender" | "peach" | "sky";
+  accessory: "scarf" | "headphones" | "flower" | "none";
+  name: string;
+  personality?: PetPersonality;
+  customLabel?: string;
+  customStyle?: string;
+  customGreeting?: string;
+};
 
 type Props = {
-  pet: PetAppearance;
-  variant: "woman" | "pet";
+  pet: CompanionAppearance;
+  variant?: "woman" | "pet";
   emotion?: BaoEmotion;
   talking?: boolean;
   happy?: boolean;
@@ -19,25 +31,51 @@ type Props = {
 
 type PortraitFrame =
   | "happy"
+  | "happy-talk-soft"
   | "talking"
+  | "happy-talk-wide"
   | "amused"
+  | "amused-closed"
   | "teasing"
+  | "teasing-talk-soft"
+  | "teasing-talk"
   | "stern"
+  | "stern-talk-soft"
+  | "stern-talk"
   | "surprised"
+  | "surprised-closed"
   | "gentle";
 
 const PORTRAIT_FRAMES: ReadonlyArray<{ id: PortraitFrame; src: string }> = [
-  { id: "happy", src: "/images/bao-girl/happy.jpg" },
-  { id: "talking", src: "/images/bao-girl/talking.jpg" },
-  { id: "amused", src: "/images/bao-girl/amused.jpg" },
-  { id: "teasing", src: "/images/bao-girl/teasing.jpg" },
-  { id: "stern", src: "/images/bao-girl/stern.jpg" },
-  { id: "surprised", src: "/images/bao-girl/surprised.jpg" },
-  { id: "gentle", src: "/images/bao-girl/gentle.jpg" },
+  { id: "happy", src: "/images/bao-girl/happy.jpg?v=4" },
+  { id: "happy-talk-soft", src: "/images/bao-girl/happy-talk-soft.jpg?v=4" },
+  { id: "talking", src: "/images/bao-girl/talking.jpg?v=4" },
+  { id: "happy-talk-wide", src: "/images/bao-girl/happy-talk-wide.jpg?v=4" },
+  { id: "amused-closed", src: "/images/bao-girl/amused-closed.jpg?v=4" },
+  { id: "amused", src: "/images/bao-girl/amused.jpg?v=4" },
+  { id: "teasing", src: "/images/bao-girl/teasing.jpg?v=4" },
+  { id: "teasing-talk-soft", src: "/images/bao-girl/teasing-talk-soft.jpg?v=4" },
+  { id: "teasing-talk", src: "/images/bao-girl/teasing-talk.jpg?v=4" },
+  { id: "stern", src: "/images/bao-girl/stern.jpg?v=4" },
+  { id: "stern-talk-soft", src: "/images/bao-girl/stern-talk-soft.jpg?v=4" },
+  { id: "stern-talk", src: "/images/bao-girl/stern-talk.jpg?v=4" },
+  { id: "surprised-closed", src: "/images/bao-girl/surprised-closed.jpg?v=4" },
+  { id: "surprised", src: "/images/bao-girl/surprised.jpg?v=4" },
+  { id: "gentle", src: "/images/bao-girl/gentle.jpg?v=4" },
 ];
 
+// Full-face pixel-aligned speaking sequences per emotion (closed -> softly parted -> natural open).
+const SPEAK_SEQUENCES: Record<BaoEmotion, readonly PortraitFrame[]> = {
+  happy: ["happy", "happy-talk-soft", "talking", "happy-talk-wide"],
+  gentle: ["gentle", "happy-talk-soft", "talking"],
+  amused: ["amused-closed", "amused"],
+  teasing: ["teasing", "teasing-talk-soft", "teasing-talk"],
+  stern: ["stern", "stern-talk-soft", "stern-talk"],
+  surprised: ["surprised-closed", "surprised"],
+};
+
 const PALETTE_RIMS: Record<
-  PetAppearance["color"],
+  CompanionAppearance["color"],
   { ring: string; glow: string; badgeBg: string; badgeInk: string }
 > = {
   mint: {
@@ -66,43 +104,154 @@ const PALETTE_RIMS: Record<
   },
 };
 
-export function LiveAvatar(props: Props) {
-  return props.variant === "pet" ? (
-    <PetAvatar {...props} />
-  ) : (
-    <FemalePortrait {...props} />
-  );
+function smoothstep(x: number): number {
+  const t = Math.min(1, Math.max(0, x));
+  return t * t * (3 - 2 * t);
+}
+
+function defaultEmotionForPersonality(personality?: PetPersonality): BaoEmotion {
+  if (personality === "funny") return "amused";
+  if (personality === "strict") return "stern";
+  if (personality === "calm") return "gentle";
+  return "happy";
 }
 
 /**
- * Illustrated female Mandarin companion inspired by soft C-drama / manhua portraiture.
- * Keeps the semantic expression visible and blends only the mouth with playback energy.
+ * Illustrated female Mandarin companion used across the entire app (Home, Studio, Conversation, Live Call).
+ * Uses full-face aligned frame pairs + 60fps envelope-smoothed multi-stage crossfade for silky lip-sync.
  */
-function FemalePortrait({
+export function LiveAvatar({
   pet,
-  emotion = "happy",
+  emotion,
   talking = false,
   listening = false,
   thinking = false,
-  audioLevel = 0,
+  audioLevel,
   className = "",
 }: Props) {
   const theme = PALETTE_RIMS[pet.color];
-  const level = Math.min(1, Math.max(0, audioLevel));
+  const hasExplicitAudioLevel = typeof audioLevel === "number";
+  const level = Math.min(1, Math.max(0, audioLevel ?? 0));
+  const resolvedEmotion = emotion ?? defaultEmotionForPersonality(pet.personality);
 
   const mood: BaoEmotion = listening
     ? "gentle"
     : thinking
-      ? emotion === "stern"
+      ? resolvedEmotion === "stern"
         ? "stern"
         : "gentle"
-      : emotion;
+      : resolvedEmotion;
 
-  // A speaking frame must never replace stern/teasing eyes and eyebrows.
-  const activeFrame: PortraitFrame = mood;
-  const mouthOpacity = talking && !listening && !thinking
-    ? Math.min(1, Math.max(0, (level - 0.025) * 10))
-    : 0;
+  const isActivelySpeaking = talking && !listening && !thinking;
+
+  const frameRefs = useRef<Partial<Record<PortraitFrame, HTMLImageElement | null>>>({});
+  const motionRef = useRef<HTMLDivElement | null>(null);
+  const targetLevelRef = useRef(level);
+  const hasExplicitLevelRef = useRef(hasExplicitAudioLevel);
+  const envRef = useRef(0);
+  const moodRef = useRef<BaoEmotion>(mood);
+
+  useEffect(() => {
+    targetLevelRef.current = level;
+    hasExplicitLevelRef.current = hasExplicitAudioLevel;
+  }, [hasExplicitAudioLevel, level]);
+
+  useEffect(() => {
+    moodRef.current = mood;
+  }, [mood]);
+
+  // Sync idle emotion cleanly whenever not speaking (no rAF restart when mood changes mid-speech).
+  useEffect(() => {
+    if (isActivelySpeaking) return;
+    envRef.current = 0;
+    for (const { id } of PORTRAIT_FRAMES) {
+      const el = frameRefs.current[id];
+      if (!el) continue;
+      el.style.opacity = id === mood ? "1" : "0";
+      el.style.zIndex = id === mood ? "2" : "1";
+    }
+    if (motionRef.current) {
+      motionRef.current.style.transform = "";
+    }
+  }, [isActivelySpeaking, mood]);
+
+  // 60fps DOM-driven lip-sync & gentle head motion: zero React re-render stutter, zero CSS animation conflict.
+  useEffect(() => {
+    if (!isActivelySpeaking) return;
+
+    const reducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+    let rafId = 0;
+    const startTime = performance.now();
+
+    const step = (now: number) => {
+      const elapsed = now - startTime;
+      // On screens without an AnalyserNode (Home, Studio, Conversation), drive a natural speech cadence while TTS plays.
+      const target = hasExplicitLevelRef.current
+        ? targetLevelRef.current
+        : 0.24 + 0.16 * Math.abs(Math.sin(elapsed * 0.0082)) + 0.07 * Math.sin(elapsed * 0.019);
+
+      const coeff = target > envRef.current ? 0.28 : 0.13;
+      envRef.current += (target - envRef.current) * coeff;
+
+      const activeMood = moodRef.current;
+      const seq = SPEAK_SEQUENCES[activeMood];
+
+      const cadence =
+        envRef.current > 0.035
+          ? 0.72 + 0.28 * Math.sin(elapsed * 0.0155)
+          : 1;
+      const normalized = Math.min(
+        1,
+        Math.max(0, (envRef.current - 0.025) / 0.52) * cadence,
+      );
+      const shaped = smoothstep(normalized);
+
+      const maxIdx = seq.length - 1;
+      const pos = shaped * maxIdx;
+      const lowIdx = Math.floor(pos);
+      const highIdx = Math.min(maxIdx, lowIdx + 1);
+      const blend = pos - lowIdx;
+      const lowFrame = seq[lowIdx];
+      const highFrame = seq[highIdx];
+
+      for (const { id } of PORTRAIT_FRAMES) {
+        const el = frameRefs.current[id];
+        if (!el) continue;
+        if (id === lowFrame && id === highFrame) {
+          el.style.opacity = "1";
+          el.style.zIndex = "3";
+        } else if (id === lowFrame) {
+          el.style.opacity = "1";
+          el.style.zIndex = "2";
+        } else if (id === highFrame) {
+          el.style.opacity = blend.toFixed(3);
+          el.style.zIndex = "3";
+        } else {
+          el.style.opacity = "0";
+          el.style.zIndex = "1";
+        }
+      }
+
+      if (motionRef.current && !reducedMotion) {
+        const swayAmp = activeMood === "amused" ? 1.5 : activeMood === "stern" ? 1.3 : 0.9;
+        const bobAmp = activeMood === "amused" ? 2.6 : 1.6;
+        const rot = Math.sin(elapsed * 0.0032) * swayAmp * (0.45 + shaped * 0.55);
+        const ty = -Math.abs(Math.sin(elapsed * 0.0046)) * bobAmp * (0.35 + shaped * 0.65);
+        const scale = 1 + envRef.current * 0.022;
+        motionRef.current.style.transform = `translate3d(0, ${ty.toFixed(2)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+      }
+
+      rafId = requestAnimationFrame(step);
+    };
+
+    step(startTime);
+    return () => {
+      cancelAnimationFrame(rafId);
+    };
+  }, [isActivelySpeaking]);
 
   const label = `${pet.name}, karakter perempuan${
     listening ? " sedang mendengarkan" : talking ? " sedang berbicara" : ""
@@ -114,7 +263,7 @@ function FemalePortrait({
       aria-label={label}
       className={`bao-girl-portrait ${className}`}
       data-emotion={mood}
-      data-speaking={talking || undefined}
+      data-speaking={isActivelySpeaking || undefined}
       data-thinking={thinking || undefined}
       data-listening={listening || undefined}
       style={
@@ -125,46 +274,36 @@ function FemalePortrait({
         } as CSSProperties
       }
     >
-      <div
-        className="bao-girl-ring"
-        style={{
-          transform:
-            talking || listening
-              ? `scale(${1 + level * 0.045})`
-              : undefined,
-        }}
-      >
-        <div className="bao-girl-canvas">
-          {PORTRAIT_FRAMES.map((frame) => {
-            const visible = frame.id === activeFrame;
-            return (
-              <Image
-                key={frame.id}
-                data-frame={frame.id}
-                src={frame.src}
-                alt=""
-                aria-hidden="true"
-                fill
-                sizes="(max-width: 700px) 220px, 280px"
-                priority={frame.id === "happy" || frame.id === "talking"}
-                unoptimized
-                className={`bao-girl-frame ${visible ? "active" : ""}`}
-                draggable={false}
-              />
-            );
-          })}
-          <Image
-            src="/images/bao-girl/talking.jpg"
-            alt=""
-            aria-hidden="true"
-            fill
-            sizes="(max-width: 700px) 220px, 280px"
-            unoptimized
-            className="bao-girl-mouth"
-            style={{ opacity: mouthOpacity }}
-            draggable={false}
-          />
-          <div className="bao-girl-vignette" aria-hidden="true" />
+      <div className="bao-girl-motion" ref={motionRef}>
+        <div className="bao-girl-ring">
+          <div className="bao-girl-canvas">
+            {PORTRAIT_FRAMES.map((frame) => {
+              const isDefaultVisible = frame.id === mood;
+              return (
+                <Image
+                  key={frame.id}
+                  ref={(node) => {
+                    frameRefs.current[frame.id] = node;
+                  }}
+                  data-frame={frame.id}
+                  src={frame.src}
+                  alt=""
+                  aria-hidden="true"
+                  fill
+                  sizes="(max-width: 700px) 220px, 280px"
+                  priority={
+                    frame.id === "happy" ||
+                    frame.id === "happy-talk-soft" ||
+                    frame.id === "talking"
+                  }
+                  unoptimized
+                  className={`bao-girl-frame ${isDefaultVisible ? "active" : ""}`}
+                  draggable={false}
+                />
+              );
+            })}
+            <div className="bao-girl-vignette" aria-hidden="true" />
+          </div>
         </div>
       </div>
 
